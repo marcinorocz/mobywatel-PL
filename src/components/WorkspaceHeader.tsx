@@ -1,4 +1,4 @@
-import { Wifi, WifiOff } from 'lucide-react';
+import { ExternalLink, Wifi, WifiOff } from 'lucide-react';
 
 export type WorkspaceTabId =
   | 'prototyp'
@@ -93,28 +93,41 @@ export function WorkspaceHeader({
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={onToggleOffline}
-          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
-            isOffline
-              ? 'border-amber-300 bg-amber-50 text-amber-900'
-              : 'border-emerald-300 bg-emerald-50 text-emerald-900'
-          }`}
-          title="Przełącz symulację awarii sieci lub serwerów centralnych"
-        >
-          {isOffline ? (
-            <>
-              <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Tryb offline (awaria)</span>
-            </>
-          ) : (
-            <>
-              <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Połączenie aktywne</span>
-            </>
-          )}
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <a
+            href="https://github.com/marcinorocz/mobywatel-PL"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Repozytorium kodu źródłowego (publiczne od 1 grudnia 2026 r., 00:05)"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+          >
+            <span>GitHub</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            onClick={onToggleOffline}
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
+              isOffline
+                ? 'border-amber-300 bg-amber-50 text-amber-900'
+                : 'border-emerald-300 bg-emerald-50 text-emerald-900'
+            }`}
+            title="Przełącz symulację awarii sieci lub serwerów centralnych"
+          >
+            {isOffline ? (
+              <>
+                <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Tryb offline (awaria)</span>
+              </>
+            ) : (
+              <>
+                <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Połączenie aktywne</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

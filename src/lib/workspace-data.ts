@@ -326,7 +326,7 @@ Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą 
 [5] Selektywne ujawnianie danych EUDI (SD-JWT), rezydent UE bez PESEL oraz polski dziennik dostępu do danych: obywatel przekazuje wyłącznie minimalne atrybuty (na przykład sam wiek >= 18 lat bez PESEL i adresu), może korzystać z portfela jako rezydent UE bez polskiego numeru PESEL oraz przegląda w jednym miejscu zapytania urzędów i firm do swoich rejestrów wraz z przyciskami żądania usunięcia danych (art. 17 RODO) oraz zgłoszenia do UODO.
 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
-Projekt integruje na żywo polskie modele Bielik 11B v3.0 oraz PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), wykorzystuje otwarte standardy WCAG 2.2 AA oraz EUDI SD-JWT, a cały kod zostanie udostępniony publicznie po zakończeniu naboru. Po otwarciu adresu prototyp uruchamia się natychmiast bez logowania wraz z panelem przewodnika pozwalającym przetestować wszystkie pięć ścieżek w mniej niż 3 minuty.`;
+Projekt integruje na żywo polskie modele Bielik 11B v3.0 oraz PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), a dodatkowo wykorzystał Bielika 11B do audytu poprawności polszczyzny interfejsu. Makieta telefonu używa czystego języka obywatelskiego bez skrótów i żargonu, a specyfikacja standardów WCAG 2.2 AA i EUDI SD-JWT znajduje się w dokumentacji na stronie. Kod w repozytorium https://github.com/marcinorocz/mobywatel-PL zostanie otwarty publicznie 1 grudnia 2026 r. po zamknięciu naboru. Prototyp na orocz.com/ai/mobywatel uruchamia się bez logowania wraz z przewodnikiem testu w 3 minuty.`;
 
 export interface GlossaryEntry {
   term: string;

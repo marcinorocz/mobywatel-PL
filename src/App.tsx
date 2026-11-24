@@ -118,7 +118,16 @@ export function App() {
             mObywatel Challenge 2026. Dane osób są fikcyjne.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            Architektura i realizacja: Marcin Orocz · orocz.com/ai
+            Architektura i realizacja: Marcin Orocz · orocz.com/ai ·{' '}
+            <a
+              href="https://github.com/marcinorocz/mobywatel-PL"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-slate-800"
+            >
+              github.com/marcinorocz/mobywatel-PL
+            </a>{' '}
+            (publiczne od 1.12.2026)
           </p>
         </div>
       </footer>

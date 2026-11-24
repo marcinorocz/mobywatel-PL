@@ -174,7 +174,16 @@ export function ArchitectureTab() {
               referencyjnej. Wszystkie komponenty wizualne i ikony są autorskie.
             </p>
             <p>
-              Prawa autorskie do koncepcji pozostają przy autorze (Marcin Orocz). Kod źródłowy
+              Prawa autorskie do koncepcji pozostają przy autorze (Marcin Orocz). Kod źródłowy w
+              repozytorium{' '}
+              <a
+                href="https://github.com/marcinorocz/mobywatel-PL"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#1E3A8A] underline"
+              >
+                github.com/marcinorocz/mobywatel-PL
+              </a>{' '}
               zostanie udostępniony publicznie na licencji MIT po zakończeniu naboru konkursowego
               (1 grudnia 2026 r.).
             </p>
