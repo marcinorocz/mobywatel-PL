@@ -1,0 +1,54 @@
+name: Kontrola jakości i bezpieczeństwa mobywatel-PL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  weryfikacja:
+    name: Testy, kompilacja i audyt standardów
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Konfiguracja PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, json, mbstring
+          coverage: none
+
+      - name: Konfiguracja Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalacja zależności
+        run: npm ci
+
+      - name: Kontrola składni PHP
+        run: php -l public/api/assistant.php
+
+      - name: Kontrola składni skryptów Python
+        run: python3 -m py_compile scripts/deploy_ftps.py scripts/check_repo_standards.py
+
+      - name: Audyt standardów repozytorium (polszczyzna, zero emotek, brak sekretów)
+        run: python3 scripts/check_repo_standards.py
+
+      - name: Kontrola typów TypeScript
+        run: npm run typecheck
+
+      - name: Testy jednostkowe Vitest
+        run: npm test
+
+      - name: Budowa produkcyjna Vite
+        run: npm run build

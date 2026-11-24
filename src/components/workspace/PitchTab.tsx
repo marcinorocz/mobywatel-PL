@@ -1,0 +1,137 @@
+import { Check, Copy, Mic, PlaySquare } from 'lucide-react';
+import { useState } from 'react';
+import { CONTEST_SUBMISSION_DRAFT, PITCH_AGENDA } from '../../lib/workspace-data';
+
+export function PitchTab() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTEST_SUBMISSION_DRAFT);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="space-y-10">
+      <section className="space-y-3">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
+          mObywatel-PL · Prezentacja w Sejmie RP
+        </p>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
+          Pięciominutowe wystąpienie dla komisji oraz gotowy opis zgłoszenia
+        </h1>
+        <p className="max-w-3xl text-base leading-relaxed text-slate-700">
+          Plan wystąpienia na wypadek zakwalifikowania do finałowej dziesiątki w Sejmie RP oraz
+          przygotowana treść formularza na mobywatel.ai, mieszcząca się w regulaminowym limicie
+          4 000 znaków.
+        </p>
+      </section>
+
+      <div className="h-px bg-slate-200" />
+
+      <section className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <Mic className="h-5 w-5 text-[#991B1B]" aria-hidden="true" />
+          <h2 className="font-display text-xl font-bold text-slate-900">
+            Scenariusz wystąpienia w Sejmie (5 minut na żywo)
+          </h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-5">
+          {PITCH_AGENDA.map((block) => (
+            <article
+              key={block.slot}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+            >
+              <p className="font-mono text-xs font-semibold text-[#991B1B]">{block.slot}</p>
+              <h3 className="mt-1.5 font-display text-sm font-bold text-slate-900">
+                {block.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">{block.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-5 md:grid-cols-3">
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h3 className="font-display text-base font-bold text-slate-900">Teza produktowa</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+            Nie wyrzucamy mObywatela, z którego korzysta 13,5 mln Polaków. Usuwamy pojedynczy punkt
+            awarii przy certyfikatach i łączymy rozproszone aplikacje w jedno okno.
+          </p>
+        </article>
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h3 className="font-display text-base font-bold text-slate-900">Dowody liczbowe</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+            72% wykluczonych seniorów w Polsce wobec 97% adopcji w Danii, tylko 139 gmin w
+            ePłatnościach oraz wynik proaktywności 0,46 w indeksie OECD.
+          </p>
+        </article>
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h3 className="font-display text-base font-bold text-slate-900">
+            Dwa postulaty ustawowe
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">
+            Ustawa o Uniwersalnym Pełnomocnictwie Cyfrowym (zastępującym wąskie CRPO) oraz
+            obowiązek raportowania zapytań rejestrów do Polskiego Dziennika dostępu.
+          </p>
+        </article>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              Gotowy opis do formularza na mobywatel.ai
+            </h2>
+            <p className="mt-1 font-mono text-xs text-slate-600">
+              Długość: {CONTEST_SUBMISSION_DRAFT.length} / 4000 znaków
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopyDraft}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <span>Skopiowano opis</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                <span>Kopiuj opis zgłoszenia</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <pre className="mt-4 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-sm leading-relaxed text-slate-800">
+          {CONTEST_SUBMISSION_DRAFT}
+        </pre>
+      </section>
+
+      <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+        <div className="flex items-start gap-3">
+          <PlaySquare className="mt-0.5 h-5 w-5 text-[#1E3A8A]" aria-hidden="true" />
+          <div>
+            <h2 className="font-display text-base font-bold text-slate-900">
+              Miejsce na 90-sekundowe nagranie wideo (Dodatkowy link w zgłoszeniu)
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">
+              Po ostatecznym wdrożeniu pod adresem orocz.com/ai/mobywatel nagramy 90-sekundowe
+              wideo z przejściem przez pięć przewag na telefonie oraz komputerze i umieścimy je tutaj
+              jako uzupełnienie dla komisji konkursowej.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

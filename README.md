@@ -1,0 +1,71 @@
+# mObywatel-PL: Odporny, Suwerenny, Dla Wszystkich
+
+> Ewolucja architektury dla 13,5 miliona użytkowników — bez rewolucji, bez zbędnych aplikacji resortowych i bez utraty kontroli nad prywatnością obywatela.  
+> Zgłoszenie konkursowe do **mObywatel Challenge 2026** (prezentacja TOP 10 w Sejmie RP).  
+> Panel projektu i klikalny prototyp na żywo (bez logowania): [orocz.com/ai/mobywatel](https://orocz.com/ai/mobywatel/)
+
+---
+
+## Teza ponadpartyjna
+
+Obywatele wysoko oceniają samego mObywatela, natomiast odrzucają pomysły jego zastępowania nową aplikacją oraz spory polityczne wokół cyfryzacji państwa. Dlatego **mObywatel-PL** nie proponuje wymiany istniejącego produktu, lecz usunięcie **pięciu udokumentowanych wąskich gardeł**, potwierdzonych w raportach OECD, Eurostatu, GUS, ONZ oraz podczas awarii produkcyjnych w 2026 roku:
+
+1. **Ciągła odnowa certyfikatów offline:** eliminacja pojedynczego punktu awarii po masowych kryzysach rotacji certyfikatów (5 sierpnia oraz 16–17 listopada 2026 r.) i sprawne działanie mDowodu, eRecept oraz weryfikacji wieku `>= 18 lat` bez sieci.
+2. **Sejf danych osobowych przed polskimi modelami AI (Bielik 11B v3.0 i PLLuM 12B):** deterministyczne maskowanie danych osobowych w przeglądarce i druga linia ochrony w PHP przed wysłaniem zapytania do polskiej chmury CloudFerro Sherlock (`zero-retention`), połączone z jawnym podglądem anonimizacji oraz bramką zatwierdzenia skutku prawnego.
+3. **Koniec czterech osobnych aplikacji i kupno-sprzedaż auta 2027:** pełny proces zakupu i rejestracji pojazdu z dostawą tablic kurierem, deterministycznym kalkulatorem podatku PCC-3 poza modelem językowym oraz jednym oknem dla zdrowia, podatków lokalnych (ponad barierę 139 gmin) i świadczeń ZUS.
+4. **Włączenie 72 procent wykluczonych seniorów:** 1-klikowy Tryb Seniora zgodny z WCAG 2.2 AA/AAA oraz Uniwersalne Pełnomocnictwo Rodzinne zastępujące wąski rejestr podatkowy CRPO i formularz OPO-1 (wzorzec duńskiego Digital Post).
+5. **Selektywne ujawnianie EUDI (SD-JWT) oraz polski dziennik dostępu do danych:** pełny rejestr zapytań urzędów i instytucji finansowych z natychmiastowym żądaniem usunięcia danych (art. 17 RODO) lub zgłoszeniem do UODO, a także obsługa rezydentów UE nieposiadających numeru PESEL.
+
+---
+
+## Architektura przepływu danych
+
+```mermaid
+flowchart LR
+    U["Obywatel / Pełnomocnik"] --> UI["Interfejs WCAG 2.2 AA/AAA"]
+    UI --> OFF{"Dostępność sieci"}
+    OFF -- "Tryb offline" --> PKI["Lokalny sejf certyfikatów (SD-JWT / mDowód)"]
+    OFF -- "Połączenie aktywne" --> PII["Sejf danych osobowych (tokenizacja w przeglądarce)"]
+    PII -- "Wyłącznie znaczniki [PESEL_1], [OSOBA_1]" --> PHP["Pośrednik PHP + druga linia ochrony PII"]
+    PHP --> LLM["Bielik 11B v3.0 / PLLuM 12B (CloudFerro Sherlock EU)"]
+    LLM --> A2UI["Karty deklaratywne + kalkulator podatkowy poza AI"]
+    A2UI --> GATE["Bramka zatwierdzenia skutku prawnego (biometria)"]
+    GATE --> LOG["Polski dziennik dostępu do danych (RODO / UODO)"]
+```
+
+---
+
+## Stos technologiczny
+
+- **Warstwa prezentacji:** React 19, Vite, TypeScript (`strict: true`), Tailwind CSS v4, ikony wektorowe `lucide-react` (zero emotek i zero zastrzeżonych znaków państwowych).
+- **Warstwa serwerowa:** lekki punkt końcowy PHP 8.3 (`public/api/assistant.php`, `declare(strict_types=1);`) z ogranicznikiem zapytań i dwuwarstwowym czyszczeniem danych osobowych.
+- **Polskie modele językowe:** `speakleash/Bielik-11B-v3.0-Instruct` oraz `CYFRAGOVPL/PLLuM-12B-instruct` uruchamiane na suwerennej chmurze europejskiej CloudFerro Sherlock, z natychmiastowym trybem awaryjnym deterministycznego silnika kart.
+- **Jakość i testy:** Vitest (`pii-vault`, `tax-engine`, `scenarios`), automatyczna kontrola składni PHP i Python oraz skrypt `scripts/check_repo_standards.py` weryfikowany w GitHub Actions.
+
+---
+
+## Uruchomienie lokalne
+
+```bash
+npm install
+cp .env.example .env
+npm run typecheck
+npm test
+npm run build
+npm run dev
+```
+
+Aby aktywować wywołania polskich modeli na własnym serwerze lokalnym lub podczas wdrożenia FTPS na `home.pl`, uzupełnij zmienne w ignorowanym przez Git pliku `.env` (nigdy w `.env.example`).
+
+---
+
+## Prawa autorskie i charakter demonstracyjny
+
+Kod źródłowy aplikacji i panelu projektu jest udostępniany na licencji MIT (plik [LICENSE](LICENSE)). Wszystkie osoby prezentowane w prototypie (Anna Nowak, Halina Kowalczyk, Lukas Weber), numery PESEL, dowody, pojazdy i pisma urzędowe są całkowicie fikcyjne. Projekt ma charakter obywatelskiej koncepcji koncepcyjno-inżynierskiej i nie wykorzystuje oficjalnych znaków graficznych mObywatela ani godła RP.
+
+---
+
+## Architektura i realizacja
+
+**Marcin Orocz** — doradztwo strategiczne i architektura systemów AI  
+Serwis ekspercki: [orocz.com/ai](https://orocz.com/ai) | Kontakt: `or@orocz.com`

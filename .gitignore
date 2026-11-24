@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+deploy_bundle.zip
+public/api/storage/config.php
+public/api/storage/rate_limits.json
+__pycache__
+*.pyc
+*.sqlite
+*.log
+.DS_Store
+._*

@@ -1,0 +1,124 @@
+import { useEffect, useState } from 'react';
+import { WorkspaceHeader, type WorkspaceTabId } from './components/WorkspaceHeader';
+import { PrototypeTab } from './components/prototype/PrototypeTab';
+import { ArchitectureTab } from './components/workspace/ArchitectureTab';
+import { BacklogTab } from './components/workspace/BacklogTab';
+import { JourneysTab } from './components/workspace/JourneysTab';
+import { OverviewTab } from './components/workspace/OverviewTab';
+import { PitchTab } from './components/workspace/PitchTab';
+import { PERSONAS, type PersonaId } from './lib/personas';
+import type { PillarRoute } from './lib/scenarios-a2ui';
+
+const VALID_TABS: WorkspaceTabId[] = [
+  'prototyp',
+  'przeglad',
+  'sciezki',
+  'plan-prac',
+  'architektura',
+  'sejm',
+];
+
+function getInitialTab(): WorkspaceTabId {
+  const hash = window.location.hash.replace(/^#/, '') as WorkspaceTabId;
+  return VALID_TABS.includes(hash) ? hash : 'prototyp';
+}
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<WorkspaceTabId>(getInitialTab);
+  const [personaId, setPersonaId] = useState<PersonaId>('anna');
+  const [pillar, setPillar] = useState<PillarRoute>('home');
+  const [isOffline, setIsOffline] = useState(false);
+  const [seniorMode, setSeniorMode] = useState(false);
+  const [activeProxyMode, setActiveProxyMode] = useState(false);
+  const [proxyRevoked, setProxyRevoked] = useState(false);
+  const [showXrayExternal, setShowXrayExternal] = useState(true);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveTab(getInitialTab());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleSelectTab = (tab: WorkspaceTabId) => {
+    setActiveTab(tab);
+    window.history.replaceState(null, '', `#${tab}`);
+  };
+
+  const handleSelectPersona = (id: PersonaId) => {
+    setPersonaId(id);
+    setSeniorMode(PERSONAS[id].isSeniorDefault);
+    if (id === 'halina') {
+      setActiveProxyMode(false);
+    }
+  };
+
+  const handleLaunchJourney = (targetPillar: PillarRoute) => {
+    setPillar(targetPillar);
+    if (targetPillar === 's1-offline') {
+      setIsOffline(true);
+    }
+    if (targetPillar === 's4-senior-pelnomocnik') {
+      setActiveProxyMode(true);
+    }
+    handleSelectTab('prototyp');
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+      <WorkspaceHeader
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        isOffline={isOffline}
+        onToggleOffline={() => setIsOffline((prev) => !prev)}
+      />
+
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        {activeTab === 'prototyp' && (
+          <PrototypeTab
+            personaId={personaId}
+            persona={PERSONAS[personaId]}
+            pillar={pillar}
+            isOffline={isOffline}
+            seniorMode={seniorMode}
+            activeProxyMode={activeProxyMode}
+            proxyRevoked={proxyRevoked}
+            showXrayExternal={showXrayExternal}
+            onSelectPersona={handleSelectPersona}
+            onSelectPillar={setPillar}
+            onToggleOffline={() => setIsOffline((prev) => !prev)}
+            onToggleSeniorMode={() => setSeniorMode((prev) => !prev)}
+            onToggleProxyMode={() => setActiveProxyMode((prev) => !prev)}
+            onRevokeProxy={setProxyRevoked}
+            onToggleXray={() => setShowXrayExternal((prev) => !prev)}
+          />
+        )}
+
+        {activeTab === 'przeglad' && <OverviewTab onNavigateTab={handleSelectTab} />}
+
+        {activeTab === 'sciezki' && <JourneysTab onLaunchJourney={handleLaunchJourney} />}
+
+        {activeTab === 'plan-prac' && <BacklogTab />}
+
+        {activeTab === 'architektura' && <ArchitectureTab />}
+
+        {activeTab === 'sejm' && <PitchTab />}
+      </main>
+
+      <footer className="mt-12 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            <strong>mObywatel-PL</strong> — prototyp koncepcyjny bez logowania, przygotowany na
+            mObywatel Challenge 2026. Dane osób są fikcyjne.
+          </p>
+          <p className="font-mono text-[11px] text-slate-500">
+            Architektura i realizacja: Marcin Orocz · orocz.com/ai
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
