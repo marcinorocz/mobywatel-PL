@@ -152,6 +152,9 @@ export function PrototypeTab(props: PrototypeTabProps) {
                   <span className="font-mono text-[11px] font-bold text-[#991B1B]">{j.code}</span>
                   <strong className="block text-xs text-slate-900">{j.title}</strong>
                   <span className="block text-[11px] text-slate-600">{j.advantageVsReference}</span>
+                  <span className="mt-1 block font-mono text-[10px] text-[#1E3A8A]">
+                    Wzorzec: {j.benchmarkSource}
+                  </span>
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
               </button>

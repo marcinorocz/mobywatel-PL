@@ -105,7 +105,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
         <div className="space-y-3">
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
             <span className="font-mono text-[10px] font-semibold text-[#1E3A8A]">
-              Ścieżka S5 · eIDAS 2.0 i tryb bez PESEL
+              Tożsamość eIDAS 2.0 i tryb bez PESEL
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
               Selektywne ujawnianie danych (SD-JWT)
@@ -204,7 +204,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
             <div className="flex items-center justify-between gap-2">
               <div>
                 <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
-                  Wzorzec estońskiego rejestru Data Tracker
+                  Kontrola dostępu do danych
                 </span>
                 <h2 className="font-display text-base font-bold text-slate-900">
                   Polski dziennik dostępu do danych

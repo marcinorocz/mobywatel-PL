@@ -230,7 +230,7 @@ export function WalletHomeView({
           <div>
             <p className="font-semibold">Tryb pełnomocnika: Halina Kowalczyk (84 l.)</p>
             <p className="mt-0.5">
-              Działasz na podstawie uniwersalnego pełnomocnictwa rodzinnego (bez druku OPO-1).
+              Działasz na podstawie uniwersalnego pełnomocnictwa rodzinnego.
             </p>
           </div>
         </div>
@@ -327,10 +327,10 @@ export function WalletHomeView({
       )}
 
       {/* Pięć filarów przewagi nad mobywatel.ai */}
-      <section aria-label="Pięć kluczowych usprawnień" className="space-y-2">
+      <section aria-label="Usługi obywatelskie" className="space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-sm font-bold text-slate-900">
-            Rozwiązane luki (przetestuj każdą)
+            Twoje usługi
           </h3>
           <button
             type="button"
@@ -346,37 +346,37 @@ export function WalletHomeView({
             {
               pillar: 's2-asystent' as const,
               icon: Bot,
-              badge: 'S2 · AI i sejf PII',
+              badge: 'Asystent AI',
               title: 'Asystent Bielik / PLLuM',
               subtitle: 'Maskowanie danych przed modelem, podgląd planu i bramka skutku prawnego.',
             },
             {
               pillar: 's3-auto-okienko' as const,
               icon: Car,
-              badge: 'S3 · jedno okienko',
-              title: 'Zakup pojazdu 2027 i sprawy resortowe',
-              subtitle: 'Skan dowodu, PCC-3 poza AI, rejestracja z kurierem, kardiolog, gmina i ZUS.',
+              badge: 'Pojazdy i urzędy',
+              title: 'Zakup pojazdu i sprawy urzędowe',
+              subtitle: 'Skan dowodu, kalkulator PCC-3, rejestracja z kurierem, lekarz, gmina i ZUS.',
             },
             {
               pillar: 's4-senior-pelnomocnik' as const,
               icon: Users,
-              badge: 'S4 · bliscy i seniorzy',
+              badge: 'Bliscy i seniorzy',
               title: 'Pełnomocnictwo rodzinne i prosty język',
               subtitle: 'Odbiór pism i e-recept mamy (84 l.) oraz natychmiastowe odwołanie.',
             },
             {
               pillar: 's5-prywatnosc-eudi' as const,
               icon: ShieldAlert,
-              badge: 'S5 · RODO i EUDI',
+              badge: 'Prywatność i RODO',
               title: 'Dziennik dostępu i selektywne SD-JWT',
               subtitle: 'Kto pytał o Twoje dane, zgłoszenie do UODO oraz portfel bez PESEL.',
             },
             {
               pillar: 's1-offline' as const,
               icon: WifiOff,
-              badge: 'S1 · odporność COI',
-              title: 'Ciągłe certyfikaty offline i naprawa błędów',
-              subtitle: 'Test awarii sieci, ważność dokumentów bez internetu i zapis szkiców.',
+              badge: 'Tryb awaryjny',
+              title: 'Dokumenty bez dostępu do sieci',
+              subtitle: 'Ważność mDowodu i e-recept bez internetu oraz zapis szkiców spraw.',
             },
           ].map((item) => {
             const Icon = item.icon;

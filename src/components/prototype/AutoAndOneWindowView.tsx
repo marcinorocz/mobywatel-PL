@@ -320,7 +320,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <QrCode className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  3. Umowa kupna-sprzedaży przez kod QR (wzorzec Diia)
+                  3. Umowa kupna-sprzedaży przez kod QR
                 </h2>
               </div>
               <p className="text-xs text-slate-700">
@@ -356,7 +356,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  4. Deterministyczny kalkulator PCC-3 (poza AI)
+                  4. Kalkulator podatku PCC-3
                 </h2>
               </div>
 
@@ -454,7 +454,7 @@ export function AutoAndOneWindowView({
                   onClick={() => setCourierOrdered(true)}
                   className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
                 >
-                  Zamów rejestrację i dostawę tablic kurierem (standard 01.2027)
+                  Zamów rejestrację i dostawę tablic kurierem
                 </button>
               ) : (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-950">
@@ -465,7 +465,7 @@ export function AutoAndOneWindowView({
 
               <div className="border-t border-slate-200 pt-2.5 space-y-2">
                 <p className="text-xs font-bold text-slate-900">
-                  Cyfrowe użyczenie pojazdu (wzorzec ukraińskiego rozwiązania Diia)
+                  Cyfrowe użyczenie pojazdu
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {['7 dni dla członka rodziny', '30 dni dla współmałżonka'].map((opt) => (
@@ -495,7 +495,7 @@ export function AutoAndOneWindowView({
             <div className="flex items-center gap-2">
               <HeartPulse className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
               <h2 className="font-display text-sm font-bold text-slate-900">
-                Centralna e-Rejestracja (zamiast osobnej aplikacji mojeIKP)
+                Centralna e-Rejestracja
               </h2>
             </div>
             <p className="text-xs text-slate-700">
@@ -524,7 +524,7 @@ export function AutoAndOneWindowView({
             <div className="flex items-center gap-2">
               <Landmark className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
               <h2 className="font-display text-sm font-bold text-slate-900">
-                Powszechne ePłatności gminne (ponad barierę 139 JST)
+                ePłatności gminne
               </h2>
             </div>
             {persona.localTaxBill ? (
@@ -561,7 +561,7 @@ export function AutoAndOneWindowView({
 
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1.5 text-xs">
             <h2 className="font-display text-sm font-bold text-slate-900">
-              ZUS w jednym oknie (bez 2-minutowego kodu z mZUS)
+              Twoje konto ZUS
             </h2>
             <p className="text-slate-700">
               <strong>Status: </strong>

@@ -49,7 +49,8 @@ export const JOURNEYS: JourneyDefinition[] = [
     stepsCount: 6,
     advantageVsReference:
       'Koniec z odsyłaniem przez narzędzie gdzie_zalatwic poza aplikację oraz koniec z czterema osobnymi aplikacjami (mojeIKP, mZUS z dwuminutowym kodem, e-US).',
-    benchmarkSource: 'Ukraina (Diia — zakup przez QR i użyczenie auta) oraz Singapur (LifeSG)',
+    benchmarkSource:
+      'Ukraina (Diia — zakup pojazdu przez QR i cyfrowe użyczenie auta, wzorzec funkcji Share Car) oraz Singapur (LifeSG)',
   },
   {
     code: 'S4',
@@ -80,7 +81,7 @@ export const BENCHMARK_CARDS = [
     country: 'Ukraina (Diia i Diia.AI)',
     metric: 'Ponad 24 mln użytkowników i 25 000 podmiotów prywatnych',
     lesson:
-      'Czteroetapowa anonimizacja danych osobowych (PII) przed modelem językowym (Diia.AI), zakup pojazdu przez kod QR oraz cyfrowe użyczenie auta.',
+      'Czteroetapowa anonimizacja danych osobowych (PII) przed modelem językowym (Diia.AI), zakup pojazdu przez kod QR oraz cyfrowe użyczenie auta (wzorzec ukraińskiej funkcji Share Car).',
   },
   {
     country: 'Singapur (LifeSG i Singpass)',
@@ -141,7 +142,7 @@ export const BACKLOG_DONE: BacklogItem[] = [
     id: 'MVP-04',
     title: 'Proces zakupu pojazdu 2027 (skan aparatem, kod QR, PCC-3 poza AI, użyczenie)',
     detail:
-      'Wykrywanie cofniętego licznika w CEPiK, deterministyczne obliczanie podatku PCC-3 (2% oraz zwolnienia ustawowe), rejestracja z kurierem i cyfrowe użyczenie auta.',
+      'Wykrywanie cofniętego licznika w CEPiK, deterministyczne obliczanie podatku PCC-3 (2% oraz zwolnienia ustawowe), rejestracja z kurierem i cyfrowe użyczenie auta (wzorzec ukraińskiej funkcji Share Car w aplikacji Diia).',
     tag: 'Filar 3',
   },
   {

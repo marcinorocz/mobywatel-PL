@@ -242,7 +242,7 @@ export function AssistantPiiView({
         <div className="flex items-center justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
-              Ścieżka S2 · polskie modele i sejf danych osobowych
+              Asystent AI i sejf danych osobowych
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
               Sprawczy asystent za sejfem danych osobowych

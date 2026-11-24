@@ -78,7 +78,7 @@ export function SeniorProxyView({
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
-              Ścieżka S4 · bliscy i seniorzy (wzorzec Danii — 97%)
+              Bliscy i seniorzy
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
               Uniwersalne pełnomocnictwo rodzinne
@@ -88,8 +88,8 @@ export function SeniorProxyView({
         </div>
 
         <p className="text-xs leading-relaxed text-slate-700">
-          Zastępuje wąski rejestr podatkowy CRPO i papierowy druk OPO-1 jednym upoważnieniem dla
-          e-Doręczeń, recept, ZUS oraz urzędów gminnych — z natychmiastowym odwołaniem przez seniora.
+          Jedno upoważnienie rodzinne dla e-Doręczeń, recept, ZUS oraz urzędów gminnych — z
+          natychmiastowym odwołaniem przez seniora.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -154,7 +154,7 @@ export function SeniorProxyView({
         </div>
         <p className="text-[11px]">
           {proxyRevoked
-            ? 'Dostęp córki do skrzynki e-Doręczeń i e-recept mamy został natychmiast zablokowany w dzienniku audytu (bez formularza OPO-1).'
+            ? 'Dostęp córki do skrzynki e-Doręczeń i e-recept mamy został natychmiast zablokowany w dzienniku audytu.'
             : 'Zakres obejmuje skrzynkę e-Doręczeń, e-recepty oraz sprawy gminne i ZUS.'}
         </p>
       </div>
