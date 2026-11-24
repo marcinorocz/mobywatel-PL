@@ -43,8 +43,8 @@ export function OfflinePkiView({
       <div className="rounded-xl border border-slate-200 bg-white p-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase text-[#991B1B]">
-              Ścieżka S1 · Odporność offline
+            <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
+              Ścieżka S1 · odporność offline
             </span>
             <h2 className="mt-0.5 font-display text-base font-bold text-slate-900">
               Ciągła odnowa certyfikatów offline

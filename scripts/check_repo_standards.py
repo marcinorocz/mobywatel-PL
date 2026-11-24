@@ -92,6 +92,14 @@ def main() -> int:
         for line_no, line in enumerate(content.splitlines(), start=1):
             if EMOJI_PATTERN.search(line):
                 errors.append(f"{rel}:{line_no} — wykryto zakazaną emotkę lub piktogram Unicode.")
+            if (
+                rel.as_posix().startswith("src/components/")
+                and file_path.suffix == ".tsx"
+                and re.search(r"\buppercase\b", line)
+            ):
+                errors.append(
+                    f"{rel}:{line_no} — zakazana klasa CSS 'uppercase' (stosuj polski sentence case)."
+                )
             for pat in SECRET_PATTERNS:
                 if pat.search(line):
                     errors.append(f"{rel}:{line_no} — wykryto potencjalny wzorzec sekretu lub tokenu API.")

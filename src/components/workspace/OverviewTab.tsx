@@ -10,8 +10,8 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
-          mObywatel-PL · Przegląd projektu
+        <p className="font-mono text-xs text-[#991B1B]">
+          mObywatel-PL · przegląd projektu
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Ewolucja bez rewolucji dla 13,5 miliona użytkowników.
@@ -54,12 +54,12 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
           <h3 className="font-display text-lg font-bold text-slate-900">Dla kogo projektujemy</h3>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
             <li>
-              <strong className="text-slate-900">Anna Nowak (52 l., Kraków):</strong> kupno auta P2P,
-              podatek gminny bez prowizji oraz obsługa spraw 84-letniej mamy.
+              <strong className="text-slate-900">Anna Nowak (52 l., Kraków):</strong> zakup pojazdu między
+              obywatelami, podatek gminny bez prowizji oraz obsługa spraw 84-letniej mamy.
             </li>
             <li>
-              <strong className="text-slate-900">Halina Kowalczyk (84 l., Tarnów):</strong> Tryb
-              Seniora WCAG 2.2 AAA, głosowe komendy oraz odczyt pism przez córkę bez papierowego
+              <strong className="text-slate-900">Halina Kowalczyk (84 l., Tarnów):</strong> tryb
+              seniora WCAG 2.2 AAA, głosowe komendy oraz odczyt pism przez córkę bez papierowego
               OPO-1.
             </li>
             <li>
@@ -82,7 +82,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
               zamiast wylogowań przy rotacji certyfikatów.
             </li>
             <li>
-              <strong className="text-slate-900">Prywatność przed AI:</strong> jawny Sejf danych
+              <strong className="text-slate-900">Prywatność przed AI:</strong> jawny sejf danych
               osobowych zamiast wysyłania surowego PESEL do chmury.
             </li>
             <li>
@@ -130,7 +130,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
               key={card.country}
               className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
             >
-              <p className="font-mono text-xs font-semibold uppercase tracking-wide text-[#1E3A8A]">
+              <p className="font-mono text-xs font-semibold text-[#1E3A8A]">
                 {card.country}
               </p>
               <p className="mt-1 font-display text-base font-bold text-slate-900">{card.metric}</p>
@@ -159,12 +159,12 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             {
               tab: 'plan-prac' as const,
               title: 'Plan prac',
-              desc: 'Zrealizowane moduły, etapy wdrożenia COI oraz cztery otwarte pytania ustawowe.',
+              desc: 'Zrealizowane moduły, etapy wdrożenia przez COI oraz cztery otwarte pytania ustawowe.',
             },
             {
               tab: 'sejm' as const,
-              title: 'Prezentacja w Sejmie',
-              desc: 'Pięciominutowy scenariusz wystąpienia oraz gotowy opis zgłoszenia do mobywatel.ai.',
+              title: 'Prezentacja w Sejmie RP',
+              desc: 'Pięciominutowy scenariusz wystąpienia oraz gotowy opis zgłoszenia na platformę mobywatel.ai.',
             },
           ].map((item) => (
             <button

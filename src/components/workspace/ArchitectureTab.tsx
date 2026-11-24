@@ -5,15 +5,15 @@ export function ArchitectureTab() {
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
-          mObywatel-PL · Architektura i prawo
+        <p className="font-mono text-xs text-[#991B1B]">
+          mObywatel-PL · architektura i prawo
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
           Ochrona danych przed AI, obliczenia poza modelem i dowody jakości
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-700">
-          Projekt oddziela warstwę językową od obliczeń prawno-podatkowych oraz zamyka dane osobowe
-          obywatela w dwuetapowym Sejfie danych osobowych przed każdym wywołaniem modelu
+          Projekt oddziela warstwę językową od obliczeń prawno-podatkowych oraz izoluje dane osobowe
+          obywatela w dwuetapowym sejfie danych osobowych przed każdym wywołaniem modelu
           Bielik lub PLLuM.
         </p>
       </section>
@@ -36,7 +36,7 @@ export function ArchitectureTab() {
             },
             {
               step: 'Krok 2',
-              name: 'Pośrednik PHP + druga linia',
+              name: 'Pośrednik PHP i druga warstwa ochrony',
               desc: 'Ponowne czyszczenie wzorców PII, blokada obcych źródeł i limit 25 zapytań na 10 min.',
             },
             {
@@ -52,7 +52,7 @@ export function ArchitectureTab() {
             {
               step: 'Krok 5',
               name: 'Bramka skutku i RODO',
-              desc: 'Skutek prawny dopiero po potwierdzeniu biometrią oraz zapis w Dzienniku dostępu do danych.',
+              desc: 'Skutek prawny dopiero po potwierdzeniu biometrią oraz zapis w dzienniku dostępu do danych.',
             },
           ].map((box) => (
             <div
@@ -95,7 +95,7 @@ export function ArchitectureTab() {
             <p className="font-mono text-xs text-slate-500">Higiena i standard repozytorium</p>
             <p className="mt-1 font-display text-2xl font-bold text-emerald-900">Czysty audyt CI</p>
             <p className="mt-1 text-xs text-slate-700">
-              Ścisły TypeScript, kontrola PHP i Python, 0 emotek, 0 sekretów w szablonach i pełna
+              Ścisły TypeScript, kontrola PHP i Python, brak emotikon, brak ukrytych sekretów w szablonach i pełna
               polszczyzna UTF-8.
             </p>
           </div>
@@ -143,7 +143,7 @@ export function ArchitectureTab() {
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-[#1E3A8A]" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-slate-900">
-              Źródła danych i benchmarków
+              Źródła danych i analiz porównawczych
             </h2>
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">

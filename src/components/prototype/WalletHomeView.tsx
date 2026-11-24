@@ -71,7 +71,7 @@ export function WalletHomeView({
 
     if (!Recognition) {
       setVoiceFeedback(
-        'Twoja przeglądarka nie obsługuje rozpoznawania mowy na żywo — wybierz jedną z gotowych komend głosowych poniżej.'
+        'Twoja przeglądarka nie obsługuje rozpoznawania mowy w czasie rzeczywistym — wybierz jedną z gotowych komend głosowych poniżej.'
       );
       return;
     }
@@ -82,7 +82,7 @@ export function WalletHomeView({
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       setIsListening(true);
-      setVoiceFeedback('Słucham polecenia po polsku…');
+      setVoiceFeedback('Słucham polecenia…');
       rec.onresult = (ev) => {
         const transcript = ev.results?.[0]?.[0]?.transcript ?? '';
         setIsListening(false);
@@ -107,8 +107,8 @@ export function WalletHomeView({
     return (
       <div className="space-y-4 text-slate-950">
         <div className="rounded-2xl border-2 border-slate-900 bg-white p-4">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#991B1B]">
-            Tryb Seniora (WCAG 2.2 AAA · Wysoki kontrast)
+          <p className="font-mono text-xs font-bold text-[#991B1B]">
+            Tryb seniora (WCAG 2.2 AAA · wysoki kontrast)
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold leading-snug text-slate-950">
             Dzień dobry, {persona.firstName}
@@ -176,7 +176,7 @@ export function WalletHomeView({
         </div>
 
         <div className="rounded-2xl border-2 border-slate-300 bg-slate-50 p-3 space-y-2">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-800">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
             <Volume2 className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
             Przykładowe komendy głosowe do przetestowania:
           </p>
@@ -230,7 +230,7 @@ export function WalletHomeView({
           <div>
             <p className="font-semibold">Tryb pełnomocnika: Halina Kowalczyk (84 l.)</p>
             <p className="mt-0.5">
-              Działasz na podstawie Uniwersalnego Pełnomocnictwa Rodzinnego (bez druku OPO-1).
+              Działasz na podstawie uniwersalnego pełnomocnictwa rodzinnego (bez druku OPO-1).
             </p>
           </div>
         </div>
@@ -264,19 +264,19 @@ export function WalletHomeView({
 
           <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-slate-200/80 bg-white/90 p-3 text-xs">
             <div>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-500">
+              <span className="block text-[10px] text-slate-500">
                 Posiadacz
               </span>
               <strong className="text-slate-900">{persona.fullName}</strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-500">
+              <span className="block text-[10px] text-slate-500">
                 Numer dokumentu
               </span>
               <strong className="font-mono text-slate-900">{mainDoc.number}</strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-500">
+              <span className="block text-[10px] text-slate-500">
                 Identyfikator PESEL
               </span>
               <strong className="font-mono text-slate-900">
@@ -288,7 +288,7 @@ export function WalletHomeView({
               </strong>
             </div>
             <div>
-              <span className="block text-[10px] uppercase tracking-wide text-slate-500">
+              <span className="block text-[10px] text-slate-500">
                 Ważność
               </span>
               <strong className="text-slate-900">{mainDoc.validUntil}</strong>
@@ -337,7 +337,7 @@ export function WalletHomeView({
             onClick={onEnableSeniorMode}
             className="text-xs font-semibold text-[#991B1B] underline"
           >
-            Włącz Tryb Seniora
+            Włącz tryb seniora
           </button>
         </div>
 
@@ -346,21 +346,21 @@ export function WalletHomeView({
             {
               pillar: 's2-asystent' as const,
               icon: Bot,
-              badge: 'S2 · AI + Sejf PII',
+              badge: 'S2 · AI i sejf PII',
               title: 'Asystent Bielik / PLLuM',
               subtitle: 'Maskowanie danych przed modelem, podgląd planu i bramka skutku prawnego.',
             },
             {
               pillar: 's3-auto-okienko' as const,
               icon: Car,
-              badge: 'S3 · Jedno Okienko',
-              title: 'Auto P2P 2027 i sprawy resortowe',
+              badge: 'S3 · jedno okienko',
+              title: 'Zakup pojazdu 2027 i sprawy resortowe',
               subtitle: 'Skan dowodu, PCC-3 poza AI, rejestracja z kurierem, kardiolog, gmina i ZUS.',
             },
             {
               pillar: 's4-senior-pelnomocnik' as const,
               icon: Users,
-              badge: 'S4 · Bliscy i Seniorzy',
+              badge: 'S4 · bliscy i seniorzy',
               title: 'Pełnomocnictwo rodzinne i prosty język',
               subtitle: 'Odbiór pism i e-recept mamy (84 l.) oraz natychmiastowe odwołanie.',
             },
@@ -374,7 +374,7 @@ export function WalletHomeView({
             {
               pillar: 's1-offline' as const,
               icon: WifiOff,
-              badge: 'S1 · Odporność COI',
+              badge: 'S1 · odporność COI',
               title: 'Ciągłe certyfikaty offline i naprawa błędów',
               subtitle: 'Test awarii sieci, ważność dokumentów bez internetu i zapis szkiców.',
             },
@@ -391,7 +391,7 @@ export function WalletHomeView({
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[10px] font-semibold uppercase text-slate-500">
+                  <span className="block font-mono text-[10px] font-semibold text-slate-500">
                     {item.badge}
                   </span>
                   <span className="block text-sm font-bold text-slate-900">{item.title}</span>

@@ -68,4 +68,17 @@ describe('Sejf danych osobowych (pii-vault)', () => {
       assertNoRawPIILeak('Tekst z numerem 74041812326', ['74041812326'])
     ).toThrow(/Wyciek|wyciek/i);
   });
+
+  it('odtwarza zmapowany [KWOTA_1] i oczyszcza niezmapowane znaczniki wygenerowane przez LLM', () => {
+    const modelReply =
+      'Podatek PCC-3 dla pojazdu [POJAZD_1] wynosi [KWOTA_1], a opłata dodatkowa to [KWOTA_2].';
+    const restored = detokenizePII(modelReply, {
+      '[KWOTA_1]': '900 zł',
+    });
+
+    expect(restored).toContain('900 zł');
+    expect(restored).toContain('wybrany pojazd');
+    expect(restored).toContain('wyliczoną kwotę');
+    expect(restored).not.toMatch(/\[[A-Z]+_\d+\]/);
+  });
 });

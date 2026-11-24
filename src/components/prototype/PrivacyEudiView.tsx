@@ -34,13 +34,13 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
   > = {
     kasa18: {
       title: 'Kasa samoobsługowa (tylko wiek >= 18 lat)',
-      requester: 'Sieć sklepów spożywczych · Weryfikacja wieku',
+      requester: 'Sieć sklepów spożywczych · weryfikacja wieku',
       disclosed: [{ label: 'Potwierdzenie wieku', value: 'Ukończono 18 lat (TAK)' }],
       hidden: ['Imię i nazwisko', 'Numer PESEL / identyfikator eIDAS', 'Adres zamieszkania', 'Zdjęcie'],
     },
     wypozyczalnia: {
       title: 'Wypożyczalnia auta w UE',
-      requester: 'Wypożyczalnia Samochodów Lotnisko · eIDAS 2.0',
+      requester: 'Wypożyczalnia samochodów na lotnisku · eIDAS 2.0',
       disclosed: [
         { label: 'Imię i nazwisko', value: persona.fullName },
         { label: 'Uprawnienia kierowcy', value: 'Kategoria B — aktywne' },
@@ -104,8 +104,8 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
       {subTab === 'eudi' ? (
         <div className="space-y-3">
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
-            <span className="font-mono text-[10px] font-semibold uppercase text-[#1E3A8A]">
-              Ścieżka S5 · eIDAS 2.0 i tryb bez-PESEL
+            <span className="font-mono text-[10px] font-semibold text-[#1E3A8A]">
+              Ścieżka S5 · eIDAS 2.0 i tryb bez PESEL
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
               Selektywne ujawnianie danych (SD-JWT)
@@ -203,11 +203,11 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <span className="font-mono text-[10px] font-semibold uppercase text-[#991B1B]">
-                  Wzorzec estońskiego Data Trackera
+                <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
+                  Wzorzec estońskiego rejestru Data Tracker
                 </span>
                 <h2 className="font-display text-base font-bold text-slate-900">
-                  Polski Dziennik dostępu do danych
+                  Polski dziennik dostępu do danych
                 </h2>
               </div>
               <ShieldCheck className="h-5 w-5 shrink-0 text-[#1E3A8A]" aria-hidden="true" />

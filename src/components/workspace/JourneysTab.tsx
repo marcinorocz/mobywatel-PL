@@ -10,8 +10,8 @@ export function JourneysTab({ onLaunchJourney }: JourneysTabProps) {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
-          mObywatel-PL · Ścieżki S1–S5
+        <p className="font-mono text-xs text-[#991B1B]">
+          mObywatel-PL · ścieżki S1–S5
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
           Pięć ścieżek weryfikujących przewagę nad mobywatel.ai

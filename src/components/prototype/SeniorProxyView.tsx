@@ -77,11 +77,11 @@ export function SeniorProxyView({
       <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase text-[#991B1B]">
-              Ścieżka S4 · Bliscy i seniorzy (wzorzec Danii — 97%)
+            <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
+              Ścieżka S4 · bliscy i seniorzy (wzorzec Danii — 97%)
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
-              Uniwersalne Pełnomocnictwo Rodzinne
+              Uniwersalne pełnomocnictwo rodzinne
             </h2>
           </div>
           <Users className="h-5 w-5 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function SeniorProxyView({
 
         <p className="text-xs leading-relaxed text-slate-700">
           Zastępuje wąski rejestr podatkowy CRPO i papierowy druk OPO-1 jednym upoważnieniem dla
-          e-Doręczeń, recept, ZUS i spraw gminnych — z natychmiastowym odwołaniem przez seniora.
+          e-Doręczeń, recept, ZUS oraz urzędów gminnych — z natychmiastowym odwołaniem przez seniora.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -98,7 +98,7 @@ export function SeniorProxyView({
             onClick={onToggleSeniorMode}
             className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-900 hover:border-[#991B1B]"
           >
-            Przełącz Tryb Seniora (WCAG AAA)
+            Przełącz tryb seniora (WCAG AAA)
           </button>
 
           {!proxyRevoked && persona.id !== 'halina' && (
@@ -180,7 +180,7 @@ export function SeniorProxyView({
             </div>
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
-              <span className="mb-1 block font-mono text-[10px] uppercase text-slate-500">
+              <span className="mb-1 block font-mono text-[10px] text-slate-500">
                 Oryginał z e-Doręczeń (język urzędniczy)
               </span>
               {targetLetter.bureaucraticText}
@@ -196,7 +196,7 @@ export function SeniorProxyView({
               <span>
                 {simplifying
                   ? 'Tłumaczenie przez Bielika…'
-                  : 'Wyjaśnij prostym językiem (Bielik / bez danych wrażliwych)'}
+                  : 'Wyjaśnij prostym językiem (Bielik; bez danych wrażliwych)'}
               </span>
             </button>
 

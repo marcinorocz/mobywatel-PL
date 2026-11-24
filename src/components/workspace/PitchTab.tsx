@@ -18,8 +18,8 @@ export function PitchTab() {
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
-          mObywatel-PL · Prezentacja w Sejmie RP
+        <p className="font-mono text-xs text-[#991B1B]">
+          mObywatel-PL · prezentacja w Sejmie RP
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
           Pięciominutowe wystąpienie dla komisji oraz gotowy opis zgłoszenia
@@ -61,15 +61,15 @@ export function PitchTab() {
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <h3 className="font-display text-base font-bold text-slate-900">Teza produktowa</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            Nie wyrzucamy mObywatela, z którego korzysta 13,5 mln Polaków. Usuwamy pojedynczy punkt
+            Nie zastępujemy mObywatela, z którego korzysta 13,5 mln Polaków. Usuwamy pojedynczy punkt
             awarii przy certyfikatach i łączymy rozproszone aplikacje w jedno okno.
           </p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <h3 className="font-display text-base font-bold text-slate-900">Dowody liczbowe</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            72% wykluczonych seniorów w Polsce wobec 97% adopcji w Danii, tylko 139 gmin w
-            ePłatnościach oraz wynik proaktywności 0,46 w indeksie OECD.
+            72% wykluczonych seniorów w Polsce wobec 97% adopcji w Danii; tylko 139 gmin korzysta z
+            ePłatności oraz wynik proaktywności 0,46 w indeksie OECD.
           </p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -77,8 +77,8 @@ export function PitchTab() {
             Dwa postulaty ustawowe
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            Ustawa o Uniwersalnym Pełnomocnictwie Cyfrowym (zastępującym wąskie CRPO) oraz
-            obowiązek raportowania zapytań rejestrów do Polskiego Dziennika dostępu.
+            Ustawa o uniwersalnym pełnomocnictwie cyfrowym (zastępującym wąskie CRPO) oraz
+            obowiązek raportowania zapytań rejestrów do polskiego dziennika dostępu.
           </p>
         </article>
       </section>
@@ -122,7 +122,7 @@ export function PitchTab() {
           <PlaySquare className="mt-0.5 h-5 w-5 text-[#1E3A8A]" aria-hidden="true" />
           <div>
             <h2 className="font-display text-base font-bold text-slate-900">
-              Miejsce na 90-sekundowe nagranie wideo (Dodatkowy link w zgłoszeniu)
+              Miejsce na 90-sekundowe nagranie wideo (dodatkowy link w zgłoszeniu)
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">
               Po ostatecznym wdrożeniu pod adresem orocz.com/ai/mobywatel nagramy 90-sekundowe

@@ -74,16 +74,16 @@ export function BacklogTab() {
     <div className="space-y-10">
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#991B1B]">
-            mObywatel-PL · Plan prac
+          <p className="font-mono text-xs text-[#991B1B]">
+            mObywatel-PL · plan prac
           </p>
           <span className="font-mono text-xs text-slate-500">Stan na dzień: 24.11.2026</span>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
-          Co działa w prototypie, co czeka na COI i o czym zdecydować w Sejmie
+          Co działa w prototypie, co czeka na COI i o czym zdecydować w Sejmie RP
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-700">
-          Po analizie ok. 30 publicznych repozytoriów konkursowych świadomie nie kopiowaliśmy
+          Po analizie około 30 publicznych repozytoriów konkursowych świadomie nie kopiowaliśmy
           zatłoczonych katalogów dziesięciu zdarzeń życiowych ani funkcji pobocznych, przenosząc
           rozszerzenia wtórne do fazy drugiej oraz skupiając całą energię na pięciu kluczowych
           lukach systemowych.
@@ -100,7 +100,7 @@ export function BacklogTab() {
       />
 
       <BacklogSection
-        title="Kolejne etapy wdrożenia COI (Faza 2–3 / 2027)"
+        title="Kolejne etapy wdrożenia COI (faza 2–3 / 2027)"
         subtitle="Pozycje wymagające integracji po stronie rejestrów centralnych, wybrane po analizie rynku i konkurencji."
         items={BACKLOG_NEXT}
         tone="next"

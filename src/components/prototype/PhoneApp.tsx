@@ -52,7 +52,7 @@ export function PhoneApp({
           ) : (
             <Wifi className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
           )}
-          <span>{isOffline ? 'OFFLINE' : '5G'}</span>
+          <span>{isOffline ? 'Brak sieci' : '5G'}</span>
         </span>
       </div>
 

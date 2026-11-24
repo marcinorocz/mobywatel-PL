@@ -132,7 +132,7 @@ export function AutoAndOneWindowView({
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          Auto P2P 2027
+          Zakup auta 2027
         </button>
         <button
           type="button"
@@ -143,7 +143,7 @@ export function AutoAndOneWindowView({
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          Jedno Okienko (4 apki)
+          Jedno okienko (4 usługi)
         </button>
       </div>
 
@@ -187,7 +187,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <Camera className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  1. Skan aparatem dowodu rejestracyjnego
+                  1. Skan dowodu rejestracyjnego aparatem
                 </h2>
               </div>
               <p className="text-xs text-slate-700">
@@ -246,7 +246,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <Car className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  2. Weryfikacja historii w CEPiK i UFG
+                  2. Weryfikacja historii pojazdu w CEPiK i UFG
                 </h2>
               </div>
 
@@ -294,7 +294,7 @@ export function AutoAndOneWindowView({
                     <span>Pojazd zweryfikowany: Skoda Octavia 1.5 TSI (2022)</span>
                   </div>
                   <p className="text-slate-800">
-                    Nr rej.: <strong>KR 8N412</strong> · Przebieg spójny: <strong>68 410 km</strong>
+                    Nr rej.: <strong>KR 8N412</strong> · przebieg spójny: <strong>68 410 km</strong>
                   </p>
                   <p className="text-slate-700">
                     OC w Warta ważne do 18.08.2027 · brak zgłoszeń kradzieży i szkód całkowitych.
@@ -438,7 +438,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  5. Rejestracja 2027 z kurierem i Cyfrowe użyczenie auta
+                  5. Rejestracja 2027 z kurierem i cyfrowe użyczenie pojazdu
                 </h2>
               </div>
 
@@ -459,13 +459,13 @@ export function AutoAndOneWindowView({
               ) : (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-950">
                   <strong>Zlecono rejestrację nr CEP/2027/8142:</strong> tymczasowy mDowód
-                  rejestracyjny już w portfelu, tablice dotrą kurierem w 48 h.
+                  rejestracyjny jest już w portfelu, a tablice dotrą kurierem w 48 godzin.
                 </div>
               )}
 
               <div className="border-t border-slate-200 pt-2.5 space-y-2">
                 <p className="text-xs font-bold text-slate-900">
-                  Cyfrowe użyczenie auta (wzorzec ukraińskiej funkcji Share Car)
+                  Cyfrowe użyczenie pojazdu (wzorzec ukraińskiego rozwiązania Diia)
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {['7 dni dla członka rodziny', '30 dni dla współmałżonka'].map((opt) => (
@@ -489,13 +489,13 @@ export function AutoAndOneWindowView({
           )}
         </div>
       ) : (
-        /* Jedno Okienko: likwidacja rozbicia na mojeIKP, mZUS, e-US i barierę 139 gmin */
+        /* Jedno okienko: likwidacja rozbicia na mojeIKP, mZUS, e-US i barierę 139 gmin */
         <div className="space-y-3">
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
             <div className="flex items-center gap-2">
               <HeartPulse className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
               <h2 className="font-display text-sm font-bold text-slate-900">
-                Centralna e-Rejestracja (zamiast osobnej apki mojeIKP)
+                Centralna e-Rejestracja (zamiast osobnej aplikacji mojeIKP)
               </h2>
             </div>
             <p className="text-xs text-slate-700">

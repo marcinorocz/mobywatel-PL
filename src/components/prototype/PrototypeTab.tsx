@@ -29,11 +29,11 @@ export function PrototypeTab(props: PrototypeTabProps) {
   const juryControls = (
     <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <div>
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#991B1B]">
+        <p className="font-mono text-[11px] font-semibold text-[#991B1B]">
           Przewodnik dla jury (test w 3 minuty)
         </p>
         <h2 className="mt-1 font-display text-xl font-bold text-slate-900">
-          mObywatel-PL: Odporny, Suwerenny, Dla Wszystkich
+          mObywatel-PL: odporny, suwerenny, dla wszystkich
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
           Klikaj bezpośrednio w ramkę telefonu obok albo użyj skrótów poniżej, aby przetestować
@@ -97,7 +97,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Tryb Seniora (WCAG AAA): {props.seniorMode ? 'Włączony' : 'Wyłączony'}
+            Tryb seniora (WCAG AAA): {props.seniorMode ? 'Włączony' : 'Wyłączony'}
           </button>
 
           <button

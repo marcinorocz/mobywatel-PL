@@ -172,7 +172,24 @@ export function tokenizePII(
 }
 
 /**
- * Odtwarza oryginalne dane osobowe lokalnie w przeglądarce na podstawie mapy znaczników.
+ * Zamienia ewentualne niezmapowane znaczniki w nawiasach kwadratowych wygenerowane przez LLM.
+ */
+const UNMAPPED_TOKEN_FALLBACKS: Array<[RegExp, string]> = [
+  [/\[KWOTA_\d+\]/g, 'wyliczoną kwotę'],
+  [/\[POJAZD_\d+\]/g, 'wybrany pojazd'],
+  [/\[OSOBA_\d+\]/g, 'wskazaną osobę'],
+  [/\[PESEL_\d+\]/g, 'numer PESEL'],
+  [/\[DOWOD_\d+\]/g, 'numer dokumentu'],
+  [/\[VIN_\d+\]/g, 'numer VIN'],
+  [/\[ADRES_\d+\]/g, 'wskazany adres'],
+  [/\[EMAIL_\d+\]/g, 'adres e-mail'],
+  [/\[TELEFON_\d+\]/g, 'numer telefonu'],
+  [/\[[A-Z]+_\d+\]/g, 'wskazane dane'],
+];
+
+/**
+ * Odtwarza oryginalne dane osobowe lokalnie w przeglądarce na podstawie mapy znaczników
+ * oraz usuwa ewentualne niepowiązane tokeny wyemitowane przez model językowy.
  */
 export function detokenizePII(
   text: string,
@@ -182,6 +199,9 @@ export function detokenizePII(
   const tokens = Object.keys(tokenMap).sort((a, b) => b.length - a.length);
   for (const token of tokens) {
     restored = restored.split(token).join(tokenMap[token]);
+  }
+  for (const [pattern, replacement] of UNMAPPED_TOKEN_FALLBACKS) {
+    restored = restored.replace(pattern, replacement);
   }
   return restored;
 }

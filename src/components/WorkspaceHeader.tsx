@@ -63,7 +63,7 @@ export function WorkspaceHeader({
             <span className="block font-display text-sm font-bold tracking-tight text-slate-900">
               mObywatel-PL
             </span>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-600">
+            <span className="block font-mono text-[10px] text-slate-600">
               Panel projektu
             </span>
           </span>

@@ -1,8 +1,8 @@
 /**
- * Zweryfikowane dane merytoryczne dla zakładek Panelu projektu mobywatel-PL.
+ * Zweryfikowane dane merytoryczne dla zakładek panelu projektu mobywatel-PL.
  *
  * Wszystkie wskaźniki liczbowe pochodzą z analizy UX (OECD, Eurostat, GUS, ONZ),
- * audytu kodu referencyjnego mobywatel.ai oraz skanu publicznych repozytoriów GitHub (24.11.2026).
+ * audytu kodu referencyjnego mobywatel.ai oraz przeglądu publicznych repozytoriów GitHub (24.11.2026).
  */
 
 import type { PillarRoute } from './scenarios-a2ui';
@@ -21,90 +21,90 @@ export const JOURNEYS: JourneyDefinition[] = [
   {
     code: 'S1',
     pillar: 's1-offline',
-    title: 'Awaria sieci i ciągła odnowa certyfikatów offline',
+    title: 'Awaria sieci i ciągła odnowa certyfikatów w trybie offline',
     chain:
-      'Wykrycie braku sieci -> lokalny sejf SD-JWT -> okazanie mDowodu, e-recepty i wieku 18+ -> próba żywego rejestru -> trzyczęściowy ekran naprawy z zapisem szkicu',
+      'Wykrycie braku sieci -> lokalny sejf SD-JWT -> okazanie mDowodu, e-recepty i potwierdzenia wieku 18+ -> próba połączenia z rejestrem -> trzyczęściowy ekran naprawy z zapisem szkicu',
     stepsCount: 4,
     advantageVsReference:
-      'Prototyp referencyjny mobywatel.ai nie ma trybu offline i odpytuje serwer co 1,2 s. My eliminujemy kryzysy z 5 sierpnia i 16–17 listopada 2026 r.',
-    benchmarkSource: 'Raport awarii COI 2026 + architektura EUDI Wallet ARF',
+      'Prototyp referencyjny mobywatel.ai nie obsługuje trybu offline i odpytuje serwer co 1,2 sekundy. My eliminujemy kryzysy z 5 sierpnia oraz 16–17 listopada 2026 r.',
+    benchmarkSource: 'Raport awarii COI 2026 oraz architektura EUDI Wallet ARF',
   },
   {
     code: 'S2',
     pillar: 's2-asystent',
-    title: 'Polskie modele AI za Sejfem danych osobowych',
+    title: 'Polskie modele AI za sejfem danych osobowych',
     chain:
-      'Intencja obywatela -> tokenizacja PII w przeglądarce -> pośrednik PHP -> Bielik 11B lub PLLuM 12B (CloudFerro UE) -> podgląd planu działań -> bramka skutku prawnego',
+      'Intencja obywatela -> tokenizacja danych osobowych (PII) w przeglądarce -> pośrednik PHP -> Bielik 11B lub PLLuM 12B (CloudFerro, UE) -> podgląd planu działań -> bramka skutku prawnego',
     stepsCount: 5,
     advantageVsReference:
-      'Wersja przeglądarkowa mobywatel.ai działa na skryptach bez AI, a wersja serwerowa wysyła surowe dane do chmury. U nas 0 wycieków PII potwierdzają testy i podgląd na żywo.',
-    benchmarkSource: 'Ukraina (Diia.AI — 4-etapowa ochrona PII) + UK (GOV.UK Chat)',
+      'Wersja przeglądarkowa mobywatel.ai działa na skryptach bez AI, a wersja serwerowa wysyła surowe dane do chmury. U nas brak wycieków PII potwierdzają testy automatyczne oraz podgląd na żywo.',
+    benchmarkSource: 'Ukraina (Diia.AI — 4-etapowa ochrona danych) i Wielka Brytania (GOV.UK Chat)',
   },
   {
     code: 'S3',
     pillar: 's3-auto-okienko',
-    title: 'Kupno-sprzedaż auta 2027 oraz Jedno Okienko',
+    title: 'Kupno i sprzedaż pojazdu w 2027 roku oraz jedno okienko',
     chain:
-      'Skan aparatem dowodu rejestracyjnego -> CEPiK i UFG (flaga licznika) -> umowa QR -> deterministyczny PCC-3 poza AI -> rejestracja z kurierem + cyfrowe użyczenie auta',
+      'Skan dowodu rejestracyjnego aparatem -> CEPiK i UFG (flaga licznika) -> umowa w formie kodu QR -> deterministyczny PCC-3 poza AI -> rejestracja z kurierem i cyfrowe użyczenie pojazdu',
     stepsCount: 6,
     advantageVsReference:
-      'Koniec z odsyłaniem przez narzędzie gdzie_zalatwic poza aplikację i koniec z 4 osobnymi apkami (mojeIKP, mZUS z 2-minutowym kodem, e-US).',
-    benchmarkSource: 'Ukraina (Diia P2P + Share Car) + Singapur (LifeSG)',
+      'Koniec z odsyłaniem przez narzędzie gdzie_zalatwic poza aplikację oraz koniec z czterema osobnymi aplikacjami (mojeIKP, mZUS z dwuminutowym kodem, e-US).',
+    benchmarkSource: 'Ukraina (Diia — zakup przez QR i użyczenie auta) oraz Singapur (LifeSG)',
   },
   {
     code: 'S4',
     pillar: 's4-senior-pelnomocnik',
-    title: 'Tryb Seniora (WCAG 2.2 AA/AAA) i Pełnomocnictwo Rodzinne',
+    title: 'Tryb seniora (WCAG 2.2 AA/AAA) oraz pełnomocnictwo rodzinne',
     chain:
-      '1-klikowy Tryb Seniora -> obsługa głosowa i duży kontrast -> przełączenie w kontekst 84-letniej mamy -> uproszczenie pisma z e-Doręczeń -> 1-klikowe odwołanie pełnomocnictwa',
+      'Uruchomienie trybu seniora jednym kliknięciem -> obsługa głosowa i wysoki kontrast -> przełączenie w kontekst 84-letniej mamy -> uproszczenie pisma z e-Doręczeń -> natychmiastowe odwołanie pełnomocnictwa',
     stepsCount: 4,
     advantageVsReference:
-      'Adresuje 72-procentowe wykluczenie seniorów 65–74 lata w Polsce oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i papierowy druk OPO-1.',
-    benchmarkSource: 'Dania (Digital Post — 97% adopcji seniorów dzięki delegacji)',
+      'Likwiduje 72-procentowe wykluczenie seniorów w wieku 65–74 lat w Polsce oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i papierowy formularz OPO-1.',
+    benchmarkSource: 'Dania (Digital Post — 97% adopcji wśród seniorów dzięki delegacji)',
   },
   {
     code: 'S5',
     pillar: 's5-prywatnosc-eudi',
-    title: 'EUDI SD-JWT, Rezydent UE bez PESEL i Dziennik dostępu',
+    title: 'Poświadczenia EUDI SD-JWT, rezydent UE bez PESEL i dziennik dostępu',
     chain:
-      'Wybór scenariusza (kasa 18+, wypożyczalnia UE, urząd) -> kryptograficzne ukrycie PESEL i adresu -> Dziennik dostępu do danych -> żądanie art. 17 RODO lub zgłoszenie do UODO',
+      'Wybór scenariusza (kasa 18+, wypożyczalnia w UE, urząd) -> kryptograficzne ukrycie PESEL i adresu -> dziennik dostępu do danych -> żądanie z art. 17 RODO lub zgłoszenie do UODO',
     stepsCount: 4,
     advantageVsReference:
-      'Rozszerza śladową historię zapytań bankowych o PESEL do pełnego monitora urzędów i służb oraz otwiera portfel dla ekspatów bez polskiego PESEL.',
-    benchmarkSource: 'Estonia (Data Tracker na szynie X-Road) + eIDAS 2.0 SD-JWT',
+      'Rozszerza śladową historię zapytań bankowych o PESEL do pełnego monitora urzędów i służb oraz otwiera portfel dla rezydentów z UE bez polskiego numeru PESEL.',
+    benchmarkSource: 'Estonia (rejestr dostępów Data Tracker na szynie X-Road) oraz eIDAS 2.0 SD-JWT',
   },
 ];
 
 export const BENCHMARK_CARDS = [
   {
-    country: 'Ukraina (Diia + Diia.AI)',
+    country: 'Ukraina (Diia i Diia.AI)',
     metric: 'Ponad 24 mln użytkowników i 25 000 podmiotów prywatnych',
     lesson:
-      '4-etapowa anonimizacja PII przed LLM (Diia.AI), kupno-sprzedaż auta przez kod QR oraz cyfrowe użyczenie auta (Share Car).',
+      'Czteroetapowa anonimizacja danych osobowych (PII) przed modelem językowym (Diia.AI), zakup pojazdu przez kod QR oraz cyfrowe użyczenie auta.',
   },
   {
-    country: 'Singapur (LifeSG + Singpass)',
+    country: 'Singapur (LifeSG i Singpass)',
     metric: '400 usług zorganizowanych wokół zdarzeń życiowych',
     lesson:
-      'Obywatel nie musi znać podziału na ministerstwa — jedno okienko i zasada jednorazowego podawania danych (Once-Only).',
+      'Obywatel nie musi znać podziału na ministerstwa — jedno okienko oraz zasada jednokrotnego podawania danych (Once-Only).',
   },
   {
-    country: 'Estonia (X-Road + Data Tracker)',
+    country: 'Estonia (X-Road i Data Tracker)',
     metric: '99% usług dostępnych online oraz 2,2 mld transakcji rocznie',
     lesson:
-      'Pełna przejrzystość: obywatel widzi, który urząd i kiedy pytał o jego dane, i może zgłosić nadużycie organowi ochrony danych.',
+      'Pełna przejrzystość: obywatel widzi, który urząd i kiedy pytał o jego dane, oraz może zgłosić nadużycie organowi ochrony danych.',
   },
   {
-    country: 'Dania (Digital Post + MitID)',
+    country: 'Dania (Digital Post i MitID)',
     metric: '97% adopcji wśród seniorów w wieku 65–75 lat',
     lesson:
-      'Oficjalna delegacja odczytu korespondencji bliskiej osobie i minimalistyczny ekran bez przeładowania kafelkami.',
+      'Oficjalne upoważnienie bliskiej osoby do odczytu korespondencji oraz minimalistyczny ekran bez przeładowania kafelkami.',
   },
   {
     country: 'Wielka Brytania (GOV.UK)',
     metric: '18 miesięcy pilotażu AI (wzrost trafności z 76% do 90%)',
     lesson:
-      'Twarda bramka dostępności WCAG 2.2 AA przed wyjściem z wersji próbnej oraz jawne źródła pod każdą podpowiedzią AI.',
+      'Obowiązkowa weryfikacja dostępności WCAG 2.2 AA przed wdrożeniem produkcyjnym oraz jawne źródła pod każdą podpowiedzią AI.',
   },
 ];
 
@@ -118,51 +118,51 @@ export interface BacklogItem {
 export const BACKLOG_DONE: BacklogItem[] = [
   {
     id: 'MVP-01',
-    title: 'Lokalny sejf certyfikatów i symulacja awarii COI / trybu offline',
+    title: 'Lokalny sejf certyfikatów i symulacja awarii COI w trybie offline',
     detail:
-      'Okazywanie mDowodu, mPrawa jazdy, e-recept i potwierdzenia wieku 18+ bez sieci oraz trzyczęściowa naprawa błędu przy próbie wejścia w żywy rejestr.',
+      'Okazywanie mDowodu, mPrawa jazdy, e-recept i potwierdzenia wieku 18+ bez dostępu do sieci oraz trzyczęściowa naprawa błędu przy próbie połączenia z rejestrem.',
     tag: 'Filar 1',
   },
   {
     id: 'MVP-02',
-    title: 'Dwuetapowy Sejf danych osobowych przed Bielikiem 11B i PLLuM 12B',
+    title: 'Dwuetapowy sejf danych osobowych przed Bielikiem 11B i PLLuM 12B',
     detail:
-      'Deterministyczna tokenizacja w przeglądarce + druga linia ochrony w PHP przed chmurą CloudFerro Sherlock, podgląd anonimizacji na żywo oraz testy zero-wycieków.',
+      'Deterministyczna tokenizacja w przeglądarce oraz druga linia ochrony w PHP przed chmurą CloudFerro Sherlock, podgląd anonimizacji na żywo i testy szczelności.',
     tag: 'Filar 2',
   },
   {
     id: 'MVP-03',
     title: 'Karty deklaratywne z bramką skutku prawnego i trwałym wznawianiem',
     detail:
-      'Podgląd planu przed startem, oddzielny dziennik wywołań rejestrów, biometria przed skutkiem prawnym i wznowienie po odświeżeniu karty przeglądarki.',
+      'Podgląd planu przed startem, oddzielny dziennik wywołań rejestrów, potwierdzenie biometryczne przed skutkiem prawnym i wznowienie po odświeżeniu karty przeglądarki.',
     tag: 'Filar 2',
   },
   {
     id: 'MVP-04',
-    title: 'Proces zakupu auta 2027 (Skan aparatem, QR, PCC-3 poza AI, Użyczenie)',
+    title: 'Proces zakupu pojazdu 2027 (skan aparatem, kod QR, PCC-3 poza AI, użyczenie)',
     detail:
-      'Wykrywanie cofniętego licznika w CEPiK, deterministyczne wyliczanie podatku PCC-3 (2% oraz zwolnienia ustawowe), rejestracja z kurierem i cyfrowe użyczenie auta.',
+      'Wykrywanie cofniętego licznika w CEPiK, deterministyczne obliczanie podatku PCC-3 (2% oraz zwolnienia ustawowe), rejestracja z kurierem i cyfrowe użyczenie auta.',
     tag: 'Filar 3',
   },
   {
     id: 'MVP-05',
-    title: 'Jedno Okienko dla zdrowia, powszechnych ePłatności gminnych i ZUS',
+    title: 'Jedno okienko dla zdrowia, powszechnych ePłatności gminnych i ZUS',
     detail:
-      'Rezerwacja do kardiologa bez mojeIKP, bezprowizyjna płatność podatku w gminie oraz wgląd w ZUS bez 2-minutowego parowania kodem z komputera.',
+      'Rezerwacja wizyty u kardiologa bez mojeIKP, bezprowizyjna płatność podatku w gminie oraz wgląd w ZUS bez dwuminutowego parowania kodem z komputera.',
     tag: 'Filar 3',
   },
   {
     id: 'MVP-06',
-    title: 'Tryb Seniora WCAG 2.2 AA/AAA oraz Uniwersalne Pełnomocnictwo Rodzinne',
+    title: 'Tryb seniora WCAG 2.2 AA/AAA oraz uniwersalne pełnomocnictwo rodzinne',
     detail:
-      'Duży kontrast, powiększona czcionka, obsługa głosowa, przełączanie kontekstu na 84-letnią mamę, uproszczenie pisma przez AI oraz 1-klikowe odwołanie.',
+      'Wysoki kontrast, powiększona czcionka, obsługa głosowa, przełączanie kontekstu na 84-letnią mamę, uproszczenie pisma przez AI oraz odwołanie jednym kliknięciem.',
     tag: 'Filar 4',
   },
   {
     id: 'MVP-07',
-    title: 'EUDI Selective Disclosure (SD-JWT), Rezydent UE i Dziennik dostępu',
+    title: 'Selektywne ujawnianie danych (SD-JWT), rezydent UE i dziennik dostępu',
     detail:
-      'Kryptograficzne ukrywanie PESEL i adresu przy weryfikacji wieku, obsługa Lukasa bez PESEL oraz działające żądania art. 17 RODO i zgłoszenia do UODO.',
+      'Kryptograficzne ukrywanie PESEL i adresu przy weryfikacji wieku, obsługa Lukasa bez PESEL oraz działające żądania z art. 17 RODO i zgłoszenia do UODO.',
     tag: 'Filar 5',
   },
 ];
@@ -170,37 +170,37 @@ export const BACKLOG_DONE: BacklogItem[] = [
 export const BACKLOG_NEXT: BacklogItem[] = [
   {
     id: 'COI-01',
-    title: 'Krocząca rotacja certyfikatów w tle na prawdziwym HSM i Secure Enclave',
+    title: 'Krocząca rotacja certyfikatów w tle na sprzętowych modułach HSM i Secure Enclave',
     detail:
-      'Rozłożenie odnowień na kohorty godzinowe zamiast jednego terminu ogólnopolskiego (eliminacja powtórki awarii z 5.08 i 16–17.11.2026).',
+      'Rozłożenie odnowień na kohorty godzinowe zamiast jednego terminu ogólnopolskiego (eliminacja powtórki awarii z 5 sierpnia oraz 16–17 listopada 2026 r.).',
     tag: 'Infrastruktura COI',
   },
   {
     id: 'COI-02',
-    title: 'Weryfikacja połączeń z banku i urzędu (tarcza przeciw spoofingowi)',
+    title: 'Weryfikacja połączeń z banku i urzędu (tarcza przeciw podszywaniu się)',
     detail:
       'Dodane po analizie inicjatyw na GitHubie: weryfikacja w czasie rzeczywistym, czy dzwoniący pracownik banku lub urzędu jest autentyczny (integracja z wykazem UKE).',
-    tag: 'Faza 2 · Z analizy rynku',
+    tag: 'Faza 2 · z analizy rynku',
   },
   {
     id: 'COI-03',
-    title: 'Tryb kryzysowy offline (alerty RCB oraz mapa schronów KG PSP)',
+    title: 'Tryb kryzysowy bez sieci (alerty RCB oraz mapa schronów KG PSP)',
     detail:
       'Dodane po analizie konkurencji na GitHubie: rozszerzenie lokalnego silnika offline o powiadomienia alarmowe i pamięć podręczną najbliższych schronów.',
-    tag: 'Faza 2 · Odporność',
+    tag: 'Faza 2 · odporność',
   },
   {
     id: 'COI-04',
-    title: 'Otwarte API B2B dla podmiotów prywatnych (wzorzec Multisharing / Myinfo)',
+    title: 'Otwarte API dla podmiotów prywatnych (wzorzec wielokrotnego udostępniania Myinfo)',
     detail:
-      'Ustandaryzowane udostępnianie paczek poświadczeń bankom, ubezpieczycielom i notariuszom z jednorazowym kodem zamiast zrzutów ekranu.',
-    tag: 'Faza 3 · Ekosystem',
+      'Ustandaryzowane udostępnianie pakietów poświadczeń bankom, ubezpieczycielom i notariuszom z jednorazowym kodem zamiast zrzutów ekranu.',
+    tag: 'Faza 3 · ekosystem',
   },
   {
     id: 'COI-05',
     title: 'Integracja ePłatności ze wszystkimi 2 477 gminami w Polsce',
     detail:
-      'Przełamanie obecnej granicy 139 JST poprzez centralny moduł rozliczeniowy i wsparcie wdrożeniowe dla mniejszych urzędów gmin (gdzie tylko 15,2% używa AI).',
+      'Przełamanie obecnej granicy 139 JST poprzez centralny moduł rozliczeniowy i wsparcie wdrożeniowe dla mniejszych urzędów gmin, w których tylko 15,2% wykorzystuje AI.',
     tag: 'Samorządy',
   },
 ];
@@ -208,30 +208,30 @@ export const BACKLOG_NEXT: BacklogItem[] = [
 export const BACKLOG_LEGISLATIVE: BacklogItem[] = [
   {
     id: 'SEJM-01',
-    title: 'Ustawa o Uniwersalnym Pełnomocnictwie Cyfrowym',
+    title: 'Ustawa o uniwersalnym pełnomocnictwie cyfrowym',
     detail:
-      'Zastąpienie obecnego wąskiego Centralnego Rejestru Pełnomocnictw Ogólnych (CRPO, ograniczonego tylko do podatków i sztywnego druku OPO-1) prostym pełnomocnictwem rodzinnym obejmującym ZUS, e-Doręczenia, gminy i zdrowie.',
+      'Zastąpienie obecnego wąskiego Centralnego Rejestru Pełnomocnictw Ogólnych (CRPO), ograniczonego tylko do podatków i sztywnego druku OPO-1, prostym pełnomocnictwem rodzinnym obejmującym ZUS, e-Doręczenia, gminy i zdrowie.',
     tag: 'Inicjatywa ustawodawcza',
   },
   {
     id: 'SEJM-02',
-    title: 'Ustawowy obowiązek raportowania rejestrów do Polskiego Dziennika dostępu',
+    title: 'Ustawowy obowiązek raportowania rejestrów do polskiego dziennika dostępu',
     detail:
-      'Rozszerzenie dzisiejszego logu zapytań bankowych o PESEL na urzędy, placówki medyczne, rejestry sądowe i komornicze, na wzór estońskiego Data Trackera (postulat RPO i NIK).',
+      'Rozszerzenie dzisiejszego logu zapytań bankowych o PESEL na urzędy, placówki medyczne, rejestry sądowe i komornicze, na wzór estońskiego systemu Data Tracker (postulat RPO i NIK).',
     tag: 'Prywatność i kontrola',
   },
   {
     id: 'SEJM-03',
     title: 'Model finansowania bezprowizyjnych ePłatności lokalnych w małych gminach',
     detail:
-      'Ustalenie zasad refundacji kosztów międzybankowych dla gmin wiejskich i miejsko-wiejskich, aby mieszkaniec każdej gminy miał płatność bez prowizji.',
+      'Ustalenie zasad refundacji kosztów międzybankowych dla gmin wiejskich i miejsko-wiejskich, aby mieszkaniec każdej gminy mógł dokonać płatności bez prowizji.',
     tag: 'Finanse publiczne',
   },
   {
     id: 'SEJM-04',
-    title: 'Standard prawny wtórnej i pełnej anonimizacji danych przed polskim LLM',
+    title: 'Standard prawny wtórnej i pełnej anonimizacji danych przed polskim modelem językowym',
     detail:
-      'Określenie progu prawnego, przy którym zanonimizowany przez Sejf danych osobowych strumień zapytań może bezpiecznie współpracować z polskimi modelami Bielik i PLLuM na chmurze krajowej.',
+      'Określenie progu prawnego, przy którym zanonimizowany przez sejf danych osobowych strumień zapytań może bezpiecznie współpracować z polskimi modelami Bielik i PLLuM w chmurze krajowej.',
     tag: 'Suwerenność AI',
   },
 ];
@@ -239,44 +239,44 @@ export const BACKLOG_LEGISLATIVE: BacklogItem[] = [
 export const AUDIT_COMPARISON_ROWS = [
   {
     dimension: 'Działanie podczas awarii sieci lub serwerów',
-    currentApp: 'Wylogowania przy rotacji certyfikatów (5.08 i 16–17.11.2026), częsta blokada mDowodu.',
-    referenceProto: 'Brak trybu offline; brak obsługi przerwanej sesji.',
-    ourProposal: 'Lokalny sejf SD-JWT dla dokumentów i wieku 18+ oraz trzyczęściowa naprawa błędu z zapisem szkicu.',
+    currentApp: 'Wylogowania podczas rotacji certyfikatów (5 sierpnia i 16–17 listopada 2026), częste blokady mDowodu.',
+    referenceProto: 'Brak trybu offline oraz brak obsługi przerwanej sesji.',
+    ourProposal: 'Lokalny sejf SD-JWT dla dokumentów i potwierdzenia wieku 18+ oraz trzyczęściowa naprawa błędu z zapisem szkicu.',
   },
   {
-    dimension: 'Sztuczna inteligencja i dane osobowe',
-    currentApp: 'PLLuM wyłącznie informacyjny, bez dostępu do rejestrów, limit 10 pytań.',
-    referenceProto: 'W sieci tylko skrypt bez AI; lokalnie surowe dane wysyłane do chmury.',
-    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B na polskiej chmurze CloudFerro za Sejfem danych osobowych (0 wycieków PII).',
+    dimension: 'Sztuczna inteligencja i ochrona danych osobowych',
+    currentApp: 'PLLuM pełni wyłącznie funkcję informacyjną, bez dostępu do rejestrów i z limitem 10 pytań.',
+    referenceProto: 'W przeglądarce tylko skrypt bez AI; lokalnie surowe dane są wysyłane do chmury.',
+    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B w polskiej chmurze CloudFerro, zabezpieczone sejfem danych osobowych (zero wycieków PII).',
   },
   {
     dimension: 'Seniorzy (65–74 lata) i wsparcie bliskich',
-    currentApp: 'Tylko 28% adopcji seniorów (72% poza systemem); wąski rejestr podatkowy CRPO.',
-    referenceProto: 'Brak Trybu Seniora i brak systemowego pełnomocnictwa rodzinnego.',
-    ourProposal: '1-klikowy Tryb Seniora WCAG 2.2 AA/AAA z obsługą głosową i Uniwersalne Pełnomocnictwo Rodzinne.',
+    currentApp: 'Tylko 28% seniorów korzysta z e-administracji (72% pozostaje poza systemem); wąski rejestr podatkowy CRPO.',
+    referenceProto: 'Brak trybu seniora oraz brak systemowego pełnomocnictwa rodzinnego.',
+    ourProposal: 'Uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA/AAA) z obsługą głosową oraz uniwersalne pełnomocnictwo rodzinne.',
   },
   {
-    dimension: 'Rozdrobnienie usług i rejestracja auta',
-    currentApp: '4 osobne aplikacje (mObywatel, mojeIKP, mZUS, e-US); tylko 139 gmin w ePłatnościach.',
-    referenceProto: 'Odsyłanie poza aplikację narzędziem gdzie_zalatwic; brak rejestracji auta.',
-    ourProposal: 'Jedno Okienko oraz pełny proces zakupu i rejestracji auta 2027 (QR, PCC-3 poza AI, użyczenie auta).',
+    dimension: 'Rozdrobnienie usług i rejestracja pojazdu',
+    currentApp: 'Cztery osobne aplikacje (mObywatel, mojeIKP, mZUS, e-US); tylko 139 gmin obsługuje ePłatności.',
+    referenceProto: 'Odsyłanie poza aplikację za pomocą narzędzia gdzie_zalatwic; brak rejestracji pojazdu.',
+    ourProposal: 'Jedno okienko oraz pełny proces zakupu i rejestracji pojazdu w 2027 roku (kod QR, PCC-3 poza AI, cyfrowe użyczenie auta).',
   },
   {
     dimension: 'Kontrola prywatności i rezydenci bez PESEL',
-    currentApp: 'Log ograniczony do sprawdzeń PESEL w bankach; brak ścieżki dla ekspatów.',
-    referenceProto: 'Brak wglądu w zapytania urzędów; wszystkie persony mają PESEL.',
-    ourProposal: 'Polski Dziennik dostępu z art. 17 RODO i UODO, EUDI SD-JWT oraz persona rezydenta UE bez PESEL.',
+    currentApp: 'Historia ograniczona do sprawdzeń PESEL w bankach; brak ścieżki dla rezydentów z UE bez PESEL.',
+    referenceProto: 'Brak wglądu w zapytania urzędów; wszystkie persony mają numer PESEL.',
+    ourProposal: 'Polski dziennik dostępu z art. 17 RODO i zgłoszeniem do UODO, EUDI SD-JWT oraz profil rezydenta UE bez PESEL.',
   },
 ];
 
 export const SOURCES_LIST = [
   'OECD Digital Government Index 2025 oraz Digital Government Outlook 2026 (Polska: wynik ogólny 0,56 wobec średniej 0,70; proaktywność 0,46).',
-  'Eurostat / Polski Instytut Ekonomiczny (dane za 2025 r.: 61% korzystających z e-administracji w Polsce, zaledwie 28% wśród osób 65–74 lata).',
+  'Eurostat / Polski Instytut Ekonomiczny (dane za 2025 r.: 61% korzystających z e-administracji w Polsce, zaledwie 28% wśród osób w wieku 65–74 lat).',
   'GUS — informacja sygnalna o cyfryzacji administracji (18 maja 2026 r.: AI w 50,9% urzędów rządowych wobec 16,4% w samorządach).',
   'COI / Ministerstwo Cyfryzacji (2026 r.: 13,5 mln użytkowników mObywatela, 139 JST w ePłatnościach na koniec 2025 r., zapowiedź rejestracji aut od 01.2027).',
   'Dokumentacja incydentów rotacji certyfikatów z 5 sierpnia oraz 16–17 listopada 2026 r. i niezależne testy asystenta PLLuM.',
-  'Benchmark międzynarodowy: Ukraina (Diia / Diia.AI — SEMIC 2025), Singapur (LifeSG / Singpass), Estonia (X-Road / Data Tracker), Dania (Digital Post), Wielka Brytania (GOV.UK Chat / WCAG 2.2 AA).',
-  'Skan 417 publicznych repozytoriów GitHub (w tym ok. 30 zgłoszeń mObywatel Challenge z X–XI 2026) oraz analiza sentymentu na platformie X.',
+  'Porównanie z liderami zagranicznymi: Ukraina (Diia i Diia.AI — SEMIC 2025), Singapur (LifeSG i Singpass), Estonia (X-Road i Data Tracker), Dania (Digital Post), Wielka Brytania (GOV.UK Chat i WCAG 2.2 AA).',
+  'Przegląd 417 publicznych repozytoriów GitHub (w tym około 30 zgłoszeń w konkursie mObywatel Challenge z października i listopada 2026 r.) oraz analiza opinii na platformie X.',
 ];
 
 export const PITCH_AGENDA = [
@@ -284,45 +284,45 @@ export const PITCH_AGENDA = [
     slot: '0:00 – 0:45',
     title: 'Otwarcie ponadpartyjne',
     summary:
-      '13,5 miliona obywateli chwali mObywatela i nie chce jego wymiany na nową aplikację. Chcą, żeby nie zawodził przy awarii certyfikatów i nie wykluczał ich rodziców.',
+      '13,5 miliona obywateli dobrze ocenia aplikację mObywatel i nie chce jej zastępowania nową od zera. Oczekują, aby nie zawodziła podczas awarii certyfikatów i nie wykluczała ich rodziców.',
   },
   {
     slot: '0:45 – 1:45',
-    title: 'Uderzenie 1: Odporność offline (awarie 08 i 11/2026)',
+    title: 'Część 1: odporność offline (awarie z sierpnia i listopada 2026)',
     summary:
-      'Przełączamy prototyp w tryb offline na żywo: mDowód, e-recepta i weryfikacja wieku 18+ działają lokalnie, a próba wejścia w rejestr bezpiecznie zapisuje szkic.',
+      'Przełączamy prototyp w tryb offline na żywo: mDowód, e-recepta i weryfikacja wieku 18+ działają lokalnie, a próba połączenia z rejestrem bezpiecznie zapisuje szkic.',
   },
   {
     slot: '1:45 – 2:45',
-    title: 'Uderzenie 2: Bielik i PLLuM za Sejfem danych osobowych',
+    title: 'Część 2: Bielik i PLLuM za sejfem danych osobowych',
     summary:
-      'Wysyłamy zapytanie z PESEL do polskiej chmury CloudFerro Sherlock i odsłaniamy Podgląd anonimizacji: do modelu trafiają wyłącznie znaczniki zastępcze, a PCC-3 liczy kod poza AI.',
+      'Wysyłamy zapytanie z numerem PESEL do polskiej chmury CloudFerro Sherlock i odsłaniamy podgląd anonimizacji: do modelu trafiają wyłącznie znaczniki zastępcze, a PCC-3 wylicza kod poza AI.',
   },
   {
     slot: '2:45 – 3:45',
-    title: 'Uderzenie 3: Seniorzy (72% luki) i jedno okienko',
+    title: 'Część 3: seniorzy (72% luki) i jedno okienko',
     summary:
-      'Jednym kliknięciem włączamy Tryb Seniora oraz Uniwersalne Pełnomocnictwo Rodzinne (wzorzec Danii — 97% adopcji), tłumacząc pismo 84-letniej mamy na prosty język.',
+      'Jednym kliknięciem włączamy tryb seniora oraz uniwersalne pełnomocnictwo rodzinne (wzorowane na rozwiązaniu duńskim z 97% adopcji), tłumacząc pismo od 84-letniej mamy na prosty język.',
   },
   {
     slot: '3:45 – 5:00',
-    title: 'Uderzenie 4 i dwa postulaty ustawowe dla Sejmu RP',
+    title: 'Część 4 oraz dwa postulaty ustawowe dla Sejmu RP',
     summary:
-      'Pokaz Polskiego Dziennika dostępu do danych (RODO/UODO) oraz dwa konkretne projekty ustaw: Uniwersalne Pełnomocnictwo Cyfrowe (zamiast wąskiego CRPO) i ustawowy Dziennik dostępu.',
+      'Pokaz polskiego dziennika dostępu do danych (zgodnego z RODO i UODO) oraz dwa konkretne projekty ustaw: o uniwersalnym pełnomocnictwie cyfrowym zamiast wąskiego CRPO i o ustawowym dzienniku dostępu.',
   },
 ];
 
-export const CONTEST_SUBMISSION_DRAFT = `mObywatel-PL: Odporny, Suwerenny, Dla Wszystkich
+export const CONTEST_SUBMISSION_DRAFT = `mObywatel-PL: odporny, suwerenny, dla wszystkich
 
 1. Teza ponadpartyjna (ewolucja bez rewolucji)
-mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą ocenę codziennej użyteczności. Obywatele nie oczekują pisania nowej aplikacji od zera, lecz usunięcia konkretnych barier, które ujawniają się przy awariach, w relacji z kilkoma aplikacjami resortowymi oraz wśród osób starszych. Nasz prototyp pokazuje gotową ewolucję systemu, przekraczającą poprzeczkę referencyjną mobywatel.ai w pięciu obszarach potwierdzonych badaniami OECD, Eurostatu, GUS i analizą opinii użytkowników.
+Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą ocenę codziennej użyteczności. Obywatele nie oczekują tworzenia nowej aplikacji od zera, lecz usunięcia konkretnych barier, które ujawniają się przy awariach, w relacji z kilkoma aplikacjami resortowymi oraz wśród osób starszych. Nasz prototyp pokazuje gotową ewolucję systemu, przekraczającą wymagania referencyjne mobywatel.ai w pięciu obszarach potwierdzonych badaniami OECD, Eurostatu, GUS oraz analizą opinii użytkowników.
 
-2. Co rozwiązujemy i co przewyższa prototyp referencyjny
-[1] Ciągła odnowa certyfikatów offline: po masowych problemach z rotacją certyfikatów z 5 sierpnia i 16-17 listopada 2026 r. oraz głównej skardze na brak działania bez internetu, prototyp udostępnia lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i weryfikacji wieku 18+ (SD-JWT) wraz z trzyczęściowym ekranem naprawy błędów i trwałym zapisem szkicu.
-[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za Sejfem danych osobowych: obecny asystent państwowy nie ma dostępu do rejestrów i ucina wątek po 10 pytaniach, a prototyp mobywatel.ai w przeglądarce działa wyłącznie na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka + pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem anonimizacji (zero wycieków PESEL, adresów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
-[3] Koniec czterech osobnych aplikacji oraz proces auta P2P 2027: łączymy w jednym oknie rejestrację do lekarza (zamiast mojeIKP), bezprowizyjne ePłatności gminne (wyjście poza obecne 139 gmin) oraz podgląd ZUS (bez 2-minutowego kodu z mZUS), dodając pełny proces zakupu i rejestracji auta z dostawą tablic kurierem, wykryciem cofniętego licznika w CEPiK, umową przez kod QR, wyliczeniem PCC-3 i cyfrowym użyczeniem pojazdu.
-[4] Włączenie 72 procent wykluczonych seniorów (65-74 lata): w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (w Danii 97% dzięki delegacji odczytu korespondencji). W prototypie działa 1-klikowy Tryb Seniora zgodny z WCAG 2.2 AA/AAA (wysoki kontrast, duży tekst, obsługa głosowa) oraz Uniwersalne Pełnomocnictwo Rodzinne zastępujące wąski podatkowy rejestr CRPO i formularz OPO-1.
-[5] Selektywne ujawnianie EUDI (SD-JWT), rezydent UE bez PESEL oraz Polski Dziennik dostępu do danych: obywatel przekazuje wyłącznie minimalne atrybuty (np. sam wiek >= 18 lat bez PESEL i adresu), może korzystać z portfela jako rezydent UE bez polskiego PESEL oraz przegląda w jednym miejscu zapytania urzędów i firm do swoich rejestrów z przyciskami żądania usunięcia danych (art. 17 RODO) i zgłoszenia do UODO.
+2. Co rozwiązujemy i w czym przewyższamy prototyp referencyjny
+[1] Ciągła odnowa certyfikatów w trybie offline: po masowych problemach z rotacją certyfikatów z 5 sierpnia i 16–17 listopada 2026 r. oraz głównej skardze na brak działania bez internetu, prototyp udostępnia lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i potwierdzenia wieku 18+ (SD-JWT) wraz z trzyczęściowym ekranem naprawy błędów oraz trwałym zapisem szkicu.
+[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za sejfem danych osobowych: obecny asystent państwowy pełni wyłącznie funkcję informacyjną bez dostępu do rejestrów i z limitem 10 pytań, a prototyp mobywatel.ai w przeglądarce działa na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka oraz pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem anonimizacji (zero wycieków PESEL, adresów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
+[3] Koniec czterech osobnych aplikacji oraz proces zakupu pojazdu 2027: łączymy w jednym oknie rejestrację do lekarza (zamiast mojeIKP), bezprowizyjne ePłatności gminne (wyjście poza obecne 139 gmin) oraz podgląd ZUS (bez dwuminutowego kodu z mZUS), dodając pełny proces zakupu i rejestracji auta z dostawą tablic kurierem, wykryciem cofniętego licznika w CEPiK, umową przez kod QR, obliczeniem PCC-3 oraz cyfrowym użyczeniem pojazdu.
+[4] Włączenie 72 procent wykluczonych seniorów (65–74 lata): w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (w Danii 97% dzięki delegacji odczytu korespondencji). W prototypie działa uruchamiany jednym kliknięciem tryb seniora zgodny z WCAG 2.2 AA/AAA (wysoki kontrast, powiększony tekst, obsługa głosowa) oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski podatkowy rejestr CRPO i formularz OPO-1.
+[5] Selektywne ujawnianie danych EUDI (SD-JWT), rezydent UE bez PESEL oraz polski dziennik dostępu do danych: obywatel przekazuje wyłącznie minimalne atrybuty (na przykład sam wiek >= 18 lat bez PESEL i adresu), może korzystać z portfela jako rezydent UE bez polskiego numeru PESEL oraz przegląda w jednym miejscu zapytania urzędów i firm do swoich rejestrów wraz z przyciskami żądania usunięcia danych (art. 17 RODO) oraz zgłoszenia do UODO.
 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
-Projekt integruje na żywo polskie modele Bielik 11B v3.0 i PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), używa otwartych standardów WCAG 2.2 AA oraz EUDI SD-JWT, a cały kod zostanie udostępniony publicznie po zakończeniu naboru. Po wejściu na link prototyp otwiera się natychmiast bez logowania wraz z panelem przewodnika pozwalającym przetestować wszystkie pięć ścieżek w mniej niż 3 minuty.`;
+Projekt integruje na żywo polskie modele Bielik 11B v3.0 oraz PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), wykorzystuje otwarte standardy WCAG 2.2 AA oraz EUDI SD-JWT, a cały kod zostanie udostępniony publicznie po zakończeniu naboru. Po otwarciu adresu prototyp uruchamia się natychmiast bez logowania wraz z panelem przewodnika pozwalającym przetestować wszystkie pięć ścieżek w mniej niż 3 minuty.`;

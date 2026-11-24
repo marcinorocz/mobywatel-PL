@@ -7,7 +7,7 @@ Repozytorium stanowi publiczną wizytówkę inżynierską. Każda zmiana w kodzi
 ## 1. Język i higiena redakcyjna
 
 - **Poprawna polszczyzna z pełnymi znakami diakrytycznymi:** wszystkie komentarze w kodzie (`TypeScript`, `PHP`, `Python`), opisy testów, komunikaty interfejsu, dokumentacja `Markdown` oraz opisy zatwierdzeń muszą być pisane poprawnym językiem polskim (kodowanie `UTF-8`).
-- **Polski sentence case w nagłówkach i etykietach:** wielką literą zapisujemy wyłącznie pierwszy wyraz nagłówka, nazwy własne oraz akronimy (np. `AI`, `API`, `EUDI`, `SD-JWT`, `WCAG 2.2 AA`, `RODO`, `UODO`, `PCC-3`, `CEPiK`, `ZUS`).
+- **Polski sentence case w nagłówkach i etykietach:** wielką literą zapisujemy wyłącznie pierwszy wyraz nagłówka, nazwy własne oraz akronimy (np. `AI`, `API`, `EUDI`, `SD-JWT`, `WCAG 2.2 AA`, `RODO`, `UODO`, `PCC-3`, `CEPiK`, `ZUS`). Niedozwolone jest stosowanie klasy CSS `uppercase` w komponentach `src/components/**/*.tsx` (weryfikowane automatycznie przez `scripts/check_repo_standards.py`).
 - **Całkowity zakaz emotek i piktogramów Unicode:** w kodzie źródłowym, testach, logach, komunikatach błędów oraz w dokumentacji dopuszczamy wyłącznie czytelny tekst i wektorowe ikony biblioteki `lucide-react`.
 - **Czysto polskie nazewnictwo interfejsu:** nie przenosimy surowych anglicyzmów do nazw zakładek i komponentów widocznych dla obywatela (zamiast żargonu stosujemy nazwy opisowe, jak `Sejf danych osobowych`, `Dziennik dostępu do danych`, `Bramka zatwierdzenia skutku prawnego`).
 
@@ -20,7 +20,7 @@ Repozytorium stanowi publiczną wizytówkę inżynierską. Każda zmiana w kodzi
 - **Separacja domeny od modelu językowego:** logika finansowa, podatkowa i walidacja terminów muszą być deterministyczne, odseparowane od modelu AI i pokryte testami jednostkowymi.
 - **Weryfikacja przed zatwierdzeniem:** przed wysłaniem zmian do repozytorium muszą przejść wszystkie kroki potoku kontrolnego:
   1. `php -l public/api/assistant.php`
-  2. `python3 -m py_compile scripts/deploy_ftps.py scripts/check_repo_standards.py`
+  2. `python3 -m py_compile scripts/deploy_ftps.py scripts/check_repo_standards.py scripts/bielik_review.py`
   3. `python3 scripts/check_repo_standards.py`
   4. `npm run typecheck`
   5. `npm test`

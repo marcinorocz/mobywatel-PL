@@ -241,11 +241,11 @@ export function AssistantPiiView({
       <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase text-[#991B1B]">
-              Ścieżka S2 · Polskie modele + Sejf PII
+            <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
+              Ścieżka S2 · polskie modele i sejf danych osobowych
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
-              Sprawczy asystent za Sejfem danych osobowych
+              Sprawczy asystent za sejfem danych osobowych
             </h2>
           </div>
           <Bot className="h-5 w-5 shrink-0 text-[#991B1B]" aria-hidden="true" />
@@ -318,7 +318,7 @@ export function AssistantPiiView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:border-[#1E3A8A] focus:outline-none"
-            placeholder="Napisz sprawę (możesz wpisać fikcyjny PESEL, adres lub tablicę, by zobaczyć Sejf PII)…"
+            placeholder="Napisz sprawę (możesz wpisać fikcyjny PESEL, adres lub tablicę, by zobaczyć sejf danych osobowych)…"
           />
 
           <div className="flex items-center justify-between gap-2">
@@ -337,7 +337,7 @@ export function AssistantPiiView({
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#991B1B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D] disabled:opacity-60"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{loading ? 'Maskowanie i wysyłka…' : 'Zapytaj przez Sejf PII'}</span>
+              <span>{loading ? 'Maskowanie i wysyłka…' : 'Zapytaj przez sejf PII'}</span>
             </button>
           </div>
         </form>
@@ -346,13 +346,13 @@ export function AssistantPiiView({
       {/* Podgląd anonimizacji (X-Ray Sejfu danych osobowych) */}
       {showXray && tokenResult && (
         <section
-          aria-label="Podgląd anonimizacji w Sejfie danych osobowych"
+          aria-label="Podgląd anonimizacji w sejfie danych osobowych"
           className="rounded-xl border border-emerald-300 bg-emerald-50/70 p-3.5 space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-display text-xs font-bold text-emerald-950">
               <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-              <span>Podgląd anonimizacji (Sejf PII)</span>
+              <span>Podgląd anonimizacji (sejf PII)</span>
             </div>
             <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800 border border-emerald-200">
               0 wycieków · ukryto pól: {tokenResult.maskedCount}
@@ -361,14 +361,14 @@ export function AssistantPiiView({
 
           <div className="space-y-1.5 text-[11px]">
             <div className="rounded-lg border border-slate-200 bg-white p-2">
-              <span className="block font-mono text-[10px] uppercase text-slate-500">
+              <span className="block font-mono text-[10px] text-slate-500">
                 1. Wejście na urządzeniu obywatela
               </span>
               <p className="mt-0.5 text-slate-800">{tokenResult.originalText}</p>
             </div>
 
             <div className="rounded-lg border border-emerald-300 bg-white p-2">
-              <span className="block font-mono text-[10px] uppercase text-emerald-800">
+              <span className="block font-mono text-[10px] text-emerald-800">
                 2. Treść wysłana poza urządzenie (CloudFerro Sherlock)
               </span>
               <p className="mt-0.5 font-mono text-emerald-950">{tokenResult.sanitizedText}</p>
@@ -382,7 +382,7 @@ export function AssistantPiiView({
         <div className="space-y-3">
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <span className="font-mono text-[10px] font-semibold uppercase text-[#1E3A8A]">
+              <span className="font-mono text-[10px] font-semibold text-[#1E3A8A]">
                 {liveMeta?.mode === 'live_llm'
                   ? `Na żywo: ${liveMeta.model} (${liveMeta.latencyMs ?? 0} ms)`
                   : `Tryb deterministyczny (${liveMeta?.model ?? 'lokalny'})`}
@@ -423,7 +423,7 @@ export function AssistantPiiView({
 
           {/* Podgląd planu działań przed startem */}
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
-            <h3 className="font-display text-xs font-bold uppercase tracking-wide text-slate-700">
+            <h3 className="font-display text-xs font-bold text-slate-700">
               Podgląd planu działań (możesz odznaczyć krok)
             </h3>
             <div className="space-y-1.5">
@@ -453,7 +453,7 @@ export function AssistantPiiView({
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2">
             <div className="flex items-center gap-1.5">
               <Activity className="h-3.5 w-3.5 text-[#1E3A8A]" aria-hidden="true" />
-              <h3 className="font-display text-xs font-bold uppercase tracking-wide text-slate-700">
+              <h3 className="font-display text-xs font-bold text-slate-700">
                 Dziennik wywołań rejestrów (poza czatem)
               </h3>
             </div>

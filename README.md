@@ -1,4 +1,4 @@
-# mObywatel-PL: Odporny, Suwerenny, Dla Wszystkich
+# mObywatel-PL: odporny, suwerenny, dla wszystkich
 
 > Ewolucja architektury dla 13,5 miliona użytkowników — bez rewolucji, bez zbędnych aplikacji resortowych i bez utraty kontroli nad prywatnością obywatela.  
 > Zgłoszenie konkursowe do **mObywatel Challenge 2026** (prezentacja TOP 10 w Sejmie RP).  
@@ -12,8 +12,8 @@ Obywatele wysoko oceniają samego mObywatela, natomiast odrzucają pomysły jego
 
 1. **Ciągła odnowa certyfikatów offline:** eliminacja pojedynczego punktu awarii po masowych kryzysach rotacji certyfikatów (5 sierpnia oraz 16–17 listopada 2026 r.) i sprawne działanie mDowodu, eRecept oraz weryfikacji wieku `>= 18 lat` bez sieci.
 2. **Sejf danych osobowych przed polskimi modelami AI (Bielik 11B v3.0 i PLLuM 12B):** deterministyczne maskowanie danych osobowych w przeglądarce i druga linia ochrony w PHP przed wysłaniem zapytania do polskiej chmury CloudFerro Sherlock (`zero-retention`), połączone z jawnym podglądem anonimizacji oraz bramką zatwierdzenia skutku prawnego.
-3. **Koniec czterech osobnych aplikacji i kupno-sprzedaż auta 2027:** pełny proces zakupu i rejestracji pojazdu z dostawą tablic kurierem, deterministycznym kalkulatorem podatku PCC-3 poza modelem językowym oraz jednym oknem dla zdrowia, podatków lokalnych (ponad barierę 139 gmin) i świadczeń ZUS.
-4. **Włączenie 72 procent wykluczonych seniorów:** 1-klikowy Tryb Seniora zgodny z WCAG 2.2 AA/AAA oraz Uniwersalne Pełnomocnictwo Rodzinne zastępujące wąski rejestr podatkowy CRPO i formularz OPO-1 (wzorzec duńskiego Digital Post).
+3. **Koniec czterech osobnych aplikacji i zakup pojazdu 2027:** pełny proces zakupu i rejestracji pojazdu z dostawą tablic kurierem, deterministycznym kalkulatorem podatku PCC-3 poza modelem językowym oraz jednym oknem dla zdrowia, podatków lokalnych (ponad barierę 139 gmin) i świadczeń ZUS.
+4. **Włączenie 72 procent wykluczonych seniorów:** uruchamiany jednym kliknięciem tryb seniora zgodny z WCAG 2.2 AA/AAA oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski rejestr podatkowy CRPO i formularz OPO-1 (wzorzec duńskiego Digital Post).
 5. **Selektywne ujawnianie EUDI (SD-JWT) oraz polski dziennik dostępu do danych:** pełny rejestr zapytań urzędów i instytucji finansowych z natychmiastowym żądaniem usunięcia danych (art. 17 RODO) lub zgłoszeniem do UODO, a także obsługa rezydentów UE nieposiadających numeru PESEL.
 
 ---
@@ -22,13 +22,13 @@ Obywatele wysoko oceniają samego mObywatela, natomiast odrzucają pomysły jego
 
 ```mermaid
 flowchart LR
-    U["Obywatel / Pełnomocnik"] --> UI["Interfejs WCAG 2.2 AA/AAA"]
+    U["Obywatel lub pełnomocnik"] --> UI["Interfejs WCAG 2.2 AA/AAA"]
     UI --> OFF{"Dostępność sieci"}
     OFF -- "Tryb offline" --> PKI["Lokalny sejf certyfikatów (SD-JWT / mDowód)"]
     OFF -- "Połączenie aktywne" --> PII["Sejf danych osobowych (tokenizacja w przeglądarce)"]
-    PII -- "Wyłącznie znaczniki [PESEL_1], [OSOBA_1]" --> PHP["Pośrednik PHP + druga linia ochrony PII"]
+    PII -- "Wyłącznie znaczniki [PESEL_1], [OSOBA_1]" --> PHP["Pośrednik PHP i druga warstwa ochrony PII"]
     PHP --> LLM["Bielik 11B v3.0 / PLLuM 12B (CloudFerro Sherlock EU)"]
-    LLM --> A2UI["Karty deklaratywne + kalkulator podatkowy poza AI"]
+    LLM --> A2UI["Karty deklaratywne i kalkulator podatkowy poza AI"]
     A2UI --> GATE["Bramka zatwierdzenia skutku prawnego (biometria)"]
     GATE --> LOG["Polski dziennik dostępu do danych (RODO / UODO)"]
 ```
