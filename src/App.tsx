@@ -7,7 +7,7 @@ import { JourneysTab } from './components/workspace/JourneysTab';
 import { OverviewTab } from './components/workspace/OverviewTab';
 import { PitchTab } from './components/workspace/PitchTab';
 import { PERSONAS, type PersonaId } from './lib/personas';
-import type { PillarRoute } from './lib/scenarios-a2ui';
+import type { PillarRoute, PolishModelId } from './lib/scenarios-a2ui';
 
 const VALID_TABS: WorkspaceTabId[] = [
   'prototyp',
@@ -32,6 +32,9 @@ export function App() {
   const [activeProxyMode, setActiveProxyMode] = useState(false);
   const [proxyRevoked, setProxyRevoked] = useState(false);
   const [showXrayExternal, setShowXrayExternal] = useState(true);
+  const [selectedModel, setSelectedModel] = useState<PolishModelId>(
+    'speakleash/Bielik-11B-v3.0-Instruct'
+  );
 
   useEffect(() => {
     const onHashChange = () => {
@@ -85,6 +88,7 @@ export function App() {
             activeProxyMode={activeProxyMode}
             proxyRevoked={proxyRevoked}
             showXrayExternal={showXrayExternal}
+            selectedModel={selectedModel}
             onSelectPersona={handleSelectPersona}
             onSelectPillar={setPillar}
             onToggleOffline={() => setIsOffline((prev) => !prev)}
@@ -92,6 +96,7 @@ export function App() {
             onToggleProxyMode={() => setActiveProxyMode((prev) => !prev)}
             onRevokeProxy={setProxyRevoked}
             onToggleXray={() => setShowXrayExternal((prev) => !prev)}
+            onSelectModel={setSelectedModel}
           />
         )}
 

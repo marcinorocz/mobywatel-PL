@@ -1,5 +1,10 @@
-import { BookOpen, CheckCircle2, Lock, Scale } from 'lucide-react';
-import { AUDIT_COMPARISON_ROWS, SOURCES_LIST } from '../../lib/workspace-data';
+import { BookOpen, CheckCircle2, Code2, Lock, Scale } from 'lucide-react';
+import {
+  AUDIT_COMPARISON_ROWS,
+  SAMPLE_SD_JWT_PAYLOAD,
+  SOURCES_LIST,
+  TECHNICAL_GLOSSARY,
+} from '../../lib/workspace-data';
 
 export function ArchitectureTab() {
   return (
@@ -174,6 +179,52 @@ export function ArchitectureTab() {
               (1 grudnia 2026 r.).
             </p>
           </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="glossary-heading" className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <Code2 className="h-5 w-5 text-[#991B1B]" aria-hidden="true" />
+          <h2 id="glossary-heading" className="font-display text-xl font-bold text-slate-900">
+            Dokumentacja techniczna: skróty, standardy i nazwy systemów
+          </h2>
+        </div>
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-700">
+          W samej makiecie aplikacji mobilnej obywatel nie widzi skrótów technicznych ani
+          urzędowych — pełną specyfikację techniczną, nazwy rejestrów, standardów kryptograficznych
+          oraz przykład struktury poświadczenia <code className="font-mono text-xs">dc+sd-jwt</code>{' '}
+          przenieśliśmy do poniższej dokumentacji projektowej.
+        </p>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {TECHNICAL_GLOSSARY.map((item) => (
+            <article
+              key={item.term}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-1.5"
+            >
+              <span className="font-mono text-[11px] font-semibold text-[#1E3A8A]">
+                {item.category}
+              </span>
+              <h3 className="font-display text-sm font-bold text-slate-900">{item.term}</h3>
+              <p className="text-xs leading-relaxed text-slate-700">{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+          <div>
+            <h3 className="font-display text-base font-bold text-slate-900">
+              Przykładowa struktura selektywnego poświadczenia (dc+sd-jwt)
+            </h3>
+            <p className="mt-1 text-xs text-slate-700">
+              Przy weryfikacji wieku obywatela urządzenie ujawnia wyłącznie potwierdzenie
+              pełnoletności (<code className="font-mono">age_over_18</code>), podczas gdy pozostałe
+              pola pozostają ukryte w postaci skrótów kryptograficznych SHA-256.
+            </p>
+          </div>
+          <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
+            {JSON.stringify(SAMPLE_SD_JWT_PAYLOAD, null, 2)}
+          </pre>
         </article>
       </section>
     </div>

@@ -327,3 +327,116 @@ Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą 
 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
 Projekt integruje na żywo polskie modele Bielik 11B v3.0 oraz PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), wykorzystuje otwarte standardy WCAG 2.2 AA oraz EUDI SD-JWT, a cały kod zostanie udostępniony publicznie po zakończeniu naboru. Po otwarciu adresu prototyp uruchamia się natychmiast bez logowania wraz z panelem przewodnika pozwalającym przetestować wszystkie pięć ścieżek w mniej niż 3 minuty.`;
+
+export interface GlossaryEntry {
+  term: string;
+  category: string;
+  description: string;
+}
+
+export const TECHNICAL_GLOSSARY: GlossaryEntry[] = [
+  {
+    term: 'SD-JWT / dc+sd-jwt',
+    category: 'Kryptografia i prywatność',
+    description:
+      'Format selektywnego ujawniania poświadczeń (Selective Disclosure JWT), który pozwala potwierdzić pojedynczy atrybut (np. ukończenie 18 lat) bez ujawniania numeru PESEL ani adresu.',
+  },
+  {
+    term: 'ISO 18013-5 mdoc',
+    category: 'Standard międzynarodowy',
+    description:
+      'Międzynarodowy standard mobilnego prawa jazdy i dokumentów tożsamości weryfikowanych również w trybie bez dostępu do internetu.',
+  },
+  {
+    term: 'EUDI / eIDAS 2.0 / PID',
+    category: 'Standard europejski',
+    description:
+      'Europejski portfel tożsamości cyfrowej (Person Identification Data) umożliwiający transgraniczne korzystanie z usług przez mieszkańców UE bez polskiego numeru PESEL.',
+  },
+  {
+    term: 'WCAG 2.2 AA / AAA',
+    category: 'Dostępność cyfrowa',
+    description:
+      'Wytyczne dostępności treści internetowych określające wymagany kontrast, rozmiar tekstu oraz obsługę głosową w trybie seniora.',
+  },
+  {
+    term: 'PII (sejf danych osobowych)',
+    category: 'Bezpieczeństwo danych',
+    description:
+      'Dane umożliwiające identyfikację osoby (PESEL, dowód, numer VIN, tablice, adres, telefon, e-mail), maskowane lokalnie przed wywołaniem modelu językowego.',
+  },
+  {
+    term: 'Bielik-11B-v3.0-Instruct i PLLuM-12B-instruct',
+    category: 'Polskie modele AI',
+    description:
+      'Polskie otwarte modele językowe uruchamiane na żywo na podstawie wyboru w panelu dla komisji do obsługi zapytań oraz upraszczania pism urzędowych.',
+  },
+  {
+    term: 'CloudFerro Sherlock (UE) i PHP 8.3',
+    category: 'Infrastruktura i warstwa API',
+    description:
+      'Suwerenna europejska infrastruktura chmurowa dla polskich modeli AI wywoływana przez izolowany pośrednik PHP z drugą linią czyszczenia danych i ograniczeniem liczby zapytań.',
+  },
+  {
+    term: 'COI / HSM / Secure Enclave',
+    category: 'Odporność infrastruktury',
+    description:
+      'Centralny Ośrodek Informatyki oraz sprzętowe moduły przechowywania kluczy umożliwiające kroczącą odnowę certyfikatów w tle zamiast masowych terminów wygasania.',
+  },
+  {
+    term: 'CEPiK i UFG',
+    category: 'Rejestry pojazdów',
+    description:
+      'Centralna Ewidencja Pojazdów i Kierowców oraz Ubezpieczeniowy Fundusz Gwarancyjny — weryfikacja przebiegu, historii szkód i ważności polisy przed zakupem auta.',
+  },
+  {
+    term: 'PCC-3 / VAT / BLIK',
+    category: 'Podatki i płatności',
+    description:
+      'Podatek od czynności cywilnoprawnych (obliczany deterministycznie poza modelem AI według stawki 2% i zwolnień VAT), opłacany bezprowizyjnie szybkim przelewem.',
+  },
+  {
+    term: 'CRPO i OPO-1',
+    category: 'Prawo i pełnomocnictwa',
+    description:
+      'Obecny wąski Centralny Rejestr Pełnomocnictw Ogólnych i papierowy druk OPO-1, który projekt proponuje zastąpić uniwersalnym pełnomocnictwem cyfrowym.',
+  },
+  {
+    term: 'CEEB i KPA',
+    category: 'Procedury administracyjne',
+    description:
+      'Centralna Ewidencja Emisyjności Budynków oraz Kodeks postępowania administracyjnego — źródła pism urzędowych przekładanych w aplikacji na prosty język.',
+  },
+  {
+    term: 'RODO (art. 17) i UODO',
+    category: 'Ochrona danych',
+    description:
+      'Rozporządzenie o ochronie danych osobowych oraz Urząd Ochrony Danych Osobowych — podstawa prawna żądań usunięcia danych i skarg z dziennika dostępu.',
+  },
+  {
+    term: 'ZUS / mojeIKP / mZUS / EKUZ',
+    category: 'Usługi publiczne w jednym oknie',
+    description:
+      'Rozproszone dotąd systemy Zakładu Ubezpieczeń Społecznych, ochrony zdrowia i Europejskiej Karty Ubezpieczenia Zdrowotnego scalone w jednym interfejsie.',
+  },
+  {
+    term: 'Share Car (Diia)',
+    category: 'Wzorzec międzynarodowy',
+    description:
+      'Ukraińska funkcja cyfrowego użyczenia pojazdu innej osobie oraz zawierania umów kupna-sprzedaży przez kod QR, opisana jako inspiracja dla procesu zakupu pojazdu.',
+  },
+];
+
+export const SAMPLE_SD_JWT_PAYLOAD = {
+  typ: 'dc+sd-jwt',
+  vct: 'urn:eu:europa:ec:eudi:pid:1',
+  iss: 'https://eudi.gov.pl',
+  disclosed_claims: {
+    age_over_18: true,
+  },
+  _sd_alg: 'sha-256',
+  _sd: ['<sha256_hash_pesel>', '<sha256_hash_adres>', '<sha256_hash_nazwisko>'],
+  cnf: {
+    note: 'Klucz sprzętowy powiązany z modułem Secure Enclave / StrongBox urządzenia',
+  },
+};

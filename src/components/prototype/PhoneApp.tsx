@@ -1,6 +1,6 @@
 import { ArrowLeft, Home, Shield, Wifi, WifiOff } from 'lucide-react';
 import type { PersonaProfile } from '../../lib/personas';
-import type { PillarRoute } from '../../lib/scenarios-a2ui';
+import type { PillarRoute, PolishModelId } from '../../lib/scenarios-a2ui';
 import { AssistantPiiView } from './AssistantPiiView';
 import { AutoAndOneWindowView } from './AutoAndOneWindowView';
 import { OfflinePkiView } from './OfflinePkiView';
@@ -16,8 +16,8 @@ interface PhoneAppProps {
   activeProxyMode: boolean;
   proxyRevoked: boolean;
   showXrayExternal: boolean;
+  selectedModel: PolishModelId;
   onSelectPillar: (pillar: PillarRoute) => void;
-  onToggleOffline: () => void;
   onToggleSeniorMode: () => void;
   onToggleProxyMode: () => void;
   onRevokeProxy: (revoked: boolean) => void;
@@ -34,8 +34,8 @@ export function PhoneApp({
   activeProxyMode,
   proxyRevoked,
   showXrayExternal,
+  selectedModel,
   onSelectPillar,
-  onToggleOffline,
   onToggleSeniorMode,
   onToggleProxyMode,
   onRevokeProxy,
@@ -52,7 +52,7 @@ export function PhoneApp({
           ) : (
             <Wifi className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
           )}
-          <span>{isOffline ? 'Brak sieci' : '5G'}</span>
+          <span>{isOffline ? 'Brak sieci' : 'Połączono'}</span>
         </span>
       </div>
 
@@ -93,13 +93,7 @@ export function PhoneApp({
           />
         )}
 
-        {pillar === 's1-offline' && (
-          <OfflinePkiView
-            persona={persona}
-            isOffline={isOffline}
-            onToggleOffline={onToggleOffline}
-          />
-        )}
+        {pillar === 's1-offline' && <OfflinePkiView persona={persona} isOffline={isOffline} />}
 
         {pillar === 's2-asystent' && (
           <AssistantPiiView
@@ -107,6 +101,7 @@ export function PhoneApp({
             isOffline={isOffline}
             activeProxyMode={activeProxyMode}
             showXrayExternal={showXrayExternal}
+            selectedModel={selectedModel}
             onSelectPillar={onSelectPillar}
           />
         )}

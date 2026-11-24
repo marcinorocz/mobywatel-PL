@@ -191,8 +191,8 @@ export function AutoAndOneWindowView({
                 </h2>
               </div>
               <p className="text-xs text-slate-700">
-                Zeskanuj dowód rejestracyjny kupowanego auta, aby pobrać VIN, tablicę oraz datę
-                pierwszej rejestracji bez ręcznego przepisywania.
+                Zeskanuj dowód rejestracyjny kupowanego samochodu, aby pobrać numer nadwozia, numer
+                rejestracyjny oraz datę pierwszej rejestracji bez ręcznego przepisywania.
               </p>
 
               {cameraActive && (
@@ -246,7 +246,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <Car className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  2. Weryfikacja historii pojazdu w CEPiK i UFG
+                  2. Sprawdzenie historii pojazdu i ubezpieczenia
                 </h2>
               </div>
 
@@ -279,9 +279,9 @@ export function AutoAndOneWindowView({
                 <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs space-y-1.5">
                   <div className="flex items-center gap-1.5 font-bold text-amber-950">
                     <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                    <span>Czerwona flaga CEPiK: możliwa ingerencja w licznik</span>
+                    <span>Ostrzeżenie z rejestru pojazdów: możliwa ingerencja w licznik</span>
                   </div>
-                  <p className="text-slate-800">Audi A4 · VIN WAUZZZ8K9FA091244</p>
+                  <p className="text-slate-800">Audi A4 · numer nadwozia WAUZZZ8K9FA091244</p>
                   <p className="text-amber-950">
                     Badanie techniczne 2025: <strong>148 200 km</strong> — badanie 2026:{' '}
                     <strong>119 400 km</strong> (spadek o 28 800 km).
@@ -294,10 +294,12 @@ export function AutoAndOneWindowView({
                     <span>Pojazd zweryfikowany: Skoda Octavia 1.5 TSI (2022)</span>
                   </div>
                   <p className="text-slate-800">
-                    Nr rej.: <strong>KR 8N412</strong> · przebieg spójny: <strong>68 410 km</strong>
+                    Numer rejestracyjny: <strong>KR 8N412</strong> · przebieg spójny:{' '}
+                    <strong>68 410 km</strong>
                   </p>
                   <p className="text-slate-700">
-                    OC w Warta ważne do 18.08.2027 · brak zgłoszeń kradzieży i szkód całkowitych.
+                    Ubezpieczenie komunikacyjne w Warta ważne do 18.08.2027 · brak zgłoszeń
+                    kradzieży i szkód całkowitych.
                   </p>
                 </div>
               )}
@@ -310,7 +312,7 @@ export function AutoAndOneWindowView({
               >
                 {isOffline
                   ? 'Brak sieci — zapisano stan, przejdź po połączeniu'
-                  : 'Przejdź do umowy między obywatelami (kod QR)'}
+                  : 'Przejdź do umowy między obywatelami'}
               </button>
             </div>
           )}
@@ -320,12 +322,12 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <QrCode className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  3. Umowa kupna-sprzedaży przez kod QR
+                  3. Umowa kupna-sprzedaży w telefonie
                 </h2>
               </div>
               <p className="text-xs text-slate-700">
-                Obie strony podpisują wygenerowaną z rejestrów umowę biometrycznie na swoich
-                telefonach, bez drukowania papieru.
+                Obie strony podpisują umowę na swoich telefonach po zeskanowaniu kodu na ekranie, bez
+                drukowania papieru.
               </p>
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs space-y-1">
                 <div className="flex justify-between">
@@ -346,7 +348,7 @@ export function AutoAndOneWindowView({
                 onClick={() => setCarStep(4)}
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
               >
-                Podpisz umowę biometrycznie i wylicz PCC-3
+                Podpisz umowę i oblicz podatek
               </button>
             </div>
           )}
@@ -356,7 +358,7 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <CreditCard className="h-4 w-4 text-[#991B1B]" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  4. Kalkulator podatku PCC-3
+                  4. Obliczenie podatku od zakupu pojazdu
                 </h2>
               </div>
 
@@ -380,7 +382,7 @@ export function AutoAndOneWindowView({
                     onChange={(e) => setBoughtFromCompanyVat(e.target.checked)}
                     className="accent-[#991B1B]"
                   />
-                  <span>Zakup od firmy na fakturę VAT (zwolnienie)</span>
+                  <span>Zakup od firmy na fakturę (zwolnienie z podatku)</span>
                 </label>
 
                 <label className="flex items-center gap-2 text-slate-800">
@@ -396,7 +398,9 @@ export function AutoAndOneWindowView({
 
               <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-700">Podatek PCC-3 ({pccResult.ratePercent}%)</span>
+                  <span className="text-slate-700">
+                    Podatek od zakupu pojazdu ({pccResult.ratePercent}%)
+                  </span>
                   <strong className="font-mono text-base text-[#1E3A8A]">
                     {pccResult.taxPln} zł
                   </strong>
@@ -418,8 +422,8 @@ export function AutoAndOneWindowView({
                   className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
                 >
                   {pccResult.exempt
-                    ? 'Zapisz zwolnienie i przejdź do rejestracji 2027'
-                    : `Złóż PCC-3 i zapłać ${pccResult.taxPln} zł (BLIK 0 zł)`}
+                    ? 'Złóż zgłoszenie zwolnienia (0 zł)'
+                    : `Złóż deklarację i zapłać ${pccResult.taxPln} zł bez prowizji`}
                 </button>
               ) : (
                 <button
@@ -438,13 +442,13 @@ export function AutoAndOneWindowView({
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                 <h2 className="font-display text-sm font-bold text-slate-900">
-                  5. Rejestracja 2027 z kurierem i cyfrowe użyczenie pojazdu
+                  5. Rejestracja pojazdu i cyfrowe użyczenie
                 </h2>
               </div>
 
               {pccPaid && (
                 <p className="rounded-lg bg-emerald-50 p-2 text-xs font-medium text-emerald-900">
-                  Deklaracja PCC-3 rozliczona (kwota: {pccResult.taxPln} zł, prowizja: 0 zł).
+                  Deklaracja podatkowa rozliczona (kwota: {pccResult.taxPln} zł, prowizja: 0 zł).
                 </p>
               )}
 
@@ -458,8 +462,8 @@ export function AutoAndOneWindowView({
                 </button>
               ) : (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-950">
-                  <strong>Zlecono rejestrację nr CEP/2027/8142:</strong> tymczasowy mDowód
-                  rejestracyjny jest już w portfelu, a tablice dotrą kurierem w 48 godzin.
+                  <strong>Zlecono rejestrację nr 2027/8142:</strong> tymczasowy dowód rejestracyjny
+                  jest już w portfelu, a tablice dotrą kurierem w 48 godzin.
                 </div>
               )}
 
@@ -543,7 +547,7 @@ export function AutoAndOneWindowView({
                     onClick={() => setTaxPaid(true)}
                     className="w-full rounded-xl bg-[#1E3A8A] px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900 disabled:opacity-50"
                   >
-                    Zapłać {persona.localTaxBill.amountPln} zł przez BLIK (0 zł prowizji)
+                    Zapłać {persona.localTaxBill.amountPln} zł szybkim przelewem (0 zł prowizji)
                   </button>
                 ) : (
                   <p className="rounded-lg bg-emerald-50 p-2 text-xs font-semibold text-emerald-900">
@@ -561,7 +565,7 @@ export function AutoAndOneWindowView({
 
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1.5 text-xs">
             <h2 className="font-display text-sm font-bold text-slate-900">
-              Twoje konto ZUS
+              Twoje konto ubezpieczeń społecznych
             </h2>
             <p className="text-slate-700">
               <strong>Status: </strong>

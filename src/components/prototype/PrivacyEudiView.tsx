@@ -19,7 +19,6 @@ type DisclosureScenarioId = 'kasa18' | 'wypozyczalnia' | 'urzad';
 export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
   const [subTab, setSubTab] = useState<'eudi' | 'tracker'>('eudi');
   const [scenario, setScenario] = useState<DisclosureScenarioId>('kasa18');
-  const [showTokenJson, setShowTokenJson] = useState(false);
   const [filterOnlySuspicious, setFilterOnlySuspicious] = useState(false);
   const [actionsTaken, setActionsTaken] = useState<Record<string, string>>({});
 
@@ -33,14 +32,19 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
     }
   > = {
     kasa18: {
-      title: 'Kasa samoobsługowa (tylko wiek >= 18 lat)',
+      title: 'Kasa samoobsługowa (tylko pełnoletność)',
       requester: 'Sieć sklepów spożywczych · weryfikacja wieku',
       disclosed: [{ label: 'Potwierdzenie wieku', value: 'Ukończono 18 lat (TAK)' }],
-      hidden: ['Imię i nazwisko', 'Numer PESEL / identyfikator eIDAS', 'Adres zamieszkania', 'Zdjęcie'],
+      hidden: [
+        'Imię i nazwisko',
+        'Numer PESEL i numer identyfikacyjny',
+        'Adres zamieszkania',
+        'Zdjęcie',
+      ],
     },
     wypozyczalnia: {
-      title: 'Wypożyczalnia auta w UE',
-      requester: 'Wypożyczalnia samochodów na lotnisku · eIDAS 2.0',
+      title: 'Wypożyczalnia samochodów w Unii Europejskiej',
+      requester: 'Wypożyczalnia samochodów na lotnisku',
       disclosed: [
         { label: 'Imię i nazwisko', value: persona.fullName },
         { label: 'Uprawnienia kierowcy', value: 'Kategoria B — aktywne' },
@@ -49,13 +53,13 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
     },
     urzad: {
       title: 'Urząd lub bank (pełny zakres)',
-      requester: 'Zaufany podmiot publiczny (lista eIDAS)',
+      requester: 'Zaufany urząd publiczny',
       disclosed: [
         { label: 'Imię i nazwisko', value: persona.fullName },
         { label: 'Identyfikator', value: persona.pesel ?? persona.eudiPid },
         { label: 'Adres', value: persona.address },
       ],
-      hidden: ['Dane medyczne IKP', 'Saldo składek ZUS'],
+      hidden: ['Dane medyczne pacjenta', 'Saldo składek emerytalnych'],
     },
   };
 
@@ -66,11 +70,11 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
   );
 
   const handleRodoAction = (logId: string, kind: 'rodo17' | 'uodo') => {
-    const refNumber = `${kind === 'rodo17' ? 'RODO17' : 'UODO'}/2026/${Math.floor(1000 + Math.random() * 8999)}`;
+    const refNumber = `${kind === 'rodo17' ? 'USUNIECIE' : 'ZGLOSZENIE'}/2026/${Math.floor(1000 + Math.random() * 8999)}`;
     const message =
       kind === 'rodo17'
-        ? `Wysłano żądanie usunięcia danych na podstawie art. 17 RODO (nr sprawy: ${refNumber}).`
-        : `Złożono zgłoszenie podejrzenia nieuprawnionego wglądu do UODO (nr sprawy: ${refNumber}).`;
+        ? `Wysłano żądanie usunięcia danych na podstawie przepisów o ochronie danych osobowych (numer sprawy: ${refNumber}).`
+        : `Złożono zgłoszenie podejrzenia nieuprawnionego wglądu do Urzędu Ochrony Danych Osobowych (numer sprawy: ${refNumber}).`;
     setActionsTaken((prev) => ({ ...prev, [logId]: message }));
   };
 
@@ -86,7 +90,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          EUDI (SD-JWT)
+          Ukrywanie danych
         </button>
         <button
           type="button"
@@ -97,7 +101,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          Dziennik dostępu ({persona.accessLogs.length})
+          Historia dostępów ({persona.accessLogs.length})
         </button>
       </div>
 
@@ -105,15 +109,15 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
         <div className="space-y-3">
           <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
             <span className="font-mono text-[10px] font-semibold text-[#1E3A8A]">
-              Tożsamość eIDAS 2.0 i tryb bez PESEL
+              Ochrona danych przy okazywaniu dokumentów
             </span>
             <h2 className="font-display text-base font-bold text-slate-900">
-              Selektywne ujawnianie danych (SD-JWT)
+              Przekazywanie tylko wybranych danych
             </h2>
             <p className="text-xs leading-relaxed text-slate-700">
               {persona.pesel === null
-                ? 'Profil rezydenta UE (Lukas Weber): pełne korzystanie z portfela na podstawie europejskiego PID bez wymogu posiadania numeru PESEL.'
-                : 'Zamiast ujawniać cały dowód osobisty i PESEL, aplikacja przekazuje kryptograficznie wyłącznie wymagany atrybut.'}
+                ? 'Profil mieszkańca z kraju Unii Europejskiej (Lukas Weber): pełne korzystanie z portfela na podstawie europejskiego dokumentu tożsamości, bez wymogu posiadania numeru PESEL.'
+                : 'Zamiast pokazywać cały dowód osobisty i numer PESEL, aplikacja przekazuje wyłącznie jedną wymaganą informację.'}
             </p>
 
             <div className="grid gap-1.5">
@@ -157,7 +161,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
             <div className="space-y-1.5">
               <p className="flex items-center gap-1.5 text-xs font-bold text-slate-900">
                 <Lock className="h-3.5 w-3.5 text-[#991B1B]" aria-hidden="true" />
-                <span>Pola kryptograficznie ukryte na telefonie</span>
+                <span>Dane ukryte na Twoim telefonie</span>
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {currentScenario.hidden.map((h) => (
@@ -170,32 +174,6 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
                 ))}
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowTokenJson((prev) => !prev)}
-              className="text-xs font-semibold text-[#1E3A8A] underline"
-            >
-              {showTokenJson ? 'Ukryj przykład poświadczenia SD-JWT' : 'Pokaż strukturę dc+sd-jwt'}
-            </button>
-
-            {showTokenJson && (
-              <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-950 p-2.5 font-mono text-[10px] leading-relaxed text-slate-100">
-                {JSON.stringify(
-                  {
-                    vct: 'urn:eu:europa:ec:eudi:pid:1',
-                    iss: persona.pesel ? 'https://eudi.gov.pl' : 'https://eudi.bund.de',
-                    disclosed_claims: Object.fromEntries(
-                      currentScenario.disclosed.map((d) => [d.label, d.value])
-                    ),
-                    _sd_alg: 'sha-256',
-                    hidden_hashes_count: currentScenario.hidden.length,
-                  },
-                  null,
-                  2
-                )}
-              </pre>
-            )}
           </div>
         </div>
       ) : (
@@ -267,7 +245,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
                         className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 hover:border-[#1E3A8A]"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
-                        <span>Żądanie usunięcia (art. 17 RODO)</span>
+                        <span>Żądanie usunięcia danych</span>
                       </button>
                       <button
                         type="button"
@@ -275,7 +253,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
                         className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#991B1B] hover:bg-red-50"
                       >
                         <Flag className="h-3 w-3" aria-hidden="true" />
-                        <span>Zgłoś do UODO</span>
+                        <span>Zgłoś do Urzędu Ochrony Danych</span>
                       </button>
                     </div>
                   ) : (

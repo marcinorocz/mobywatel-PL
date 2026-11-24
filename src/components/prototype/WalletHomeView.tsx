@@ -108,7 +108,7 @@ export function WalletHomeView({
       <div className="space-y-4 text-slate-950">
         <div className="rounded-2xl border-2 border-slate-900 bg-white p-4">
           <p className="font-mono text-xs font-bold text-[#991B1B]">
-            Tryb seniora (WCAG 2.2 AAA · wysoki kontrast)
+            Tryb seniora — wysoki kontrast i duży tekst
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold leading-snug text-slate-950">
             Dzień dobry, {persona.firstName}
@@ -142,7 +142,9 @@ export function WalletHomeView({
                 Dokument: {persona.documents[0]?.number}
               </p>
               <p className="font-mono text-base text-slate-900">
-                PESEL: {persona.pesel ?? 'Rezydent UE (bez PESEL)'}
+                {persona.pesel
+                  ? `Numer PESEL: ${persona.pesel}`
+                  : 'Mieszkaniec z kraju Unii Europejskiej'}
               </p>
             </div>
           )}
@@ -215,10 +217,12 @@ export function WalletHomeView({
         <div className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
           <WifiOff className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
-            <p className="font-semibold">Tryb offline aktywny — lokalny sejf kluczy działa</p>
+            <p className="font-semibold">
+              Brak połączenia z siecią — dokumenty zapisane w telefonie działają
+            </p>
             <p className="mt-0.5 text-amber-900">
-              mDowód, prawo jazdy, e-recepty oraz poświadczenie wieku 18+ są dostępne mimo braku
-              połączenia z serwerami COI.
+              mDowód, prawo jazdy, e-recepty oraz potwierdzenie pełnoletności działają nadal mimo
+              braku połączenia z serwerami urzędowymi.
             </p>
           </div>
         </div>
@@ -228,7 +232,7 @@ export function WalletHomeView({
         <div className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-[#1E3A8A]">
           <Users className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
-            <p className="font-semibold">Tryb pełnomocnika: Halina Kowalczyk (84 l.)</p>
+            <p className="font-semibold">Działasz w imieniu: Halina Kowalczyk (84 lata)</p>
             <p className="mt-0.5">
               Działasz na podstawie uniwersalnego pełnomocnictwa rodzinnego.
             </p>
@@ -246,7 +250,7 @@ export function WalletHomeView({
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800 border border-emerald-200">
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                Klucz lokalny ważny (offline)
+                Dokument ważny bez internetu
               </span>
               <h2 className="mt-2 font-display text-lg font-bold text-slate-900">
                 {mainDoc.name}
@@ -284,7 +288,7 @@ export function WalletHomeView({
                   ? revealSensitive
                     ? persona.pesel
                     : `${persona.pesel.slice(0, 4)}•••••${persona.pesel.slice(-2)}`
-                  : 'Brak (rezydent UE)'}
+                  : 'Nie wymagany (mieszkaniec Unii Europejskiej)'}
               </strong>
             </div>
             <div>
@@ -304,12 +308,12 @@ export function WalletHomeView({
               {revealSensitive ? (
                 <>
                   <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Ukryj PESEL</span>
+                  <span>Ukryj numer</span>
                 </>
               ) : (
                 <>
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Odkryj PESEL</span>
+                  <span>Pokaż numer</span>
                 </>
               )}
             </button>
@@ -320,13 +324,13 @@ export function WalletHomeView({
               className="inline-flex items-center gap-1 rounded-lg bg-[#1E3A8A] px-2.5 py-1 text-xs font-semibold text-white hover:bg-blue-900"
             >
               <Lock className="h-3 w-3" aria-hidden="true" />
-              <span>Pokaż tylko wiek 18+</span>
+              <span>Potwierdź tylko pełnoletność</span>
             </button>
           </div>
         </section>
       )}
 
-      {/* Pięć filarów przewagi nad mobywatel.ai */}
+      {/* Pięć usług obywatelskich na ekranie głównym */}
       <section aria-label="Usługi obywatelskie" className="space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-sm font-bold text-slate-900">
@@ -346,37 +350,39 @@ export function WalletHomeView({
             {
               pillar: 's2-asystent' as const,
               icon: Bot,
-              badge: 'Asystent AI',
-              title: 'Asystent Bielik / PLLuM',
-              subtitle: 'Maskowanie danych przed modelem, podgląd planu i bramka skutku prawnego.',
+              badge: 'Asystent',
+              title: 'Asystent spraw urzędowych',
+              subtitle: 'Pomoc krok po kroku z ochroną Twoich danych przed wysłaniem.',
             },
             {
               pillar: 's3-auto-okienko' as const,
               icon: Car,
               badge: 'Pojazdy i urzędy',
               title: 'Zakup pojazdu i sprawy urzędowe',
-              subtitle: 'Skan dowodu, kalkulator PCC-3, rejestracja z kurierem, lekarz, gmina i ZUS.',
+              subtitle:
+                'Skan dowodu, podatek od zakupu, rejestracja z kurierem, lekarz, gmina i ubezpieczenia.',
             },
             {
               pillar: 's4-senior-pelnomocnik' as const,
               icon: Users,
               badge: 'Bliscy i seniorzy',
               title: 'Pełnomocnictwo rodzinne i prosty język',
-              subtitle: 'Odbiór pism i e-recept mamy (84 l.) oraz natychmiastowe odwołanie.',
+              subtitle:
+                'Odbiór pism i e-recept bliskiej osoby z możliwością natychmiastowego cofnięcia.',
             },
             {
               pillar: 's5-prywatnosc-eudi' as const,
               icon: ShieldAlert,
-              badge: 'Prywatność i RODO',
-              title: 'Dziennik dostępu i selektywne SD-JWT',
-              subtitle: 'Kto pytał o Twoje dane, zgłoszenie do UODO oraz portfel bez PESEL.',
+              badge: 'Prywatność i dane',
+              title: 'Dziennik dostępu i ukrywanie danych',
+              subtitle: 'Sprawdź, kto pytał o Twoje dane, oraz okazuj tylko wybrane informacje.',
             },
             {
               pillar: 's1-offline' as const,
               icon: WifiOff,
-              badge: 'Tryb awaryjny',
+              badge: 'Bez internetu',
               title: 'Dokumenty bez dostępu do sieci',
-              subtitle: 'Ważność mDowodu i e-recept bez internetu oraz zapis szkiców spraw.',
+              subtitle: 'Okazywanie dokumentów i e-recept bez internetu oraz zapis szkiców spraw.',
             },
           ].map((item) => {
             const Icon = item.icon;

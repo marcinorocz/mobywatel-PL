@@ -82,7 +82,7 @@ export function calculatePCC3(input: Pcc3Input): Pcc3Result {
       ratePercent: 0,
       exempt: true,
       reason:
-        'Zakup pojazdu od przedsiębiorcy na fakturę VAT jest zwolniony z podatku PCC-3.',
+        'Zakup pojazdu od przedsiębiorcy na fakturę jest zwolniony z podatku od zakupu samochodu.',
       deadlineIso,
       shiftedFromWeekend,
     };
@@ -95,7 +95,7 @@ export function calculatePCC3(input: Pcc3Input): Pcc3Result {
       ratePercent: 0,
       exempt: true,
       reason:
-        'Przysługuje zwolnienie z podatku PCC-3 na zakup samochodu przez osobę z niepełnosprawnością na potrzeby własne.',
+        'Przysługuje zwolnienie z podatku na zakup samochodu przez osobę z niepełnosprawnością na potrzeby własne.',
       deadlineIso,
       shiftedFromWeekend,
     };
@@ -108,7 +108,7 @@ export function calculatePCC3(input: Pcc3Input): Pcc3Result {
       ratePercent: 0,
       exempt: true,
       reason:
-        'Wartość rynkowa pojazdu nie przekracza 1 000 zł (zwolnienie ustawowe bez obowiązku złożenia PCC-3).',
+        'Wartość rynkowa pojazdu nie przekracza 1 000 zł (zwolnienie ustawowe bez obowiązku składania deklaracji).',
       deadlineIso,
       shiftedFromWeekend,
     };

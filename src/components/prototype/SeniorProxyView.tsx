@@ -88,8 +88,8 @@ export function SeniorProxyView({
         </div>
 
         <p className="text-xs leading-relaxed text-slate-700">
-          Jedno upoważnienie rodzinne dla e-Doręczeń, recept, ZUS oraz urzędów gminnych — z
-          natychmiastowym odwołaniem przez seniora.
+          Jedno upoważnienie rodzinne dla pism urzędowych, recept, spraw emerytalnych oraz urzędów
+          gminnych — z natychmiastowym odwołaniem przez seniora.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -98,7 +98,7 @@ export function SeniorProxyView({
             onClick={onToggleSeniorMode}
             className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-900 hover:border-[#991B1B]"
           >
-            Przełącz tryb seniora (WCAG AAA)
+            Przełącz tryb seniora
           </button>
 
           {!proxyRevoked && persona.id !== 'halina' && (
@@ -113,7 +113,7 @@ export function SeniorProxyView({
             >
               {activeProxyMode
                 ? 'Wróć na własne konto'
-                : 'Przełącz w kontekst mamy (Halina, 84 l.)'}
+                : 'Przełącz w kontekst mamy (Halina, 84 lata)'}
             </button>
           )}
         </div>
@@ -154,8 +154,8 @@ export function SeniorProxyView({
         </div>
         <p className="text-[11px]">
           {proxyRevoked
-            ? 'Dostęp córki do skrzynki e-Doręczeń i e-recept mamy został natychmiast zablokowany w dzienniku audytu.'
-            : 'Zakres obejmuje skrzynkę e-Doręczeń, e-recepty oraz sprawy gminne i ZUS.'}
+            ? 'Dostęp córki do skrzynki pism urzędowych i e-recept mamy został natychmiast zablokowany w historii dostępów.'
+            : 'Zakres obejmuje skrzynkę pism urzędowych, e-recepty oraz sprawy gminne i ubezpieczenia społeczne.'}
         </p>
       </div>
 
@@ -195,8 +195,8 @@ export function SeniorProxyView({
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
                 {simplifying
-                  ? 'Tłumaczenie przez Bielika…'
-                  : 'Wyjaśnij prostym językiem (Bielik; bez danych wrażliwych)'}
+                  ? 'Upraszczanie treści pisma…'
+                  : 'Wyjaśnij prostym językiem (bez wysyłania danych wrażliwych)'}
               </span>
             </button>
 
@@ -214,7 +214,7 @@ export function SeniorProxyView({
                 onClick={() => setLetterConfirmed(true)}
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D] disabled:opacity-50"
               >
-                Potwierdź wpis CEEB i wyślij odpowiedź w imieniu mamy
+                Potwierdź źródło ogrzewania i wyślij odpowiedź w imieniu mamy
               </button>
             ) : (
               <div className="flex items-center gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-xs font-semibold text-emerald-900">

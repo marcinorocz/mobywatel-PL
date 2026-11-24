@@ -32,3 +32,10 @@ Dokument rejestruje kluczowe wybory techniczne podjęte w trakcie budowy prototy
 - **Kontekst:** Środowisko produkcyjne pod adresem `https://orocz.com/ai/` obsługuje statyczne zasoby oraz PHP 8.x, bez środowiska uruchomieniowego Node.js po stronie serwera.
 - **Decyzja:** Budujemy w 100% statyczny interfejs w React 19 + Vite + TypeScript ze ścieżką bazową `/ai/mobywatel/` oraz izolowany punkt końcowy `public/api/assistant.php` obsługujący oba polskie modele na platformie CloudFerro Sherlock (`Bielik-11B-v3.0-Instruct` oraz `PLLuM-12B-instruct`), z automatycznym przejściem w tryb deterministyczny przy braku sieci lub limicie czasu.
 - **Konsekwencja:** Wdrożenie przez `scripts/deploy_ftps.py` trafia wyłącznie do podkatalogu `mobywatel/`, nie ingerując w istniejącą platformę produkcyjną `orocz.com/ai`.
+
+---
+
+## ADR-05: Czysty język obywatelski w makiecie i izolacja żargonu technicznego w dokumentacji
+
+- **Kontekst:** Skróty urzędowe i nazwy standardów (np. `SD-JWT`, `eIDAS 2.0`, `CEPiK`, `PCC-3`, `CRPO`, `OPO-1`, `PII`) utrudniają odbiór interfejsu użytkownikom końcowym, szczególnie seniorom i osobom korzystającym okazjonalnie z usług publicznych.
+- **Decyzja:** Z ekranów makiety aplikacji mobilnej usunięto wszystkie skróty techniczne, nazwy modeli językowych, kody wdrożeniowe oraz odwołania do benchmarków zagranicznych, zastępując je naturalną polszczyzną opisową. Pełny wykaz skrótów, rejestrów, przykładowa struktura `dc+sd-jwt` oraz wybór silnika AI dla komisji zostały przeniesione do panelu na stronie oraz zakładki `Architektura i prawo`.

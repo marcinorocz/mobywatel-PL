@@ -1,7 +1,7 @@
 import { ArrowRight, ChevronDown, ChevronUp, SlidersHorizontal, UserCheck } from 'lucide-react';
 import { useState } from 'react';
 import { PERSONAS, type PersonaId, type PersonaProfile } from '../../lib/personas';
-import type { PillarRoute } from '../../lib/scenarios-a2ui';
+import { POLISH_MODELS, type PillarRoute, type PolishModelId } from '../../lib/scenarios-a2ui';
 import { JOURNEYS } from '../../lib/workspace-data';
 import { PhoneApp } from './PhoneApp';
 
@@ -14,6 +14,7 @@ interface PrototypeTabProps {
   activeProxyMode: boolean;
   proxyRevoked: boolean;
   showXrayExternal: boolean;
+  selectedModel: PolishModelId;
   onSelectPersona: (id: PersonaId) => void;
   onSelectPillar: (pillar: PillarRoute) => void;
   onToggleOffline: () => void;
@@ -21,6 +22,7 @@ interface PrototypeTabProps {
   onToggleProxyMode: () => void;
   onRevokeProxy: (revoked: boolean) => void;
   onToggleXray: () => void;
+  onSelectModel: (model: PolishModelId) => void;
 }
 
 export function PrototypeTab(props: PrototypeTabProps) {
@@ -129,6 +131,38 @@ export function PrototypeTab(props: PrototypeTabProps) {
         </div>
       </div>
 
+      {/* Wybór silnika językowego dla komisji */}
+      <div className="space-y-2">
+        <span className="block font-mono text-xs font-semibold text-slate-700">
+          Silnik językowy dla komisji (CloudFerro Sherlock UE)
+        </span>
+        <div className="grid grid-cols-2 gap-2" role="group" aria-label="Wybór polskiego modelu AI">
+          {POLISH_MODELS.map((m) => {
+            const active = m.id === props.selectedModel;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  props.onSelectModel(m.id);
+                  if (props.pillar !== 's2-asystent') {
+                    props.onSelectPillar('s2-asystent');
+                  }
+                }}
+                className={`rounded-xl border px-3 py-2 text-left transition-colors ${
+                  active
+                    ? 'border-[#991B1B] bg-red-50 text-[#991B1B]'
+                    : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                <span className="block text-xs font-bold">{m.shortName}</span>
+                <span className="block font-mono text-[10px] opacity-80">{m.providerLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Skróty do pięciu ścieżek S1–S5 */}
       <div className="space-y-2">
         <span className="block font-mono text-xs font-semibold text-slate-700">
@@ -195,8 +229,8 @@ export function PrototypeTab(props: PrototypeTabProps) {
             activeProxyMode={props.activeProxyMode}
             proxyRevoked={props.proxyRevoked}
             showXrayExternal={props.showXrayExternal}
+            selectedModel={props.selectedModel}
             onSelectPillar={props.onSelectPillar}
-            onToggleOffline={props.onToggleOffline}
             onToggleSeniorMode={props.onToggleSeniorMode}
             onToggleProxyMode={props.onToggleProxyMode}
             onRevokeProxy={props.onRevokeProxy}
