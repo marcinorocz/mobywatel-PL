@@ -328,6 +328,9 @@ Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
 Projekt integruje na żywo polskie modele Bielik 11B v3.0 oraz PLLuM 12B na infrastrukturze CloudFerro Sherlock (UE), a dodatkowo wykorzystał Bielika 11B do audytu poprawności polszczyzny interfejsu. Makieta telefonu używa czystego języka obywatelskiego bez skrótów i żargonu, a specyfikacja standardów WCAG 2.2 AA i EUDI SD-JWT znajduje się w dokumentacji na stronie. Kod w repozytorium https://github.com/marcinorocz/mobywatel-PL zostanie otwarty publicznie 1 grudnia 2026 r. po zamknięciu naboru. Prototyp na orocz.com/ai/mobywatel uruchamia się bez logowania wraz z przewodnikiem testu w 3 minuty.`;
 
+export const CONTEST_POLISH_TECH_DRAFT =
+  'Polskie modele Bielik-11B-v3.0 (SpeakLeash) oraz PLLuM-12B uruchomione na żywo w europejskiej chmurze CloudFerro Sherlock przez izolowany pośrednik PHP z dwuwarstwowym maskowaniem PII; deterministyczne wyliczenia podatków poza modelami AI; specyfikacja WCAG 2.2 AA i EUDI SD-JWT.';
+
 export interface GlossaryEntry {
   term: string;
   category: string;
@@ -394,6 +397,12 @@ export const TECHNICAL_GLOSSARY: GlossaryEntry[] = [
     category: 'Podatki i płatności',
     description:
       'Podatek od czynności cywilnoprawnych (obliczany deterministycznie poza modelem AI według stawki 2% i zwolnień VAT), opłacany bezprowizyjnie szybkim przelewem.',
+  },
+  {
+    term: 'UPO / Paybynet / PSD2 (SCA)',
+    category: 'Płatności i potwierdzenia urzędowe',
+    description:
+      'Urzędowe potwierdzenie odbioru (UPO) wydawane po nadaniu pisma lub opłaceniu należności, bezprowizyjna bramka płatności bezpośrednich Paybynet oraz silne uwierzytelnianie klienta w banku (SCA) wynikające z dyrektywy PSD2.',
   },
   {
     term: 'CRPO i OPO-1',

@@ -1,9 +1,14 @@
 import { Check, Copy, Mic, PlaySquare } from 'lucide-react';
 import { useState } from 'react';
-import { CONTEST_SUBMISSION_DRAFT, PITCH_AGENDA } from '../../lib/workspace-data';
+import {
+  CONTEST_POLISH_TECH_DRAFT,
+  CONTEST_SUBMISSION_DRAFT,
+  PITCH_AGENDA,
+} from '../../lib/workspace-data';
 
 export function PitchTab() {
   const [copied, setCopied] = useState(false);
+  const [copiedTech, setCopiedTech] = useState(false);
 
   const handleCopyDraft = async () => {
     try {
@@ -12,6 +17,16 @@ export function PitchTab() {
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const handleCopyTechDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTEST_POLISH_TECH_DRAFT);
+      setCopiedTech(true);
+      setTimeout(() => setCopiedTech(false), 2500);
+    } catch {
+      setCopiedTech(false);
     }
   };
 
@@ -114,6 +129,40 @@ export function PitchTab() {
 
         <pre className="mt-4 max-h-96 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-sm leading-relaxed text-slate-800">
           {CONTEST_SUBMISSION_DRAFT}
+        </pre>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              Pole „Polskie modele i technologie” na mobywatel.ai
+            </h2>
+            <p className="mt-1 font-mono text-xs text-slate-600">
+              Długość: {CONTEST_POLISH_TECH_DRAFT.length} / 300 znaków (pole opcjonalne)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopyTechDraft}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+          >
+            {copiedTech ? (
+              <>
+                <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <span>Skopiowano technologie</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                <span>Kopiuj polskie technologie</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <pre className="mt-4 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-sm leading-relaxed text-slate-800">
+          {CONTEST_POLISH_TECH_DRAFT}
         </pre>
       </section>
 

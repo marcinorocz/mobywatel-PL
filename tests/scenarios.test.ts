@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { PERSONAS, isValidPesel } from '../src/lib/personas';
 import { POLISH_MODELS, routeAssistantIntent } from '../src/lib/scenarios-a2ui';
-import { CONTEST_SUBMISSION_DRAFT, JOURNEYS } from '../src/lib/workspace-data';
+import {
+  CONTEST_POLISH_TECH_DRAFT,
+  CONTEST_SUBMISSION_DRAFT,
+  JOURNEYS,
+} from '../src/lib/workspace-data';
 
 describe('Persony demonstracyjne i routing scenariuszy', () => {
   it('zapewnia matematycznie poprawne numery PESEL dla Anny i Haliny oraz brak PESEL dla Lukasa', () => {
@@ -56,5 +60,7 @@ describe('Persony demonstracyjne i routing scenariuszy', () => {
     ]);
     expect(JOURNEYS).toHaveLength(5);
     expect(CONTEST_SUBMISSION_DRAFT.length).toBeLessThanOrEqual(4000);
+    expect(CONTEST_POLISH_TECH_DRAFT.length).toBeGreaterThan(50);
+    expect(CONTEST_POLISH_TECH_DRAFT.length).toBeLessThanOrEqual(300);
   });
 });

@@ -24,7 +24,10 @@ export function SeniorProxyView({
 }: SeniorProxyViewProps) {
   const [simplifiedReply, setSimplifiedReply] = useState<string | null>(null);
   const [simplifying, setSimplifying] = useState(false);
-  const [letterConfirmed, setLetterConfirmed] = useState(false);
+  const [letterConfirmation, setLetterConfirmation] = useState<{
+    referenceNumber: string;
+    timestamp: string;
+  } | null>(null);
 
   const halina = PERSONAS.halina;
   const targetLetter =
@@ -207,19 +210,33 @@ export function SeniorProxyView({
               </div>
             )}
 
-            {!letterConfirmed ? (
+            {!letterConfirmation ? (
               <button
                 type="button"
                 disabled={isOffline}
-                onClick={() => setLetterConfirmed(true)}
+                onClick={() =>
+                  setLetterConfirmation({
+                    referenceNumber: `SPRAWA/2026/${Math.floor(1000 + Math.random() * 9000)}`,
+                    timestamp: new Date().toLocaleString('pl-PL'),
+                  })
+                }
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D] disabled:opacity-50"
               >
                 Potwierdź źródło ogrzewania i wyślij odpowiedź w imieniu mamy
               </button>
             ) : (
-              <div className="flex items-center gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-xs font-semibold text-emerald-900">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                <span>Odpowiedź wysłana przez e-Doręczenia. Halina otrzymała powiadomienie.</span>
+              <div className="rounded-lg bg-emerald-50 p-2.5 text-xs text-emerald-900 space-y-1">
+                <div className="flex items-start gap-1.5 font-semibold">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <span>
+                    Urzędowe potwierdzenie odbioru (numer: {letterConfirmation.referenceNumber} ·{' '}
+                    {letterConfirmation.timestamp}).
+                  </span>
+                </div>
+                <p className="pl-5 text-[11px] font-medium text-emerald-800">
+                  Halina Kowalczyk otrzymała automatyczne powiadomienie na swój telefon o czynności
+                  wykonanej przez pełnomocnika.
+                </p>
               </div>
             )}
           </div>

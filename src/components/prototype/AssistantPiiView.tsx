@@ -376,6 +376,12 @@ export function AssistantPiiView({
               {liveMeta?.reply ? liveMeta.reply : bundle.summaryText}
             </p>
 
+            <p className="border-t border-slate-100 pt-2 text-[11px] leading-snug text-slate-600">
+              Informacja prawna: odpowiedź asystenta ma charakter wyłącznie informacyjny i nie
+              stanowi decyzji administracyjnej ani wiążącej interpretacji podatkowej. Kwoty
+              podatków i terminy wylicza moduł urzędowy.
+            </p>
+
             {liveMeta?.reason && liveMeta.mode !== 'live_llm' && (
               <p className="font-mono text-[10px] text-slate-500">{liveMeta.reason}</p>
             )}

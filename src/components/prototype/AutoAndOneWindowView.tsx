@@ -12,6 +12,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import type { PersonaProfile } from '../../lib/personas';
 import { calculatePCC3 } from '../../lib/tax-engine';
+import { PaymentGatewaySheet, type PaymentReceipt } from './PaymentGatewaySheet';
 
 interface AutoAndOneWindowViewProps {
   persona: PersonaProfile;
@@ -52,12 +53,19 @@ export function AutoAndOneWindowView({
   const [marketValuePln, setMarketValuePln] = useState(62000);
   const [boughtFromCompanyVat, setBoughtFromCompanyVat] = useState(false);
   const [disabilityExempt, setDisabilityExempt] = useState(false);
+  const [contractAgreed, setContractAgreed] = useState(false);
+  const [contractError, setContractError] = useState<string | null>(null);
+  const [showPccGateway, setShowPccGateway] = useState(false);
+  const [pccReceipt, setPccReceipt] = useState<PaymentReceipt | null>(null);
+  const [pccExemptRef, setPccExemptRef] = useState<string | null>(null);
   const [pccPaid, setPccPaid] = useState(false);
   const [courierOrdered, setCourierOrdered] = useState(false);
   const [sharedToFamily, setSharedToFamily] = useState<string | null>(null);
 
-  // Stan Jednego Okienka (zdrowie, podatki gminne, ZUS).
+  // Stan Jednego Okienka (zdrowie, podatki gminne, ubezpieczenia społeczne).
   const [cardioBooked, setCardioBooked] = useState(false);
+  const [showTaxGateway, setShowTaxGateway] = useState(false);
+  const [taxReceipt, setTaxReceipt] = useState<PaymentReceipt | null>(null);
   const [taxPaid, setTaxPaid] = useState(false);
 
   useEffect(() => {
@@ -160,6 +168,11 @@ export function AutoAndOneWindowView({
                   type="button"
                   onClick={() => {
                     setCarStep(1);
+                    setContractAgreed(false);
+                    setContractError(null);
+                    setShowPccGateway(false);
+                    setPccReceipt(null);
+                    setPccExemptRef(null);
                     setPccPaid(false);
                     setCourierOrdered(false);
                     setSharedToFamily(null);
@@ -329,7 +342,7 @@ export function AutoAndOneWindowView({
                 Obie strony podpisują umowę na swoich telefonach po zeskanowaniu kodu na ekranie, bez
                 drukowania papieru.
               </p>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs space-y-1">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs space-y-2">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Kupująca</span>
                   <strong className="text-slate-900">{persona.fullName}</strong>
@@ -342,10 +355,85 @@ export function AutoAndOneWindowView({
                   <span className="text-slate-500">Pojazd</span>
                   <strong className="text-slate-900">Skoda Octavia KR 8N412</strong>
                 </div>
+                <label className="block border-t border-slate-200 pt-2">
+                  <span className="text-slate-600">Cena sprzedaży z umowy (zł)</span>
+                  <input
+                    type="number"
+                    min={1000}
+                    step={500}
+                    value={marketValuePln}
+                    onChange={(e) => setMarketValuePln(Math.max(1000, Number(e.target.value) || 0))}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-slate-900"
+                  />
+                </label>
               </div>
+
+              <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2.5">
+                <svg
+                  viewBox="0 0 64 64"
+                  className="h-14 w-14 shrink-0 text-slate-900"
+                  role="img"
+                  aria-label="Kod do zeskanowania przez sprzedającego"
+                >
+                  <rect x="4" y="4" width="20" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="10" y="10" width="8" height="8" fill="currentColor" />
+                  <rect x="40" y="4" width="20" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="46" y="10" width="8" height="8" fill="currentColor" />
+                  <rect x="4" y="40" width="20" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="4" />
+                  <rect x="10" y="46" width="8" height="8" fill="currentColor" />
+                  <rect x="30" y="10" width="5" height="5" fill="currentColor" />
+                  <rect x="30" y="22" width="5" height="10" fill="currentColor" />
+                  <rect x="14" y="30" width="12" height="5" fill="currentColor" />
+                  <rect x="34" y="34" width="10" height="6" fill="currentColor" />
+                  <rect x="48" y="32" width="10" height="6" fill="currentColor" />
+                  <rect x="32" y="46" width="8" height="12" fill="currentColor" />
+                  <rect x="46" y="46" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="4" />
+                </svg>
+                <div className="text-[11px] leading-snug text-slate-600">
+                  <strong className="block text-slate-900">
+                    Kod do zeskanowania przez sprzedającego
+                  </strong>
+                  <span>
+                    Sprzedający skanuje ten kod w swoim telefonie, aby jednocześnie złożyć podpis
+                    pod ceną {marketValuePln} zł.
+                  </span>
+                </div>
+              </div>
+
+              <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-[11px] leading-snug text-slate-800">
+                <input
+                  type="checkbox"
+                  checked={contractAgreed}
+                  onChange={(e) => {
+                    setContractAgreed(e.target.checked);
+                    if (e.target.checked) setContractError(null);
+                  }}
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#991B1B]"
+                />
+                <span>
+                  Potwierdzam zgodność danych pojazdu, ceny sprzedaży oraz zapoznanie się ze skutkami
+                  prawnymi zawarcia umowy.
+                </span>
+              </label>
+
+              {contractError && (
+                <p className="rounded-lg bg-red-50 px-2.5 py-2 text-[11px] font-medium text-red-800">
+                  {contractError}
+                </p>
+              )}
+
               <button
                 type="button"
-                onClick={() => setCarStep(4)}
+                onClick={() => {
+                  if (!contractAgreed) {
+                    setContractError(
+                      'Zaznacz powyższe potwierdzenie przed podpisaniem umowy i przejściem do podatku.'
+                    );
+                    return;
+                  }
+                  setContractError(null);
+                  setCarStep(4);
+                }}
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
               >
                 Podpisz umowę i oblicz podatek
@@ -413,18 +501,42 @@ export function AutoAndOneWindowView({
               </div>
 
               {!pccPaid ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPccPaid(true);
-                    setCarStep(5);
-                  }}
-                  className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
-                >
-                  {pccResult.exempt
-                    ? 'Złóż zgłoszenie zwolnienia (0 zł)'
-                    : `Złóż deklarację i zapłać ${pccResult.taxPln} zł bez prowizji`}
-                </button>
+                pccResult.exempt ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const code = `ZWOL/2026/${Math.floor(1000 + Math.random() * 9000)}`;
+                      setPccExemptRef(code);
+                      setPccPaid(true);
+                      setCarStep(5);
+                    }}
+                    className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
+                  >
+                    Złóż zgłoszenie zwolnienia (0 zł)
+                  </button>
+                ) : showPccGateway ? (
+                  <PaymentGatewaySheet
+                    title="Podatek od zakupu samochodu"
+                    recipientName="Urząd Skarbowy w Krakowie (rachunek podatkowy)"
+                    recipientAccount="18 1010 1270 0000 0022 2100 0001"
+                    amountPln={pccResult.taxPln}
+                    onCancel={() => setShowPccGateway(false)}
+                    onSuccess={(receipt) => {
+                      setPccReceipt(receipt);
+                      setPccPaid(true);
+                      setShowPccGateway(false);
+                      setCarStep(5);
+                    }}
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowPccGateway(true)}
+                    className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
+                  >
+                    Przejdź do bramki płatności ({pccResult.taxPln} zł bez prowizji)
+                  </button>
+                )
               ) : (
                 <button
                   type="button"
@@ -447,9 +559,21 @@ export function AutoAndOneWindowView({
               </div>
 
               {pccPaid && (
-                <p className="rounded-lg bg-emerald-50 p-2 text-xs font-medium text-emerald-900">
-                  Deklaracja podatkowa rozliczona (kwota: {pccResult.taxPln} zł, prowizja: 0 zł).
-                </p>
+                <div className="rounded-lg bg-emerald-50 p-2.5 text-xs font-medium text-emerald-900 space-y-0.5">
+                  <p>
+                    Deklaracja podatkowa rozliczona (kwota: {pccResult.taxPln} zł, prowizja: 0 zł).
+                  </p>
+                  {pccReceipt ? (
+                    <p className="text-[11px] text-emerald-800">
+                      Urzędowe potwierdzenie odbioru: <strong>{pccReceipt.referenceNumber}</strong>{' '}
+                      · {pccReceipt.timestamp}
+                    </p>
+                  ) : pccExemptRef ? (
+                    <p className="text-[11px] text-emerald-800">
+                      Numer potwierdzenia zwolnienia: <strong>{pccExemptRef}</strong>
+                    </p>
+                  ) : null}
+                </div>
               )}
 
               {!courierOrdered ? (
@@ -541,18 +665,39 @@ export function AutoAndOneWindowView({
                   {persona.localTaxBill.dueDate})
                 </p>
                 {!taxPaid ? (
-                  <button
-                    type="button"
-                    disabled={isOffline}
-                    onClick={() => setTaxPaid(true)}
-                    className="w-full rounded-xl bg-[#1E3A8A] px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900 disabled:opacity-50"
-                  >
-                    Zapłać {persona.localTaxBill.amountPln} zł szybkim przelewem (0 zł prowizji)
-                  </button>
+                  showTaxGateway ? (
+                    <PaymentGatewaySheet
+                      title="Podatek od nieruchomości · opłata gminna"
+                      recipientName="Gmina Miejska Kraków (rachunek budżetowy)"
+                      recipientAccount="44 1020 2892 0000 5102 0188 4210"
+                      amountPln={persona.localTaxBill.amountPln}
+                      onCancel={() => setShowTaxGateway(false)}
+                      onSuccess={(receipt) => {
+                        setTaxReceipt(receipt);
+                        setTaxPaid(true);
+                        setShowTaxGateway(false);
+                      }}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isOffline}
+                      onClick={() => setShowTaxGateway(true)}
+                      className="w-full rounded-xl bg-[#1E3A8A] px-3 py-2 text-xs font-semibold text-white hover:bg-blue-900 disabled:opacity-50"
+                    >
+                      Przejdź do bramki płatności ({persona.localTaxBill.amountPln} zł)
+                    </button>
+                  )
                 ) : (
-                  <p className="rounded-lg bg-emerald-50 p-2 text-xs font-semibold text-emerald-900">
-                    Podatek gminny opłacony bez prowizji. Potwierdzenie w e-Doręczeniach.
-                  </p>
+                  <div className="rounded-lg bg-emerald-50 p-2.5 text-xs font-semibold text-emerald-900 space-y-0.5">
+                    <p>Podatek gminny opłacony bez prowizji. Potwierdzenie w skrzynce doręczeń.</p>
+                    {taxReceipt && (
+                      <p className="text-[11px] font-normal text-emerald-800">
+                        Numer potwierdzenia: <strong>{taxReceipt.referenceNumber}</strong> ·{' '}
+                        {taxReceipt.methodLabel} · {taxReceipt.timestamp}
+                      </p>
+                    )}
+                  </div>
                 )}
               </>
             ) : (
