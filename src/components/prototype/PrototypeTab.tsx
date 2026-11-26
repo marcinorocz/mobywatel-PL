@@ -56,6 +56,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
               <button
                 key={p.id}
                 type="button"
+                data-testid={`persona-${p.id}`}
                 onClick={() => props.onSelectPersona(p.id)}
                 className={`rounded-xl border px-2.5 py-2 text-left text-xs transition-colors ${
                   active
@@ -80,6 +81,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
         <div className="grid gap-2 sm:grid-cols-2">
           <button
             type="button"
+            data-testid="toggle-offline-panel"
             onClick={props.onToggleOffline}
             className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold ${
               props.isOffline
@@ -92,6 +94,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
 
           <button
             type="button"
+            data-testid="toggle-senior-mode"
             onClick={props.onToggleSeniorMode}
             className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold ${
               props.seniorMode
@@ -104,6 +107,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
 
           <button
             type="button"
+            data-testid="toggle-proxy-mode"
             onClick={props.onToggleProxyMode}
             className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold ${
               props.activeProxyMode
@@ -116,6 +120,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
 
           <button
             type="button"
+            data-testid="toggle-xray-panel"
             onClick={() => {
               props.onToggleXray();
               props.onSelectPillar('s2-asystent');
@@ -143,6 +148,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
               <button
                 key={m.id}
                 type="button"
+                data-testid={m.id.includes('Bielik') ? 'model-bielik' : 'model-pllum'}
                 onClick={() => {
                   props.onSelectModel(m.id);
                   if (props.pillar !== 's2-asystent') {
@@ -175,6 +181,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
               <button
                 key={j.code}
                 type="button"
+                data-testid={`journey-${j.code.toLowerCase()}`}
                 onClick={() => props.onSelectPillar(j.pillar)}
                 className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
                   active

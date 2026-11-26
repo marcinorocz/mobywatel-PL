@@ -76,10 +76,32 @@ def check_env_example(errors: list[str]) -> None:
             errors.append(f".env.example:{line_no} — klucz {key.strip()} musi pozostać pusty w szablonie.")
 
 
+def check_ai_discovery_assets(errors: list[str]) -> None:
+    required_public = (
+        "public/llms.txt",
+        "public/llms-full.txt",
+        "public/robots.txt",
+        "public/sitemap.xml",
+        "public/og-image.png",
+    )
+    for rel_path in required_public:
+        p = BASE_DIR / rel_path
+        if not p.exists() or p.stat().st_size == 0:
+            errors.append(f"Brak wymaganego zasobu dla agentów AI/SEO: {rel_path}")
+
+    index_html = BASE_DIR / "index.html"
+    if index_html.exists():
+        html = index_html.read_text(encoding="utf-8")
+        for token in ("<noscript>", "application/ld+json", "/ai/mobywatel/llms.txt", "og:image"):
+            if token not in html:
+                errors.append(f"index.html — brak wymaganego znacznika lub odwołania '{token}'.")
+
+
 def main() -> int:
     errors: list[str] = []
     files = collect_target_files()
     check_env_example(errors)
+    check_ai_discovery_assets(errors)
 
     for file_path in files:
         rel = file_path.relative_to(BASE_DIR)

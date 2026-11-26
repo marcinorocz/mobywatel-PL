@@ -12,7 +12,7 @@ Obywatele wysoko oceniają samego mObywatela, natomiast odrzucają pomysły jego
 
 1. **Ciągła odnowa certyfikatów offline:** eliminacja pojedynczego punktu awarii po masowych kryzysach rotacji certyfikatów (5 sierpnia oraz 16–17 listopada 2026 r.) i sprawne działanie mDowodu, eRecept oraz weryfikacji wieku `>= 18 lat` bez sieci.
 2. **Sejf danych osobowych przed polskimi modelami AI (Bielik 11B v3.0 i PLLuM 12B):** deterministyczne maskowanie danych osobowych w przeglądarce i druga linia ochrony w PHP przed wysłaniem zapytania do polskiej chmury CloudFerro Sherlock (`zero-retention`), połączone z jawnym podglądem anonimizacji oraz bramką zatwierdzenia skutku prawnego.
-3. **Koniec czterech osobnych aplikacji i zakup pojazdu 2027:** pełny proces zakupu i rejestracji pojazdu z dostawą tablic kurierem, deterministycznym kalkulatorem podatku PCC-3 poza modelem językowym oraz jednym oknem dla zdrowia, podatków lokalnych (ponad barierę 139 gmin) i świadczeń ZUS.
+3. **Koniec czterech osobnych aplikacji i zakup pojazdu 2027:** pełny proces zakupu i rejestracji pojazdu z umową o spójnej cenie, deterministycznym kalkulatorem podatku PCC-3 poza modelem językowym, 3-krokową bramką płatności bez prowizji, urzędowym potwierdzeniem odbioru (UPO), dostawą tablic kurierem oraz jednym oknem dla zdrowia, podatków lokalnych (ponad barierę 139 gmin) i świadczeń ZUS.
 4. **Włączenie 72 procent wykluczonych seniorów:** uruchamiany jednym kliknięciem tryb seniora zgodny z WCAG 2.2 AA/AAA oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski rejestr podatkowy CRPO i formularz OPO-1 (wzorzec duńskiego Digital Post).
 5. **Selektywne ujawnianie EUDI (SD-JWT) oraz polski dziennik dostępu do danych:** pełny rejestr zapytań urzędów i instytucji finansowych z natychmiastowym żądaniem usunięcia danych (art. 17 RODO) lub zgłoszeniem do UODO, a także obsługa rezydentów UE nieposiadających numeru PESEL.
 
@@ -40,7 +40,7 @@ flowchart LR
 - **Warstwa prezentacji:** React 19, Vite, TypeScript (`strict: true`), Tailwind CSS v4, ikony wektorowe `lucide-react` (zero emotek i zero zastrzeżonych znaków państwowych).
 - **Warstwa serwerowa:** lekki punkt końcowy PHP 8.3 (`public/api/assistant.php`, `declare(strict_types=1);`) z ogranicznikiem zapytań i dwuwarstwowym czyszczeniem danych osobowych.
 - **Polskie modele językowe:** `speakleash/Bielik-11B-v3.0-Instruct` oraz `CYFRAGOVPL/PLLuM-12B-instruct` uruchamiane na suwerennej chmurze europejskiej CloudFerro Sherlock, z natychmiastowym trybem awaryjnym deterministycznego silnika kart.
-- **Jakość i testy:** Vitest (`pii-vault`, `tax-engine`, `scenarios`), automatyczna kontrola składni PHP i Python oraz skrypt `scripts/check_repo_standards.py` weryfikowany w GitHub Actions.
+- **Jakość i testy:** Vitest (`pii-vault`, `tax-engine`, `scenarios`, 15 testów), automatyczna kontrola składni PHP i Python, pliki maszynowe `llms.txt` / `llms-full.txt` / JSON-LD oraz skrypt `scripts/check_repo_standards.py` weryfikowany w GitHub Actions.
 
 ---
 

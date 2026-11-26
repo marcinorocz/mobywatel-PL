@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /ai/mobywatel/
+Disallow: /ai/mobywatel/api/
+
+Sitemap: https://orocz.com/ai/mobywatel/sitemap.xml

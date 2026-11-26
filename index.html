@@ -4,21 +4,116 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F8FAFC" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Marcin Orocz" />
     <meta
       name="description"
-      content="mObywatel-PL: odporny, suwerenny, dla wszystkich — interaktywny panel projektu i klikalny prototyp na konkurs mObywatel Challenge."
+      content="mObywatel-PL: odporny, suwerenny, dla wszystkich — interaktywny panel projektu i klikalny prototyp bez logowania (Bielik 11B, PLLuM 12B, tryb offline, bramka płatności bez prowizji, WCAG AAA)."
     />
     <title>mObywatel-PL: odporny, suwerenny, dla wszystkich — panel projektu</title>
+    <link rel="canonical" href="https://orocz.com/ai/mobywatel/" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      title="Dokumentacja projektu dla modeli AI (llms.txt)"
+      href="/ai/mobywatel/llms.txt"
+    />
     <link rel="icon" type="image/svg+xml" href="/ai/mobywatel/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:url" content="https://orocz.com/ai/mobywatel/" />
+    <meta property="og:title" content="mObywatel-PL: odporny, suwerenny, dla wszystkich" />
+    <meta
+      property="og:description"
+      content="Klikalny prototyp bez logowania rozwiązujący pięć wąskich gardeł: tryb offline, Bielik 11B i PLLuM 12B za sejfem PII, jedno okno usług z bramką płatności i UPO, tryb seniora oraz dziennik dostępu EUDI."
+    />
+    <meta property="og:image" content="https://orocz.com/ai/mobywatel/og-image.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://orocz.com/ai/mobywatel/" />
+    <meta name="twitter:title" content="mObywatel-PL: odporny, suwerenny, dla wszystkich" />
+    <meta
+      name="twitter:description"
+      content="Klikalny prototyp na mObywatel Challenge 2026: odporność offline, dwuwarstwowy sejf PII przed Bielikiem i PLLuM, zakup pojazdu z bramką płatniczą i tryb seniora."
+    />
+    <meta name="twitter:image" content="https://orocz.com/ai/mobywatel/og-image.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "mObywatel-PL: odporny, suwerenny, dla wszystkich",
+        "url": "https://orocz.com/ai/mobywatel/",
+        "applicationCategory": "GovernmentApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pl",
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "Interaktywny panel projektu i klikalny prototyp bez logowania pokazujący pięć ulepszeń dla 13,5 mln użytkowników: tryb offline z kroczącą odnową certyfikatów, polskie modele Bielik 11B v3.0 i PLLuM 12B za sejfem PII, jedno okno usług z bramką płatności bez prowizji, tryb seniora WCAG AAA z pełnomocnictwem rodzinnym oraz selektywne ujawnianie EUDI (SD-JWT) i dziennik dostępu RODO.",
+        "author": {
+          "@type": "Person",
+          "name": "Marcin Orocz",
+          "url": "https://orocz.com/ai/"
+        },
+        "featureList": [
+          "Ciągła odnowa certyfikatów i pełne działanie dokumentów w trybie offline (S1)",
+          "Polskie modele Bielik 11B v3.0 oraz PLLuM 12B w chmurze CloudFerro Sherlock za dwuwarstwowym sejfem PII i deterministycznym kalkulatorem podatkowym poza AI (S2)",
+          "Zakup pojazdu 2027, spójna umowa w telefonie, 3-krokowa bramka płatnicza bez prowizji z UPO oraz jedno okno dla zdrowia, gminy i ZUS (S3)",
+          "Tryb seniora WCAG 2.2 AA/AAA jednym kliknięciem oraz uniwersalne pełnomocnictwo rodzinne z uproszczeniem pism przez Bielika (S4)",
+          "Selektywne ujawnianie EUDI (SD-JWT), obsługa rezydenta UE bez PESEL oraz polski dziennik dostępu do danych zgodny z RODO i UODO (S5)"
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#F8FAFC] text-[#0F172A] antialiased">
     <div id="root"></div>
+
+    <noscript>
+      <main style="max-width: 880px; margin: 40px auto; padding: 24px; font-family: sans-serif; line-height: 1.6; color: #0F172A;">
+        <h1>mObywatel-PL: odporny, suwerenny, dla wszystkich</h1>
+        <p>
+          Interaktywny panel projektu i klikalny prototyp koncepcyjny przygotowany na konkurs mObywatel Challenge 2026.
+          Aplikacja działa w pełni po stronie przeglądarki — włącz JavaScript, aby przetestować interaktywną makietę telefonu i połączenie na żywo z polskimi modelami Bielik 11B oraz PLLuM 12B.
+        </p>
+
+        <h2>Teza ponadpartyjna: ewolucja bez rewolucji</h2>
+        <p>
+          Obywatele wysoko oceniają samego mObywatela (13,5 mln użytkowników), lecz napotykają pięć konkretnych barier. Projekt usuwa te wąskie gardła bez budowania nowej aplikacji od zera:
+        </p>
+        <ol>
+          <li><strong>Ciągła odnowa certyfikatów offline (S1):</strong> kroczące odnawianie poświadczeń w tle zamiast masowych wygaszeń (lekcja z sierpnia i listopada 2026 r.), mDowód, e-recepta i weryfikacja 18+ bez sieci oraz trzyczęściowy ekran naprawy błędów z zapisem szkicu.</li>
+          <li><strong>Polskie modele Bielik 11B v3.0 i PLLuM 12B za dwuwarstwowym sejfem PII (S2):</strong> maskowanie danych osobowych w przeglądarce i w pośredniku PHP przed wysłaniem zapytania do europejskiej chmury CloudFerro Sherlock, podgląd anonimizacji, obliczenia podatkowe PCC-3 poza modelem AI oraz zastrzeżenie prawne pod odpowiedzią.</li>
+          <li><strong>Koniec czterech osobnych aplikacji, zakup auta 2027 i bramka płatności (S3):</strong> jedno okno dla rejestracji do lekarza, podatków gminnych i ZUS oraz pełny proces zakupu auta z umową o spójnej cenie, wymaganą zgodą, 3-krokową bramką płatniczą bez prowizji, urzędowym potwierdzeniem odbioru (UPO), dostawą tablic kurierem i cyfrowym użyczeniem pojazdu.</li>
+          <li><strong>Włączenie 72 procent wykluczonych seniorów (S4):</strong> tryb seniora WCAG 2.2 AA/AAA jednym kliknięciem (wysoki kontrast, duży tekst, głos) oraz uniwersalne pełnomocnictwo rodzinne z uproszczeniem pism przez Bielika i potwierdzeniem UPO (wzorzec duńskiego Digital Post).</li>
+          <li><strong>Selektywne ujawnianie EUDI (SD-JWT), rezydent UE bez PESEL i dziennik dostępu (S5):</strong> minimalne ujawnianie atrybutów wieku bez numeru PESEL, obsługa mieszkańca UE bez PESEL oraz polski dziennik zapytań urzędów z akcjami z art. 17 RODO i zgłoszeniem do UODO.</li>
+        </ol>
+
+        <h2>Dokumentacja i sekcje serwisu</h2>
+        <ul>
+          <li><a href="/ai/mobywatel/llms.txt">Zwięzły opis dla modeli AI (llms.txt)</a></li>
+          <li><a href="/ai/mobywatel/llms-full.txt">Pełna specyfikacja techniczna i projekty ustaw (llms-full.txt)</a></li>
+          <li><a href="/ai/mobywatel/?tab=prototyp">Prototyp klikalny</a></li>
+          <li><a href="/ai/mobywatel/?tab=przeglad">Przegląd i porównanie z prototypem referencyjnym</a></li>
+          <li><a href="/ai/mobywatel/?tab=sciezki">Ścieżki testowe S1–S5</a></li>
+          <li><a href="/ai/mobywatel/?tab=plan-prac">Plan prac i dwa projekty ustaw dla Sejmu RP</a></li>
+          <li><a href="/ai/mobywatel/?tab=architektura">Architektura, ochrona PII i słowniczek</a></li>
+          <li><a href="/ai/mobywatel/?tab=sejm">Prezentacja w Sejmie i opis zgłoszenia</a></li>
+        </ul>
+
+        <p>
+          Autor: Marcin Orocz (<a href="https://orocz.com/ai/">orocz.com/ai</a>). Kod źródłowy (MIT) pod adresem
+          <a href="https://github.com/marcinorocz/mobywatel-PL">github.com/marcinorocz/mobywatel-PL</a> zostanie upubliczniony 1 grudnia 2026 r. o 00:05.
+        </p>
+      </main>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

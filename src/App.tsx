@@ -18,7 +18,21 @@ const VALID_TABS: WorkspaceTabId[] = [
   'sejm',
 ];
 
+const TAB_TITLES: Record<WorkspaceTabId, string> = {
+  prototyp: 'mObywatel-PL: odporny, suwerenny, dla wszystkich — panel projektu',
+  przeglad: 'Przegląd i przewagi · mObywatel-PL',
+  sciezki: 'Ścieżki testowe S1–S5 · mObywatel-PL',
+  'plan-prac': 'Plan prac i projekty ustaw · mObywatel-PL',
+  architektura: 'Architektura i prawo · mObywatel-PL',
+  sejm: 'Prezentacja w Sejmie i zgłoszenie · mObywatel-PL',
+};
+
 function getInitialTab(): WorkspaceTabId {
+  const params = new URLSearchParams(window.location.search);
+  const queryTab = params.get('tab') as WorkspaceTabId | null;
+  if (queryTab && VALID_TABS.includes(queryTab)) {
+    return queryTab;
+  }
   const hash = window.location.hash.replace(/^#/, '') as WorkspaceTabId;
   return VALID_TABS.includes(hash) ? hash : 'prototyp';
 }
@@ -43,6 +57,10 @@ export function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    document.title = TAB_TITLES[activeTab];
+  }, [activeTab]);
 
   const handleSelectTab = (tab: WorkspaceTabId) => {
     setActiveTab(tab);
@@ -118,7 +136,16 @@ export function App() {
             mObywatel Challenge 2026. Dane osób są fikcyjne.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            Architektura i realizacja: Marcin Orocz · orocz.com/ai ·{' '}
+            Architektura i realizacja: Marcin Orocz ·{' '}
+            <a
+              href="https://orocz.com/ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-slate-800"
+            >
+              orocz.com/ai
+            </a>{' '}
+            ·{' '}
             <a
               href="https://github.com/marcinorocz/mobywatel-PL"
               target="_blank"

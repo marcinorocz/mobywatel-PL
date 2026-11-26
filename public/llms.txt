@@ -1,0 +1,32 @@
+# mObywatel-PL: odporny, suwerenny, dla wszystkich
+
+> Interaktywny panel projektu i klikalny prototyp koncepcyjno-inżynierski zgłoszony na konkurs mObywatel Challenge 2026 (prezentacja finałowej dziesiątki w Sejmie RP).
+> Demonstrator działa bezpośrednio w przeglądarce bez logowania: https://orocz.com/ai/mobywatel/
+
+## Teza ponadpartyjna
+Obywatele wysoko oceniają samego mObywatela (około 13,5 mln użytkowników), natomiast odrzucają pomysły budowania nowej aplikacji od zera. mObywatel-PL przedstawia wykonalną ewolucję systemu, która usuwa pięć udokumentowanych wąskich gardeł potwierdzonych w raportach OECD, Eurostatu, GUS, ONZ oraz podczas awarii produkcyjnych w 2026 roku.
+
+## Pięć przewag względem stanu obecnego i prototypu referencyjnego
+1. **Ciągła odnowa certyfikatów offline (S1):** kroczące odnawianie krótkookresowych poświadczeń w tle zamiast masowych terminów wygasania (lekcja z kryzysów rotacji certyfikatów z 5 sierpnia i 16–17 listopada 2026 r.). Lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i potwierdzenia pełnoletności 18+ wraz z trzyczęściowym ekranem naprawy błędów i zapisem szkicu.
+2. **Polskie modele Bielik 11B v3.0 i PLLuM 12B za dwuwarstwowym sejfem PII (S2):** przeglądarka i pośrednik PHP 8.3 maskują PESEL, adresy, telefon, kod pocztowy, tablice i numer VIN przed wywołaniem modeli w suwerennej chmurze europejskiej CloudFerro Sherlock. Kalkulator podatkowy PCC-3 działa w 100% deterministycznie poza modelem językowym, a czynności ze skutkiem prawnym wymagają zatwierdzenia na karcie deklaratywnej oraz opatrzone są zastrzeżeniem informacyjnym.
+3. **Koniec czterech osobnych aplikacji, zakup pojazdu 2027 i bramka płatnicza (S3):** jedno okno scalające rejestrację do lekarza, bezprowizyjne podatki gminne (wyjście poza 139 gmin) i podgląd ZUS oraz 5-etapowy proces zakupu auta: skan dowodu, wykrycie cofniętego licznika, umowa w telefonie z edytowalną ceną i wymaganą zgodą, kalkulator PCC-3, 3-krokowa bramka płatności bez prowizji (kod 6-cyfrowy lub szybki przelew z banku) z urzędowym potwierdzeniem odbioru (UPO), dostawa tablic kurierem i cyfrowe użyczenie pojazdu.
+4. **Włączenie 72 procent wykluczonych seniorów (S4):** włączany jednym kliknięciem tryb seniora zgodny z WCAG 2.2 AA/AAA (wysoki kontrast, powiększony tekst, obsługa głosem) oraz uniwersalne pełnomocnictwo rodzinne z uproszczeniem pism urzędowych przez Bielika 11B, potwierdzeniem UPO i możliwością natychmiastowego cofnięcia (zastąpienie wąskiego CRPO i papierowego druku OPO-1).
+5. **Selektywne ujawnianie EUDI (SD-JWT), rezydent UE bez PESEL i dziennik dostępu (S5):** przekazywanie wyłącznie minimalnego atrybutu (np. sam wiek >= 18 lat bez ujawniania numeru PESEL), obsługa mieszkańca UE bez polskiego numeru PESEL oraz pełny polski dziennik zapytań do rejestrów z przyciskami żądania usunięcia danych (art. 17 RODO) i zgłoszenia do UODO.
+
+## Szybka ścieżka weryfikacji prototypu w 3 minuty (bez logowania)
+- W zakładce `#prototyp` przełącznik po prawej stronie pozwala testować 3 profile fikcyjne (`Anna`, `Halina`, `Lukas`), symulować awarię sieci (`Tryb offline`), przełączać polski model na żywo (`Bielik 11B v3.0` / `PLLuM 12B`) oraz odsłaniać podgląd anonimizacji PII.
+- Makieta ekranu telefonu celowo używa wyłącznie prostej polszczyzny obywatelskiej bez skrótów technicznych (skróty i podstawy prawne zebrano w zakładce `#architektura`).
+
+## Mapa sekcji panelu projektu
+- [Prototyp klikalny](https://orocz.com/ai/mobywatel/?tab=prototyp) (`#prototyp`)
+- [Przegląd i matryca przewag](https://orocz.com/ai/mobywatel/?tab=przeglad) (`#przeglad`)
+- [Ścieżki testowe S1–S5](https://orocz.com/ai/mobywatel/?tab=sciezki) (`#sciezki`)
+- [Plan prac i dwie ustawy](https://orocz.com/ai/mobywatel/?tab=plan-prac) (`#plan-prac`)
+- [Architektura, PII, słowniczek i źródła](https://orocz.com/ai/mobywatel/?tab=architektura) (`#architektura`)
+- [Prezentacja w Sejmie i opis zgłoszenia](https://orocz.com/ai/mobywatel/?tab=sejm) (`#sejm`)
+
+## Informacje formalne i kod źródłowy
+- **Autor i architektura:** Marcin Orocz ([orocz.com/ai](https://orocz.com/ai/))
+- **Repozytorium GitHub:** https://github.com/marcinorocz/mobywatel-PL (otwarcie kodu zaplanowane na 1 grudnia 2026 r., godz. 00:05, na licencji MIT)
+- **Dane testowe:** wszystkie osoby, numery PESEL, pojazdy i dokumenty w demonstratorze są całkowicie fikcyjne.
+- **Pełna specyfikacja techniczna:** https://orocz.com/ai/mobywatel/llms-full.txt

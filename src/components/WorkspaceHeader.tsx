@@ -76,11 +76,15 @@ export function WorkspaceHeader({
           {WORKSPACE_TABS.map((tab) => {
             const isActive = tab.id === activeTab;
             return (
-              <button
+              <a
                 key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
+                href={`#${tab.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectTab(tab.id);
+                }}
                 aria-current={isActive ? 'page' : undefined}
+                data-testid={`nav-tab-${tab.id}`}
                 className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
                   isActive
                     ? 'border border-red-200 bg-red-50 text-[#991B1B]'
@@ -88,7 +92,7 @@ export function WorkspaceHeader({
                 }`}
               >
                 {tab.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -98,6 +102,7 @@ export function WorkspaceHeader({
             href="https://github.com/marcinorocz/mobywatel-PL"
             target="_blank"
             rel="noopener noreferrer"
+            data-testid="repo-github-link"
             title="Repozytorium kodu źródłowego (publiczne od 1 grudnia 2026 r., 00:05)"
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
           >
@@ -107,6 +112,7 @@ export function WorkspaceHeader({
 
           <button
             type="button"
+            data-testid="toggle-offline-header"
             onClick={onToggleOffline}
             className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
               isOffline
