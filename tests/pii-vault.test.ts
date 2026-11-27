@@ -11,7 +11,7 @@ describe('Sejf danych osobowych (pii-vault)', () => {
     const rawPrompt = [
       'Jestem Anna Nowak, mój PESEL to 74041812326, dowód KRA 482910.',
       'Mieszkam przy ul. Słoneczna 14 m. 8, 30-112 Kraków.',
-      'Kontakt: anna.nowak@przyklad.pl oraz +48 604 312 890.',
+      'Kontakt: anna.nowak@example.com oraz +48 000 100 001.',
       'Kupuję auto KR 8N412 o numerze VIN WVWZZZ3CZWE123456 za 62 000 zł.',
     ].join(' ');
 
@@ -23,8 +23,8 @@ describe('Sejf danych osobowych (pii-vault)', () => {
       '74041812326',
       'KRA 482910',
       'Słoneczna 14',
-      'anna.nowak@przyklad.pl',
-      '604 312 890',
+      'anna.nowak@example.com',
+      '000 100 001',
       'KR 8N412',
       'WVWZZZ3CZWE123456',
       '62 000 zł',
@@ -80,5 +80,16 @@ describe('Sejf danych osobowych (pii-vault)', () => {
     expect(restored).toContain('wybrany pojazd');
     expect(restored).toContain('wyliczoną kwotę');
     expect(restored).not.toMatch(/\[[A-Z]+_\d+\]/);
+  });
+
+  it('zastępuje niezmapowane znaczniki serwerowe z PHP czytelnym opisem polskim', () => {
+    const modelReply =
+      'Zweryfikowano dokument [DOWOD_CHRONIONY] powiązany z identyfikatorem [PESEL_CHRONIONY] i adresem [EMAIL_CHRONIONY].';
+    const restored = detokenizePII(modelReply, {});
+
+    expect(restored).toContain('numer dokumentu');
+    expect(restored).toContain('numer PESEL');
+    expect(restored).toContain('adres e-mail');
+    expect(restored).not.toContain('CHRONIONY');
   });
 });

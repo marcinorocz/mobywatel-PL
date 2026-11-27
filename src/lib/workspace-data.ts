@@ -38,7 +38,7 @@ export const JOURNEYS: JourneyDefinition[] = [
     stepsCount: 5,
     advantageVsReference:
       'Wersja przeglądarkowa mobywatel.ai działa na skryptach bez AI, a wersja serwerowa wysyła surowe dane do chmury. U nas brak wycieków PII potwierdzają testy automatyczne oraz podgląd na żywo.',
-    benchmarkSource: 'Ukraina (Diia.AI — 4-etapowa ochrona danych) i Wielka Brytania (GOV.UK Chat)',
+    benchmarkSource: 'Ukraina (Diia.AI – 4-etapowa ochrona danych) i Wielka Brytania (GOV.UK Chat)',
   },
   {
     code: 'S3',
@@ -46,11 +46,11 @@ export const JOURNEYS: JourneyDefinition[] = [
     title: 'Kupno i sprzedaż pojazdu w 2027 roku oraz jedno okienko',
     chain:
       'Skan dowodu rejestracyjnego aparatem -> CEPiK i UFG (flaga licznika) -> umowa w formie kodu QR -> deterministyczny PCC-3 poza AI -> rejestracja z kurierem i cyfrowe użyczenie pojazdu',
-    stepsCount: 6,
+    stepsCount: 5,
     advantageVsReference:
       'Koniec z odsyłaniem przez narzędzie gdzie_zalatwic poza aplikację oraz koniec z czterema osobnymi aplikacjami (mojeIKP, mZUS z dwuminutowym kodem, e-US).',
     benchmarkSource:
-      'Ukraina (Diia — zakup pojazdu przez QR i cyfrowe użyczenie auta, wzorzec funkcji Share Car) oraz Singapur (LifeSG)',
+      'Ukraina (Diia – zakup pojazdu przez QR i cyfrowe użyczenie auta, wzorzec funkcji Share Car) oraz Singapur (LifeSG)',
   },
   {
     code: 'S4',
@@ -60,8 +60,8 @@ export const JOURNEYS: JourneyDefinition[] = [
       'Uruchomienie trybu seniora jednym kliknięciem -> obsługa głosowa i wysoki kontrast -> przełączenie w kontekst 84-letniej mamy -> uproszczenie pisma z e-Doręczeń -> natychmiastowe odwołanie pełnomocnictwa',
     stepsCount: 4,
     advantageVsReference:
-      'Wspiera 72% osób w wieku 65–74 lat w Polsce niekorzystających dotąd z e-administracji oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i papierowy formularz OPO-1.',
-    benchmarkSource: 'Dania (Digital Post — 97% adopcji wśród seniorów dzięki delegacji)',
+      'Wspiera 72% osób w wieku 65–74 lat w Polsce niekorzystających dotąd z e-administracji oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i druki PPO-1 / OPO-1.',
+    benchmarkSource: 'Dania (Digital Post – 97% adopcji wśród seniorów dzięki delegacji)',
   },
   {
     code: 'S5',
@@ -81,13 +81,13 @@ export const BENCHMARK_CARDS = [
     country: 'Ukraina (Diia i Diia.AI)',
     metric: 'Ponad 24 mln użytkowników i 25 000 podmiotów prywatnych',
     lesson:
-      'Czteroetapowa anonimizacja danych osobowych (PII) przed modelem językowym (Diia.AI), zakup pojazdu przez kod QR oraz cyfrowe użyczenie auta (wzorzec ukraińskiej funkcji Share Car).',
+      'Czteroetapowa pseudonimizacja danych osobowych (PII) przed modelem językowym (Diia.AI), zakup pojazdu przez kod QR oraz cyfrowe użyczenie auta (wzorzec ukraińskiej funkcji Share Car).',
   },
   {
     country: 'Singapur (LifeSG i Singpass)',
     metric: '400 usług zorganizowanych wokół zdarzeń życiowych',
     lesson:
-      'Obywatel nie musi znać podziału na ministerstwa — jedno okienko oraz zasada jednokrotnego podawania danych (Once-Only).',
+      'Obywatel nie musi znać podziału na ministerstwa – jedno okienko oraz zasada jednokrotnego podawania danych (Once-Only).',
   },
   {
     country: 'Estonia (X-Road i Data Tracker)',
@@ -97,7 +97,7 @@ export const BENCHMARK_CARDS = [
   },
   {
     country: 'Dania (Digital Post i MitID)',
-    metric: '97% adopcji wśród seniorów w wieku 65–75 lat',
+    metric: '97% adopcji wśród seniorów w wieku 65–74 lat',
     lesson:
       'Oficjalne upoważnienie bliskiej osoby do odczytu korespondencji oraz minimalistyczny ekran bez przeładowania kafelkami.',
   },
@@ -128,7 +128,7 @@ export const BACKLOG_DONE: BacklogItem[] = [
     id: 'MVP-02',
     title: 'Dwuetapowy sejf danych osobowych przed Bielikiem 11B i PLLuM 12B',
     detail:
-      'Deterministyczna tokenizacja w przeglądarce oraz druga linia ochrony w PHP przed chmurą CloudFerro Sherlock, podgląd anonimizacji na żywo i testy szczelności.',
+      'Deterministyczna tokenizacja w przeglądarce oraz druga linia ochrony w PHP przed chmurą CloudFerro Sherlock, podgląd pseudonimizacji na żywo i testy dla typowych wzorców PII.',
     tag: 'Filar 2',
   },
   {
@@ -211,7 +211,7 @@ export const BACKLOG_LEGISLATIVE: BacklogItem[] = [
     id: 'SEJM-01',
     title: 'Ustawa o uniwersalnym pełnomocnictwie cyfrowym',
     detail:
-      'Zastąpienie obecnego wąskiego Centralnego Rejestru Pełnomocnictw Ogólnych (CRPO), ograniczonego tylko do podatków i sztywnego druku OPO-1, prostym pełnomocnictwem rodzinnym obejmującym ZUS, e-Doręczenia, gminy i zdrowie.',
+      'Zastąpienie obecnego wąskiego Centralnego Rejestru Pełnomocnictw Ogólnych (CRPO), ograniczonego tylko do podatków i druków PPO-1 / OPO-1, prostym pełnomocnictwem rodzinnym obejmującym ZUS, e-Doręczenia, gminy i zdrowie.',
     tag: 'Inicjatywa ustawodawcza',
   },
   {
@@ -230,9 +230,9 @@ export const BACKLOG_LEGISLATIVE: BacklogItem[] = [
   },
   {
     id: 'SEJM-04',
-    title: 'Standard prawny wtórnej i pełnej anonimizacji danych przed polskim modelem językowym',
+    title: 'Standard prawny pseudonimizacji oraz anonimizacji danych przed polskim modelem językowym',
     detail:
-      'Określenie progu prawnego, przy którym zanonimizowany przez sejf danych osobowych strumień zapytań może bezpiecznie współpracować z polskimi modelami Bielik i PLLuM w chmurze krajowej.',
+      'Określenie progu prawnego i minimalnych gwarancji retencyjnych, przy których pseudonimizowany w sejfie danych osobowych strumień zapytań może bezpiecznie współpracować z polskimi modelami Bielik i PLLuM w chmurze krajowej.',
     tag: 'Suwerenność AI',
   },
 ];
@@ -248,7 +248,7 @@ export const AUDIT_COMPARISON_ROWS = [
     dimension: 'Sztuczna inteligencja i ochrona danych osobowych',
     currentApp: 'PLLuM pełni wyłącznie funkcję informacyjną, bez dostępu do rejestrów i z limitem 10 pytań.',
     referenceProto: 'W przeglądarce tylko skrypt bez AI; lokalnie surowe dane są wysyłane do chmury.',
-    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B w polskiej chmurze CloudFerro za dwiema warstwami maskowania PII (0 wycieków w testach).',
+    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B w polskiej chmurze CloudFerro za dwiema warstwami maskowania PII (weryfikacja testami automatycznymi).',
   },
   {
     dimension: 'Seniorzy (65–74 lata) i wsparcie bliskich',
@@ -288,7 +288,7 @@ export const SOURCES_LIST: SourceEntry[] = [
     urlLabel: 'ec.europa.eu/eurostat',
   },
   {
-    label: 'GUS — informacja o cyfryzacji administracji publicznej (AI w 50,9% urzędów rządowych wobec 16,4% w samorządach).',
+    label: 'GUS – informacja o cyfryzacji administracji publicznej (AI w 50,9% urzędów rządowych wobec 16,4% w samorządach).',
     url: 'https://stat.gov.pl/',
     urlLabel: 'stat.gov.pl',
   },
@@ -298,7 +298,7 @@ export const SOURCES_LIST: SourceEntry[] = [
     urlLabel: 'gov.pl/web/cyfryzacja',
   },
   {
-    label: 'Komunikaty o aktualizacji i odnowieniu certyfikatów mObywatela (5 sierpnia oraz 16 listopada 2026 r., wersja 4.93.1) oraz opis Wirtualnego asystenta PLLuM (limit 10 pytań na rozmowę).',
+    label: 'Komunikaty o aktualizacji i odnowieniu certyfikatów mObywatela (5 sierpnia oraz 16–17 listopada 2026 r., wersja 4.93.1) oraz opis Wirtualnego asystenta PLLuM (limit 10 pytań na rozmowę).',
     url: 'https://info.mobywatel.gov.pl/',
     urlLabel: 'info.mobywatel.gov.pl',
   },
@@ -329,7 +329,7 @@ export const PITCH_AGENDA = [
     slot: '1:45 – 2:45',
     title: 'Część 2: Bielik i PLLuM za sejfem danych osobowych',
     summary:
-      'Wysyłamy zapytanie z numerem PESEL do polskiej chmury CloudFerro Sherlock i odsłaniamy podgląd anonimizacji: do modelu trafiają wyłącznie znaczniki zastępcze, a PCC-3 wylicza kod poza AI.',
+      'Wysyłamy zapytanie z numerem PESEL do polskiej chmury CloudFerro Sherlock i odsłaniamy podgląd pseudonimizacji: do modelu trafiają wyłącznie znaczniki zastępcze, a PCC-3 wylicza kod poza AI.',
   },
   {
     slot: '2:45 – 3:45',
@@ -352,9 +352,9 @@ Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą 
 
 2. Co rozwiązujemy i w czym przewyższamy prototyp referencyjny
 [1] Ciągła odnowa certyfikatów w trybie offline: po masowych problemach z rotacją certyfikatów z 5 sierpnia i 16–17 listopada 2026 r. oraz głównej skardze na brak działania bez internetu, prototyp udostępnia lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i potwierdzenia wieku 18+ (SD-JWT) wraz z trzyczęściowym ekranem naprawy błędów oraz trwałym zapisem szkicu.
-[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za sejfem danych osobowych: obecny asystent państwowy pełni wyłącznie funkcję informacyjną bez dostępu do rejestrów i z limitem 10 pytań, a prototyp mobywatel.ai w przeglądarce działa na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka oraz pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem anonimizacji (0 wycieków w testach dla PESEL, adresów, telefonów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
+[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za sejfem danych osobowych: obecny asystent państwowy pełni wyłącznie funkcję informacyjną bez dostępu do rejestrów i z limitem 10 pytań, a prototyp mobywatel.ai w przeglądarce działa na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka oraz pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem maskowania (weryfikowanym testami dla PESEL, adresów, telefonów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
 [3] Koniec czterech osobnych aplikacji oraz proces zakupu pojazdu 2027: łączymy w jednym oknie rejestrację do lekarza (zamiast mojeIKP), bezprowizyjne ePłatności gminne (wyjście poza 139 JST z końca 2025 r.) oraz podgląd ZUS (bez dwuminutowego kodu z mZUS), dodając pełny proces zakupu i rejestracji auta z wykryciem cofniętego licznika w CEPiK, umową w telefonie ze spójną ceną i wymaganą zgodą, obliczeniem PCC-3, 3-krokową bramką płatniczą bez prowizji z UPO, dostawą tablic kurierem oraz cyfrowym użyczeniem pojazdu.
-[4] Wsparcie 72 procent seniorów (65–74 lata) poza e-administracją: w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (wobec ok. 97% w Danii dzięki delegacji korespondencji). W prototypie działa uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA, podwyższony kontrast AAA i czytanie na głos) oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski podatkowy rejestr CRPO i formularz OPO-1.
+[4] Wsparcie 72 procent seniorów (65–74 lata) poza e-administracją: w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (wobec ok. 97% w Danii dzięki delegacji korespondencji). W prototypie działa uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA, podwyższony kontrast AAA i czytanie na głos) oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski podatkowy rejestr CRPO i druki PPO-1/OPO-1.
 [5] Selektywne ujawnianie danych EUDI (SD-JWT), rezydent UE bez PESEL oraz polski dziennik dostępu do danych: obywatel przekazuje wyłącznie minimalne atrybuty (na przykład sam wiek >= 18 lat bez PESEL i adresu), może korzystać z portfela jako rezydent UE bez polskiego numeru PESEL oraz przegląda w jednym miejscu zapytania urzędów i firm do swoich rejestrów wraz z przyciskami żądania usunięcia danych (art. 17 RODO) oraz zgłoszenia do UODO.
 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
@@ -422,37 +422,37 @@ export const TECHNICAL_GLOSSARY: GlossaryEntry[] = [
     term: 'CEPiK i UFG',
     category: 'Rejestry pojazdów',
     description:
-      'Centralna Ewidencja Pojazdów i Kierowców oraz Ubezpieczeniowy Fundusz Gwarancyjny — weryfikacja przebiegu, historii szkód i ważności polisy przed zakupem auta.',
+      'Centralna Ewidencja Pojazdów i Kierowców oraz Ubezpieczeniowy Fundusz Gwarancyjny – weryfikacja przebiegu, historii szkód i ważności polisy przed zakupem auta.',
   },
   {
-    term: 'PCC-3 / VAT / BLIK',
+    term: 'PCC-3 / VAT / szybkie płatności',
     category: 'Podatki i płatności',
     description:
-      'Podatek od czynności cywilnoprawnych (obliczany deterministycznie poza modelem AI według stawki 2% i zwolnień VAT), opłacany bezprowizyjnie szybkim przelewem.',
+      'Podatek od czynności cywilnoprawnych (obliczany deterministycznie poza modelem AI według stawki 2% i zwolnień VAT), opłacany bezprowizyjnie szybkim przelewem lub kodem z aplikacji banku.',
   },
   {
-    term: 'UPO / Paybynet / PSD2 (SCA)',
+    term: 'UPO / bramka międzybankowa / PSD2 (SCA)',
     category: 'Płatności i potwierdzenia urzędowe',
     description:
-      'Urzędowe potwierdzenie odbioru (UPO) wydawane po nadaniu pisma lub opłaceniu należności, bezprowizyjna bramka płatności bezpośrednich Paybynet oraz silne uwierzytelnianie klienta w banku (SCA) wynikające z dyrektywy PSD2.',
+      'Urzędowe potwierdzenie odbioru (UPO) wydawane po nadaniu pisma lub opłaceniu należności, bezprowizyjna bramka płatności bezpośrednich między bankami oraz silne uwierzytelnianie klienta w banku (SCA) wynikające z dyrektywy PSD2.',
   },
   {
-    term: 'CRPO i OPO-1',
+    term: 'CRPO i PPO-1 / OPO-1',
     category: 'Prawo i pełnomocnictwa',
     description:
-      'Obecny wąski Centralny Rejestr Pełnomocnictw Ogólnych i papierowy druk OPO-1, który projekt proponuje zastąpić uniwersalnym pełnomocnictwem cyfrowym.',
+      'Obecny wąski Centralny Rejestr Pełnomocnictw Ogólnych i druki pełnomocnictw ogólnych PPO-1 / OPO-1, które projekt proponuje zastąpić uniwersalnym pełnomocnictwem cyfrowym.',
   },
   {
     term: 'CEEB i KPA',
     category: 'Procedury administracyjne',
     description:
-      'Centralna Ewidencja Emisyjności Budynków oraz Kodeks postępowania administracyjnego — źródła pism urzędowych przekładanych w aplikacji na prosty język.',
+      'Centralna Ewidencja Emisyjności Budynków oraz Kodeks postępowania administracyjnego – źródła pism urzędowych przekładanych w aplikacji na prosty język.',
   },
   {
     term: 'RODO (art. 17) i UODO',
     category: 'Ochrona danych',
     description:
-      'Rozporządzenie o ochronie danych osobowych oraz Urząd Ochrony Danych Osobowych — podstawa prawna żądań usunięcia danych i skarg z dziennika dostępu.',
+      'Rozporządzenie o ochronie danych osobowych oraz Urząd Ochrony Danych Osobowych – podstawa prawna żądań usunięcia danych i skarg z dziennika dostępu.',
   },
   {
     term: 'ZUS / mojeIKP / mZUS / EKUZ',

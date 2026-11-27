@@ -1,13 +1,16 @@
 import { CheckCircle2, FileText, ShieldOff, Sparkles, Square, Users, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PERSONAS, type PersonaProfile } from '../../lib/personas';
-import { tokenizePII } from '../../lib/pii-vault';
+import { detokenizePII, tokenizePII } from '../../lib/pii-vault';
+import type { PolishModelId } from '../../lib/scenarios-a2ui';
 
 interface SeniorProxyViewProps {
   persona: PersonaProfile;
   isOffline: boolean;
+  seniorMode: boolean;
   activeProxyMode: boolean;
   proxyRevoked: boolean;
+  selectedModel: PolishModelId;
   onToggleProxyMode: () => void;
   onRevokeProxy: (revoked: boolean) => void;
   onToggleSeniorMode: () => void;
@@ -16,8 +19,10 @@ interface SeniorProxyViewProps {
 export function SeniorProxyView({
   persona,
   isOffline,
+  seniorMode,
   activeProxyMode,
   proxyRevoked,
+  selectedModel,
   onToggleProxyMode,
   onRevokeProxy,
   onToggleSeniorMode,
@@ -87,7 +92,7 @@ export function SeniorProxyView({
         body: JSON.stringify({
           sanitized_prompt: masked.sanitizedText,
           intent_hint: 'uproszczenie_pisma_senior',
-          model: 'speakleash/Bielik-11B-v3.0-Instruct',
+          model: selectedModel,
         }),
       });
       if (!resp.ok) {
@@ -95,7 +100,7 @@ export function SeniorProxyView({
       }
       const data = (await resp.json()) as { mode?: string; reply?: string | null };
       if (data.mode === 'live_llm' && data.reply) {
-        setSimplifiedReply(data.reply);
+        setSimplifiedReply(detokenizePII(data.reply, masked.tokenMap));
       } else {
         setSimplifiedReply(targetLetter.plainLanguageSummary);
       }
@@ -107,8 +112,18 @@ export function SeniorProxyView({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
+    <div
+      className={
+        seniorMode
+          ? 'space-y-4 text-[15px] [&_h2]:text-lg [&_h3]:text-base [&_p]:text-sm [&_button]:py-2.5 [&_button]:text-sm'
+          : 'space-y-4'
+      }
+    >
+      <div
+        className={`rounded-xl border bg-white p-3.5 space-y-2.5 ${
+          seniorMode ? 'border-2 border-slate-900 text-slate-950' : 'border-slate-200'
+        }`}
+      >
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] font-semibold text-[#991B1B]">
@@ -123,7 +138,7 @@ export function SeniorProxyView({
 
         <p className="text-xs leading-relaxed text-slate-700">
           Jedno upoważnienie rodzinne dla pism urzędowych, recept, spraw emerytalnych oraz urzędów
-          gminnych — z natychmiastowym odwołaniem przez seniora.
+          gminnych – z natychmiastowym odwołaniem przez seniora.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -165,7 +180,7 @@ export function SeniorProxyView({
           <strong>
             {proxyRevoked
               ? 'Pełnomocnictwo odwołane natychmiast'
-              : 'Pełnomocnictwo aktywne: Halina Kowalczyk -> Anna Nowak'}
+              : 'Pełnomocnictwo aktywne: Halina Kowalczyk (dla: Anna Nowak)'}
           </strong>
           {!proxyRevoked ? (
             <button
@@ -274,7 +289,9 @@ export function SeniorProxyView({
                 }
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D] disabled:opacity-50"
               >
-                Potwierdź źródło ogrzewania i wyślij odpowiedź w imieniu mamy
+                {persona.id === 'halina' || !activeProxyMode
+                  ? 'Potwierdź treść i wyślij odpowiedź do urzędu'
+                  : 'Potwierdź źródło ogrzewania i wyślij odpowiedź w imieniu mamy'}
               </button>
             ) : (
               <div className="rounded-lg bg-emerald-50 p-2.5 text-xs text-emerald-900 space-y-1">
@@ -285,10 +302,12 @@ export function SeniorProxyView({
                     {letterConfirmation.timestamp}).
                   </span>
                 </div>
-                <p className="pl-5 text-[11px] font-medium text-emerald-800">
-                  Halina Kowalczyk otrzymała automatyczne powiadomienie na swój telefon o czynności
-                  wykonanej przez pełnomocnika.
-                </p>
+                {activeProxyMode && persona.id !== 'halina' && (
+                  <p className="pl-5 text-[11px] font-medium text-emerald-800">
+                    Halina Kowalczyk otrzymała automatyczne powiadomienie na swój telefon o czynności
+                    wykonanej przez pełnomocnika.
+                  </p>
+                )}
               </div>
             )}
           </div>

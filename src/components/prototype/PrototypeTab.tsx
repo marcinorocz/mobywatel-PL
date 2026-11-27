@@ -89,7 +89,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Symuluj awarię sieci / COI: {props.isOffline ? 'Włączone' : 'Wyłączone'}
+            Symuluj awarię sieci / COI: {props.isOffline ? 'włączone' : 'wyłączone'}
           </button>
 
           <button
@@ -102,7 +102,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Tryb seniora (kontrast AAA): {props.seniorMode ? 'Włączony' : 'Wyłączony'}
+            Tryb seniora (kontrast AAA): {props.seniorMode ? 'włączony' : 'wyłączony'}
           </button>
 
           <button
@@ -115,7 +115,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Pełnomocnictwo mamy: {props.activeProxyMode ? 'Aktywne' : 'Wyłączone'}
+            Pełnomocnictwo mamy: {props.activeProxyMode ? 'aktywne' : 'wyłączone'}
           </button>
 
           <button
@@ -131,7 +131,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Podgląd anonimizacji PII: {props.showXrayExternal ? 'Otwarty' : 'Zwinięty'}
+            Podgląd pseudonimizacji PII: {props.showXrayExternal ? 'otwarty' : 'zwinięty'}
           </button>
         </div>
       </div>

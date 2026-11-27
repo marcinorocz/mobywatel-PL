@@ -114,8 +114,10 @@ export function PhoneApp({
           <SeniorProxyView
             persona={persona}
             isOffline={isOffline}
+            seniorMode={seniorMode}
             activeProxyMode={activeProxyMode}
             proxyRevoked={proxyRevoked}
+            selectedModel={selectedModel}
             onToggleProxyMode={onToggleProxyMode}
             onRevokeProxy={onRevokeProxy}
             onToggleSeniorMode={onToggleSeniorMode}

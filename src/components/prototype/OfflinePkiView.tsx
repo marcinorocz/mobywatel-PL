@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2, KeyRound, RefreshCw, Wifi, WifiOff } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { PersonaProfile } from '../../lib/personas';
 
 interface OfflinePkiViewProps {
@@ -7,28 +7,55 @@ interface OfflinePkiViewProps {
   isOffline: boolean;
 }
 
+const OFFLINE_DRAFT_KEY = 'mobywatel_pl_offline_draft';
+
 export function OfflinePkiView({ persona, isOffline }: OfflinePkiViewProps) {
   const [verifiedAction, setVerifiedAction] = useState<string | null>(null);
   const [registryTestState, setRegistryTestState] = useState<'idle' | 'offline_error' | 'online_ok'>(
     'idle'
   );
+  const [savedDraftTask, setSavedDraftTask] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(OFFLINE_DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { personaId?: string; pendingTask?: string };
+        if (parsed.pendingTask && (!parsed.personaId || parsed.personaId === persona.id)) {
+          setSavedDraftTask(parsed.pendingTask);
+          return;
+        }
+      }
+      setSavedDraftTask(null);
+    } catch {
+      setSavedDraftTask(null);
+    }
+  }, [isOffline, persona.id]);
 
   const handleLiveRegistryCheck = () => {
     if (isOffline) {
+      const taskLabel = 'Zapytanie o aktualne punkty karne z rejestru kierowców';
       try {
         localStorage.setItem(
-          'mobywatel_pl_offline_draft',
+          OFFLINE_DRAFT_KEY,
           JSON.stringify({
             personaId: persona.id,
-            pendingTask: 'Zapytanie o aktualne punkty karne z rejestru kierowców',
+            pendingTask: taskLabel,
             savedAt: new Date().toISOString(),
           })
         );
+        setSavedDraftTask(taskLabel);
       } catch {
         // Ignorujemy ograniczenia pamięci prywatnej.
       }
       setRegistryTestState('offline_error');
     } else {
+      try {
+        localStorage.removeItem(OFFLINE_DRAFT_KEY);
+      } catch {
+        // Ignorujemy ograniczenia pamięci prywatnej.
+      }
+      setSavedDraftTask(null);
       setRegistryTestState('online_ok');
     }
   };
@@ -78,7 +105,7 @@ export function OfflinePkiView({ persona, isOffline }: OfflinePkiViewProps) {
           )}
           <span>
             {isOffline
-              ? 'Brak połączenia z internetem — dokumenty na telefonie działają'
+              ? 'Brak połączenia z internetem – dokumenty na telefonie działają'
               : 'Połączenie aktywne'}
           </span>
         </div>
@@ -151,11 +178,26 @@ export function OfflinePkiView({ persona, isOffline }: OfflinePkiViewProps) {
           <span>Sprawdź aktualne punkty karne w rejestrze kierowców</span>
         </button>
 
+        {!isOffline && savedDraftTask && (
+          <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-slate-900 space-y-2">
+            <p className="font-semibold text-[#1E3A8A]">
+              Masz zapisany szkic z trybu bez sieci: {savedDraftTask}
+            </p>
+            <button
+              type="button"
+              onClick={handleLiveRegistryCheck}
+              className="w-full rounded-lg bg-[#1E3A8A] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-900"
+            >
+              Wznów i wyślij zapytanie teraz
+            </button>
+          </div>
+        )}
+
         {registryTestState === 'offline_error' && (
           <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs space-y-2">
             <div className="flex items-center gap-1.5 font-bold text-amber-950">
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-              <span>Brak połączenia — zapisaliśmy Twój szkic</span>
+              <span>Brak połączenia – zapisaliśmy Twój szkic</span>
             </div>
             <div>
               <strong className="text-slate-900">1. Co się nie powiodło:</strong>

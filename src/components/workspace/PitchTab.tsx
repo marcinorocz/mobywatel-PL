@@ -90,7 +90,7 @@ export function PitchTab() {
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <h3 className="font-display text-base font-bold text-slate-900">
-            Dwa postulaty ustawowe
+            Cztery kierunki i dwa projekty ustaw
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
             Ustawa o uniwersalnym pełnomocnictwie cyfrowym (zastępującym wąskie CRPO) oraz
@@ -106,7 +106,7 @@ export function PitchTab() {
               Gotowy opis do formularza na mobywatel.ai
             </h2>
             <p className="mt-1 font-mono text-xs text-slate-600">
-              Długość: {CONTEST_SUBMISSION_DRAFT.length} / 4000 znaków
+              Długość: {CONTEST_SUBMISSION_DRAFT.length.toLocaleString('pl-PL')} / 4 000 znaków
             </p>
           </div>
           <button
@@ -193,17 +193,33 @@ export function PitchTab() {
           </a>
         </div>
 
-        <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
-          <iframe
-            className="h-full w-full"
-            src="https://www.youtube-nocookie.com/embed/ApmNqPM9v74"
-            title="mObywatel-PL — nagranie demonstracyjne prototypu"
+        <a
+          href="https://youtu.be/ApmNqPM9v74"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Otwórz nagranie demonstracyjne mObywatel-PL w serwisie YouTube"
+          className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+        >
+          <img
+            src="/ai/mobywatel/og-image.png"
+            alt="Podgląd nagrania demonstracyjnego prototypu mObywatel-PL (YouTube)"
             loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
+            className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.01]"
           />
-        </div>
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/55 p-6 text-center transition-colors group-hover:bg-slate-950/45">
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-[#991B1B] text-white shadow-lg transition-transform group-hover:scale-105">
+              <PlaySquare className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <div className="max-w-md space-y-1">
+              <span className="block font-display text-base font-bold text-white sm:text-lg">
+                Obejrzyj nagranie demonstracyjne (90 s) w serwisie YouTube
+              </span>
+              <span className="block font-mono text-xs text-slate-200">
+                youtu.be/ApmNqPM9v74 – otwiera się w nowej karcie bez blokady osadzania
+              </span>
+            </div>
+          </div>
+        </a>
       </section>
     </div>
   );

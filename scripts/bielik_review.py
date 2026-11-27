@@ -73,7 +73,7 @@ def looks_like_human_copy(text: str) -> bool:
         return False
     if cleaned.startswith(NOISE_PREFIXES):
         return False
-    if re.fullmatch(r"[\d\s.,:%+\-–—/()\[\]PLN]+", cleaned):
+    if re.fullmatch(r"[\d\s.,:%+\-––/()\[\]PLN]+", cleaned):
         return False
     if "{" in cleaned or "}" in cleaned or "=>" in cleaned or "===" in cleaned:
         return False

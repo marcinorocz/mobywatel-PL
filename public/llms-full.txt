@@ -34,7 +34,7 @@ Aplikacja mObywatel jest używana przez około 13,5 mln obywateli i osiąga wyso
 
 ## 3. Architektura przepływu danych i ochrony PII
 
-1. **Przeglądarka (`src/lib/pii-vault.ts`):** przed opuszczeniem urządzenia sejf danych osobowych zamienia wrażliwe ciągi na deterministyczne tokeny zastępcze (`[OSOBA_1]`, `[PESEL_1]`, `[TELEFON_1]`, `[EMAIL_1]`, `[DOWOD_1]`, `[POJAZD_1]`, `[VIN_1]`, `[ADRES_1]`, `[KWOTA_1]`). Użytkownik widzi na żywo jawny podgląd anonimizacji, co właśnie opuszcza telefon.
+1. **Przeglądarka (`src/lib/pii-vault.ts`):** przed opuszczeniem urządzenia sejf danych osobowych zamienia wrażliwe ciągi na deterministyczne tokeny zastępcze (`[OSOBA_1]`, `[PESEL_1]`, `[TELEFON_1]`, `[EMAIL_1]`, `[DOWOD_1]`, `[POJAZD_1]`, `[VIN_1]`, `[ADRES_1]`, `[KWOTA_1]`). Użytkownik widzi na żywo jawny podgląd pseudonimizacji, co właśnie opuszcza telefon.
 2. **Pośrednik PHP 8.3 (`public/api/assistant.php`):**
    - Akceptuje wyłącznie `POST` z tego samego `Origin`, ogranicza do 2 dozwolonych polskich modeli (`speakleash/Bielik-11B-v3.0-Instruct`, `CYFRAGOVPL/PLLuM-12B-instruct`), blokuje próby zmiany modelu i posiada reguły odporności na prompt injection.
    - Uruchamia drugą warstwę czyszczenia `scrubServerPII` na wypadek ominięcia przeglądarki (wycina PESEL, e-mail, numery telefonów, kody pocztowe, dowody, VIN i tablice rejestracyjne bez uszkadzania znaczników `[...]`).
@@ -47,15 +47,15 @@ Aplikacja mObywatel jest używana przez około 13,5 mln obywateli i osiąga wyso
 ## 4. Pięć ścieżek demonstracyjnych (S1–S5)
 
 - **S1 (`OfflinePkiView.tsx`):** włączenie symulacji awarii sieci lub COI nie blokuje okazania mDowodu, mPrawa jazdy, e-recept i weryfikacji pełnoletności 18+; próba połączenia z żywym rejestrem prezentuje trzyczęściowy komunikat błędu (co zaszło, dlaczego, co zrobić teraz) oraz zapisuje szkic sprawy.
-- **S2 (`AssistantPiiView.tsx`):** żywe zapytanie przez proxy PHP do wybranego modelu (Bielik 11B lub PLLuM 12B) z podglądem anonimizacji PII, kartą deklaratywną do odhaczania kroków, bramką potwierdzenia przed skutkiem prawnym i zastrzeżeniem informacyjnym pod odpowiedzią.
-- **S3 (`AutoAndOneWindowView.tsx` + `PaymentGatewaySheet.tsx`):** 5-krokowy proces zakupu auta używanego (skan, ostrzeżenie przed cofniętym licznikiem, umowa w telefonie z edytowalną ceną i wymaganą zgodą, kalkulator PCC-3, 3-krokowa bramka płatności bez prowizji z kodem 6-cyfrowym lub szybkim przelewem i numerem `POTW/2026/XXXX`, rejestracja z dostawą tablic kurierem oraz cyfrowe użyczenie pojazdu) + zakładka `Jedno okienko (4 usługi)` obejmująca Centralną e-Rejestrację, bezprowizyjny podatek gminny z bramką płatniczą i ZUS.
+- **S2 (`AssistantPiiView.tsx`):** żywe zapytanie przez proxy PHP do wybranego modelu (Bielik 11B lub PLLuM 12B) z podglądem pseudonimizacji PII, kartą deklaratywną do odhaczania kroków, bramką potwierdzenia przed skutkiem prawnym i zastrzeżeniem informacyjnym pod odpowiedzią.
+- **S3 (`AutoAndOneWindowView.tsx` + `PaymentGatewaySheet.tsx`):** 5-krokowy proces zakupu auta używanego (skan, ostrzeżenie przed cofniętym licznikiem, umowa w telefonie z edytowalną ceną i wymaganą zgodą, kalkulator PCC-3, 3-krokowa bramka płatności bez prowizji z kodem 6-cyfrowym lub szybkim przelewem i numerem `POTW/2026/XXXX`, rejestracja z dostawą tablic kurierem oraz cyfrowe użyczenie pojazdu) + zakładka `Jedno okienko (3 usługi)` obejmująca Centralną e-Rejestrację, bezprowizyjny podatek gminny z bramką płatniczą i ZUS.
 - **S4 (`SeniorProxyView.tsx`):** przełączenie widoku w tryb seniora (WCAG 2.2 AA i podwyższony kontrast AAA `>= 7:1`, większa typografia, komendy głosowe) oraz działanie córki jako pełnomocnika mamy Haliny (84 l.): pobranie pisma o źródle ogrzewania, uproszczenie przez Bielika na 2 proste zdania, odczyt przyciskiem „Przeczytaj to wyjaśnienie na głos” (Web Speech API `pl-PL`), wysłanie odpowiedzi z numerem urzędowego potwierdzenia odbioru `SPRAWA/2026/XXXX` oraz możliwością natychmiastowego cofnięcia pełnomocnictwa.
-- **S5 (`PrivacyEudiView.tsx`):** prezentacja minimalnego poświadczenia EUDI `dc+sd-jwt` (`age_over_18: true` bez PESEL i adresu), obsługa profilu Lukas Weber (ekspat z UE bez numeru PESEL) oraz dziennik dostępu do danych z akcjami RODO art. 17 i zgłoszenia do UODO.
+- **S5 (`PrivacyEudiView.tsx`):** prezentacja minimalnego poświadczenia EUDI `dc+sd-jwt` (`age_over_18: true` bez PESEL i adresu), obsługa profilu Lukas Weber (ekspat z UE bez numeru PESEL) oraz dziennik dostępu do danych z akcjami z art. 17 RODO dla wpisów komercyjnych i budzących wątpliwości oraz zgłoszeniem do UODO.
 
 ---
 
 ## 5. Dwa konkretne projekty ustaw dla Sejmu RP (zakładka `#plan-prac`)
-1. **Ustawa o uniwersalnym pełnomocnictwie cyfrowym (zastąpienie CRPO i druku OPO-1):** jednolity rejestr pełnomocnictw rodzinnych do spraw urzędowych, zdrowotnych i pocztowych z natychmiastowym potwierdzeniem dla mocodawcy i prawem odwołania jednym kliknięciem.
+1. **Ustawa o uniwersalnym pełnomocnictwie cyfrowym (zastąpienie CRPO i druków PPO-1/OPO-1):** jednolity rejestr pełnomocnictw rodzinnych do spraw urzędowych, zdrowotnych i pocztowych z natychmiastowym potwierdzeniem dla mocodawcy i prawem odwołania jednym kliknięciem.
 2. **Ustawa o polskim dzienniku dostępu do danych obywatela:** ustawowy obowiązek raportowania każdego pobrania danych z rejestrów publicznych i komercyjnych do widoku obywatela wraz z wystandaryzowaną ścieżką sprzeciwu RODO (art. 17) oraz skargi do UODO.
 
 ---
@@ -70,7 +70,7 @@ Aplikacja mObywatel jest używana przez około 13,5 mln obywateli i osiąga wyso
 
 ## 7. Główne źródła danych
 - OECD *Digital Government Index 2025*
-- Eurostat *Individuals using the internet for interacting with public authorities (2024–2025)* — luka seniorów 65–74 (28% Polska vs 97% Dania)
+- Eurostat *Individuals using the internet for interacting with public authorities (2024–2025)* – luka seniorów 65–74 (28% Polska vs 97% Dania)
 - GUS *Społeczeństwo informacyjne w Polsce (2025)*
 - Raporty awarii produkcyjnych rotacji certyfikatów z 5 sierpnia oraz 16–17 listopada 2026 r.
 - Rozporządzenie eIDAS 2.0 / EUDI Wallet (`dc+sd-jwt`, `ISO 18013-5 mdoc`), wytyczne WCAG 2.2 AA/AAA oraz RODO (art. 17)

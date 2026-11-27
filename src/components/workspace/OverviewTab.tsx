@@ -60,7 +60,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             <li>
               <strong className="text-slate-900">Halina Kowalczyk (84 l., Tarnów):</strong> tryb
               seniora (podwyższony kontrast AAA), czytanie na głos oraz odczyt pism przez córkę bez
-              papierowego OPO-1.
+              papierowego druku PPO-1 / OPO-1.
             </li>
             <li>
               <strong className="text-slate-900">Lukas Weber (31 l., rezydent UE):</strong> pełna
@@ -121,7 +121,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             Pięć światowych wzorców wdrożonych w jednym prototypie
           </h2>
           <span className="font-mono text-xs text-slate-600">
-            Źródła: ONZ EGDI 2026, OECD 2025/2026, SEMIC 2025
+            Źródła: OECD 2025, Eurostat / PIE, GUS, COI (2026)
           </span>
         </div>
 
@@ -160,7 +160,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             {
               tab: 'plan-prac' as const,
               title: 'Plan prac',
-              desc: 'Zrealizowane moduły, etapy wdrożenia przez COI oraz cztery otwarte pytania ustawowe.',
+              desc: 'Zrealizowane moduły, etapy wdrożenia przez COI oraz cztery kierunki regulacyjne i dwa projekty ustaw.',
             },
             {
               tab: 'sejm' as const,

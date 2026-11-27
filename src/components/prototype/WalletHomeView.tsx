@@ -71,7 +71,7 @@ export function WalletHomeView({
 
     if (!Recognition) {
       setVoiceFeedback(
-        'Twoja przeglądarka nie obsługuje rozpoznawania mowy w czasie rzeczywistym — wybierz jedną z gotowych komend głosowych poniżej.'
+        'Twoja przeglądarka nie obsługuje rozpoznawania mowy w czasie rzeczywistym – wybierz jedną z gotowych komend głosowych poniżej.'
       );
       return;
     }
@@ -92,13 +92,13 @@ export function WalletHomeView({
       };
       rec.onerror = () => {
         setIsListening(false);
-        setVoiceFeedback('Nie udało się odczytać mikrofonu — użyj gotowych komend poniżej.');
+        setVoiceFeedback('Nie udało się odczytać mikrofonu – użyj gotowych komend poniżej.');
       };
       rec.onend = () => setIsListening(false);
       rec.start();
     } catch {
       setIsListening(false);
-      setVoiceFeedback('Mikrofon niedostępny w tym kontekście — użyj gotowych komend poniżej.');
+      setVoiceFeedback('Mikrofon niedostępny w tym kontekście – użyj gotowych komend poniżej.');
     }
   };
 
@@ -108,7 +108,7 @@ export function WalletHomeView({
       <div className="space-y-4 text-slate-950">
         <div className="rounded-2xl border-2 border-slate-900 bg-white p-4">
           <p className="font-mono text-xs font-bold text-[#991B1B]">
-            Tryb seniora — wysoki kontrast i duży tekst
+            Tryb seniora – wysoki kontrast i duży tekst
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold leading-snug text-slate-950">
             Dzień dobry, {persona.firstName}
@@ -121,7 +121,7 @@ export function WalletHomeView({
 
         {isOffline && (
           <div className="rounded-xl border-2 border-amber-700 bg-amber-50 p-3 text-sm font-semibold text-amber-950">
-            Brak internetu — Twój dowód oraz e-recepty działają nadal na tym telefonie.
+            Brak internetu – Twój dowód oraz e-recepty działają nadal na tym telefonie.
           </div>
         )}
 
@@ -218,7 +218,7 @@ export function WalletHomeView({
           <WifiOff className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div>
             <p className="font-semibold">
-              Brak połączenia z siecią — dokumenty zapisane w telefonie działają
+              Brak połączenia z siecią – dokumenty zapisane w telefonie działają
             </p>
             <p className="mt-0.5 text-amber-900">
               mDowód, prawo jazdy, e-recepty oraz potwierdzenie pełnoletności działają nadal mimo

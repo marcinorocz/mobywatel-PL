@@ -1,6 +1,6 @@
 # mObywatel-PL: odporny, suwerenny, dla wszystkich
 
-> Interaktywny panel projektu i klikalny prototyp koncepcyjno-inżynierski zgłoszony na konkurs mObywatel Challenge 2026 (prezentacja finałowej dziesiątki w Sejmie RP).
+> Interaktywny panel projektu i klikalny prototyp inżyniersko-obywatelski zgłoszony na konkurs mObywatel Challenge 2026 (prezentacja finałowej dziesiątki w Sejmie RP).
 > Demonstrator działa bezpośrednio w przeglądarce bez logowania: https://orocz.com/ai/mobywatel/
 > Nagranie demonstracyjne wideo (YouTube): https://youtu.be/ApmNqPM9v74
 
@@ -11,11 +11,11 @@ Obywatele wysoko oceniają samego mObywatela (około 13,5 mln użytkowników), n
 1. **Ciągła odnowa certyfikatów offline (S1):** kroczące odnawianie krótkookresowych poświadczeń w tle zamiast masowych terminów wygasania (lekcja z kryzysów rotacji certyfikatów z 5 sierpnia i 16–17 listopada 2026 r.). Lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i potwierdzenia pełnoletności 18+ wraz z trzyczęściowym ekranem naprawy błędów i zapisem szkicu.
 2. **Polskie modele Bielik 11B v3.0 i PLLuM 12B za dwuwarstwowym sejfem PII (S2):** przeglądarka i pośrednik PHP 8.3 maskują PESEL, adresy, telefon, kod pocztowy, tablice i numer VIN przed wywołaniem modeli w suwerennej chmurze europejskiej CloudFerro Sherlock. Kalkulator podatkowy PCC-3 działa w 100% deterministycznie poza modelem językowym, a czynności ze skutkiem prawnym wymagają zatwierdzenia na karcie deklaratywnej oraz opatrzone są zastrzeżeniem informacyjnym.
 3. **Koniec czterech osobnych aplikacji, zakup pojazdu 2027 i bramka płatnicza (S3):** jedno okno scalające rejestrację do lekarza, bezprowizyjne podatki gminne (wyjście poza 139 JST z końca 2025 r.) i podgląd ZUS oraz 5-etapowy proces zakupu auta: skan dowodu, wykrycie cofniętego licznika, umowa w telefonie z edytowalną ceną i wymaganą zgodą, kalkulator PCC-3, 3-krokowa bramka płatności bez prowizji (kod 6-cyfrowy lub szybki przelew) z urzędowym potwierdzeniem odbioru (UPO), dostawa tablic kurierem i cyfrowe użyczenie pojazdu.
-4. **Wsparcie 72 procent seniorów poza e-administracją (S4):** włączany jednym kliknięciem tryb seniora (WCAG 2.2 AA oraz podwyższony kontrast AAA w widoku seniora, powiększony tekst, czytanie na głos) oraz uniwersalne pełnomocnictwo rodzinne z uproszczeniem pism urzędowych przez Bielika 11B, potwierdzeniem UPO i możliwością natychmiastowego cofnięcia (zastąpienie wąskiego CRPO i papierowego druku OPO-1).
-5. **Selektywne ujawnianie EUDI (SD-JWT), rezydent UE bez PESEL i dziennik dostępu (S5):** przekazywanie wyłącznie minimalnego atrybutu (np. sam wiek >= 18 lat bez ujawniania numeru PESEL), obsługa mieszkańca UE bez polskiego numeru PESEL oraz pełny polski dziennik zapytań do rejestrów z przyciskami żądania usunięcia danych (art. 17 RODO) i zgłoszenia do UODO.
+4. **Wsparcie 72 procent seniorów poza e-administracją (S4):** włączany jednym kliknięciem tryb seniora (WCAG 2.2 AA oraz podwyższony kontrast AAA w widoku seniora, powiększony tekst, czytanie na głos) oraz uniwersalne pełnomocnictwo rodzinne z uproszczeniem pism urzędowych przez Bielika 11B, potwierdzeniem UPO i możliwością natychmiastowego cofnięcia (zastąpienie wąskiego CRPO i druków PPO-1 / OPO-1).
+5. **Selektywne ujawnianie EUDI (SD-JWT), rezydent UE bez PESEL i dziennik dostępu (S5):** przekazywanie wyłącznie minimalnego atrybutu (np. sam wiek >= 18 lat bez ujawniania numeru PESEL), obsługa mieszkańca UE bez polskiego numeru PESEL oraz pełny polski dziennik zapytań do rejestrów z przyciskami żądania usunięcia danych (art. 17 RODO dla zapytań komercyjnych i budzących wątpliwości) oraz zgłoszenia do UODO.
 
 ## Szybka ścieżka weryfikacji prototypu w 3 minuty (bez logowania)
-- W zakładce `#prototyp` przełącznik po prawej stronie pozwala testować 3 profile fikcyjne (`Anna`, `Halina`, `Lukas`), symulować awarię sieci (`Tryb offline`), przełączać polski model na żywo (`Bielik 11B v3.0` / `PLLuM 12B`) oraz odsłaniać podgląd anonimizacji PII.
+- W zakładce `#prototyp` przełącznik po prawej stronie pozwala testować 3 profile fikcyjne (`Anna`, `Halina`, `Lukas`), symulować awarię sieci (`Tryb offline`), przełączać polski model na żywo (`Bielik 11B v3.0` / `PLLuM 12B`) oraz odsłaniać podgląd pseudonimizacji PII.
 - Makieta ekranu telefonu celowo używa wyłącznie prostej polszczyzny obywatelskiej bez skrótów technicznych (skróty i podstawy prawne zebrano w zakładce `#architektura`).
 
 ## Mapa sekcji panelu projektu

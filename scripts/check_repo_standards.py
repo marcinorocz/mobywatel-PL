@@ -4,9 +4,11 @@ Automatyczny audytor standardów jakości i bezpieczeństwa repozytorium mobywat
 
 Sprawdza:
 1. Brak emotek oraz piktogramów Unicode w kodzie, testach, skryptach i dokumentacji.
-2. Brak wypełnionych sekretów w pliku szablonu .env.example.
-3. Brak przypadkowych wzorców kluczy API oraz plików śmieciowych macOS (._*).
-4. Poprawne kodowanie UTF-8 we wszystkich sprawdzanych plikach.
+2. Brak angielskiej długiej pauzy (em-dash, U+2014) – stosujemy wyłącznie polską półpauzę (U+2013).
+3. Brak zakazanej klasy CSS 'uppercase' w komponentach React (obowiązuje polski sentence case).
+4. Brak wypełnionych sekretów w pliku szablonu .env.example.
+5. Brak przypadkowych wzorców kluczy API oraz plików śmieciowych macOS (._*).
+6. Poprawne kodowanie UTF-8 we wszystkich sprawdzanych plikach oraz zasoby AI/SEO.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 EMOJI_PATTERN = re.compile(
     r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2700-\u27BF\uFE0F]"
 )
+EM_DASH = "\u2014"
 
 SECRET_PATTERNS = [
     re.compile(r"\bsk-[A-Za-z0-9_-]{20,}"),
@@ -73,7 +76,7 @@ def check_env_example(errors: list[str]) -> None:
             continue
         key, val = line.split("=", 1)
         if key.strip() in sensitive_keys and val.strip() != "":
-            errors.append(f".env.example:{line_no} — klucz {key.strip()} musi pozostać pusty w szablonie.")
+            errors.append(f".env.example:{line_no} – klucz {key.strip()} musi pozostać pusty w szablonie.")
 
 
 def check_ai_discovery_assets(errors: list[str]) -> None:
@@ -94,7 +97,7 @@ def check_ai_discovery_assets(errors: list[str]) -> None:
         html = index_html.read_text(encoding="utf-8")
         for token in ("<noscript>", "application/ld+json", "/ai/mobywatel/llms.txt", "og:image"):
             if token not in html:
-                errors.append(f"index.html — brak wymaganego znacznika lub odwołania '{token}'.")
+                errors.append(f"index.html – brak wymaganego znacznika lub odwołania '{token}'.")
 
 
 def main() -> int:
@@ -108,23 +111,27 @@ def main() -> int:
         try:
             content = file_path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
-            errors.append(f"{rel} — plik nie jest poprawnym UTF-8.")
+            errors.append(f"{rel} – plik nie jest poprawnym UTF-8.")
             continue
 
         for line_no, line in enumerate(content.splitlines(), start=1):
             if EMOJI_PATTERN.search(line):
-                errors.append(f"{rel}:{line_no} — wykryto zakazaną emotkę lub piktogram Unicode.")
+                errors.append(f"{rel}:{line_no} – wykryto zakazaną emotkę lub piktogram Unicode.")
+            if EM_DASH in line:
+                errors.append(
+                    f"{rel}:{line_no} – wykryto angielską długą pauzę (U+2014); zamień na polską półpauzę (–)."
+                )
             if (
                 rel.as_posix().startswith("src/components/")
                 and file_path.suffix == ".tsx"
                 and re.search(r"\buppercase\b", line)
             ):
                 errors.append(
-                    f"{rel}:{line_no} — zakazana klasa CSS 'uppercase' (stosuj polski sentence case)."
+                    f"{rel}:{line_no} – zakazana klasa CSS 'uppercase' (stosuj polski sentence case)."
                 )
             for pat in SECRET_PATTERNS:
                 if pat.search(line):
-                    errors.append(f"{rel}:{line_no} — wykryto potencjalny wzorzec sekretu lub tokenu API.")
+                    errors.append(f"{rel}:{line_no} – wykryto potencjalny wzorzec sekretu lub tokenu API.")
 
     if errors:
         print("Audyt standardów repozytorium wykrył błędy:")

@@ -96,7 +96,7 @@ export function AutoAndOneWindowView({
     setCameraError(null);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setCameraError(
-        'Brak dostępu do aparatu w tym środowisku — użyj przycisku przykładowego skanu poniżej.'
+        'Brak dostępu do aparatu w tym środowisku – użyj przycisku przykładowego skanu poniżej.'
       );
       return;
     }
@@ -115,7 +115,7 @@ export function AutoAndOneWindowView({
       }, 60);
     } catch {
       setCameraError(
-        'Nie udzielono zgody na aparat lub brak kamery — kliknij przykładowy skan dowodu rejestracyjnego.'
+        'Nie udzielono zgody na aparat lub brak kamery – kliknij przykładowy skan dowodu rejestracyjnego.'
       );
     }
   };
@@ -151,7 +151,7 @@ export function AutoAndOneWindowView({
               : 'text-slate-700 hover:bg-slate-100'
           }`}
         >
-          Jedno okienko (4 usługi)
+          Jedno okienko (3 usługi)
         </button>
       </div>
 
@@ -296,7 +296,7 @@ export function AutoAndOneWindowView({
                   </div>
                   <p className="text-slate-800">Audi A4 · numer nadwozia WAUZZZ8K9FA091244</p>
                   <p className="text-amber-950">
-                    Badanie techniczne 2025: <strong>148 200 km</strong> — badanie 2026:{' '}
+                    Badanie techniczne 2025: <strong>148 200 km</strong> – badanie 2026:{' '}
                     <strong>119 400 km</strong> (spadek o 28 800 km).
                   </p>
                 </div>
@@ -311,7 +311,7 @@ export function AutoAndOneWindowView({
                     <strong>68 410 km</strong>
                   </p>
                   <p className="text-slate-700">
-                    Ubezpieczenie komunikacyjne w Warta ważne do 18.08.2027 · brak zgłoszeń
+                    Ubezpieczenie komunikacyjne w towarzystwie demonstracyjnym ważne do 18.08.2027 · brak zgłoszeń
                     kradzieży i szkód całkowitych.
                   </p>
                 </div>
@@ -319,13 +319,15 @@ export function AutoAndOneWindowView({
 
               <button
                 type="button"
-                disabled={isOffline}
+                disabled={isOffline || selectedCarMode === 'podejrzane'}
                 onClick={() => setCarStep(3)}
                 className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D] disabled:opacity-50"
               >
                 {isOffline
-                  ? 'Brak sieci — zapisano stan, przejdź po połączeniu'
-                  : 'Przejdź do umowy między obywatelami'}
+                  ? 'Brak sieci – zapisano stan, przejdź po połączeniu'
+                  : selectedCarMode === 'podejrzane'
+                    ? 'Wybierz zweryfikowany pojazd (Skoda Octavia), aby przejść do umowy'
+                    : 'Przejdź do umowy między obywatelami'}
               </button>
             </div>
           )}
@@ -395,7 +397,7 @@ export function AutoAndOneWindowView({
                   </strong>
                   <span>
                     Sprzedający skanuje ten kod w swoim telefonie, aby jednocześnie złożyć podpis
-                    pod ceną {marketValuePln} zł.
+                    pod ceną {marketValuePln.toLocaleString('pl-PL')} zł.
                   </span>
                 </div>
               </div>
@@ -490,7 +492,7 @@ export function AutoAndOneWindowView({
                     Podatek od zakupu pojazdu ({pccResult.ratePercent}%)
                   </span>
                   <strong className="font-mono text-base text-[#1E3A8A]">
-                    {pccResult.taxPln} zł
+                    {pccResult.taxPln.toLocaleString('pl-PL')} zł
                   </strong>
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-700">
@@ -534,7 +536,7 @@ export function AutoAndOneWindowView({
                     onClick={() => setShowPccGateway(true)}
                     className="w-full rounded-xl bg-[#991B1B] px-3 py-2 text-xs font-semibold text-white hover:bg-[#7F1D1D]"
                   >
-                    Przejdź do bramki płatności ({pccResult.taxPln} zł bez prowizji)
+                    Przejdź do bramki płatności ({pccResult.taxPln.toLocaleString('pl-PL')} zł bez prowizji)
                   </button>
                 )
               ) : (
@@ -561,7 +563,7 @@ export function AutoAndOneWindowView({
               {pccPaid && (
                 <div className="rounded-lg bg-emerald-50 p-2.5 text-xs font-medium text-emerald-900 space-y-0.5">
                   <p>
-                    Deklaracja podatkowa rozliczona (kwota: {pccResult.taxPln} zł, prowizja: 0 zł).
+                    Deklaracja podatkowa rozliczona (kwota: {pccResult.taxPln.toLocaleString('pl-PL')} zł, prowizja: 0 zł).
                   </p>
                   {pccReceipt ? (
                     <p className="text-[11px] text-emerald-800">

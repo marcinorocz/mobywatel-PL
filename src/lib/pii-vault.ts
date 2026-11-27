@@ -1,5 +1,5 @@
 /**
- * Sejf danych osobowych (PII) — deterministyczna anonimizacja po stronie przeglądarki
+ * Sejf danych osobowych (PII) – deterministyczna pseudonimizacja po stronie przeglądarki
  * przed wysłaniem zapytania do chmurowych modeli językowych (Bielik / PLLuM).
  *
  * Wzorzec inspirowany architekturą ochronną nagrodzoną przez Komisję Europejską w Diia.AI.
@@ -156,7 +156,7 @@ export function tokenizePII(
     'telefon'
   );
 
-  // 9. Kwoty w złotych polskich (zł / PLN) — granica Unicode zamiast \b, ponieważ „ł” nie należy do \w.
+  // 9. Kwoty w złotych polskich (zł / PLN) – granica Unicode zamiast \b, ponieważ „ł” nie należy do \w.
   replacePattern(
     /(?<!\d)\d{1,3}(?:[\s\u00A0]\d{3})*(?:[.,]\d{2})?\s?(?:zł|PLN)(?![\p{L}\p{N}_])/giu,
     'kwota'
@@ -178,12 +178,15 @@ const UNMAPPED_TOKEN_FALLBACKS: Array<[RegExp, string]> = [
   [/\[KWOTA_\d+\]/g, 'wyliczoną kwotę'],
   [/\[POJAZD_\d+\]/g, 'wybrany pojazd'],
   [/\[OSOBA_\d+\]/g, 'wskazaną osobę'],
-  [/\[PESEL_\d+\]/g, 'numer PESEL'],
-  [/\[DOWOD_\d+\]/g, 'numer dokumentu'],
-  [/\[VIN_\d+\]/g, 'numer VIN'],
+  [/\[PESEL_(\d+|CHRONIONY)\]/g, 'numer PESEL'],
+  [/\[DOWOD_(\d+|CHRONIONY)\]/g, 'numer dokumentu'],
+  [/\[VIN_(\d+|CHRONIONY)\]/g, 'numer VIN'],
   [/\[ADRES_\d+\]/g, 'wskazany adres'],
-  [/\[EMAIL_\d+\]/g, 'adres e-mail'],
-  [/\[TELEFON_\d+\]/g, 'numer telefonu'],
+  [/\[EMAIL_(\d+|CHRONIONY)\]/g, 'adres e-mail'],
+  [/\[TELEFON_(\d+|CHRONIONY)\]/g, 'numer telefonu'],
+  [/\[KOD_POCZTOWY_CHRONIONY\]/g, 'kod pocztowy'],
+  [/\[REJESTRACJA_CHRONIONA\]/g, 'numer rejestracyjny'],
+  [/\[[A-Z_]+_CHRONION[AY]\]/g, 'wskazane dane'],
   [/\[[A-Z]+_\d+\]/g, 'wskazane dane'],
 ];
 
@@ -237,7 +240,7 @@ export function assertNoRawPIILeak(
   const leaks = findRawPIILeaks(sanitized, rawSecrets);
   if (leaks.length > 0) {
     throw new Error(
-      `Wykryto wyciek surowych danych osobowych po anonimizacji: ${leaks.join(', ')}`
+      `Wykryto wyciek surowych danych osobowych po pseudonimizacji: ${leaks.join(', ')}`
     );
   }
 }

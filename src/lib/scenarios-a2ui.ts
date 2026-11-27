@@ -145,7 +145,7 @@ export function routeAssistantIntent(
         whyItHappened:
           'Telefon nie ma obecnie dostępu do internetu albo trwa chwilowa przerwa po stronie serwerów centralnych.',
         whatToDoNow:
-          'Dokumenty zapisane na telefonie pozostają ważne. Twój wniosek został zapisany lokalnie — po odzyskaniu sieci wznowisz go jednym dotknięciem od tego samego kroku.',
+          'Dokumenty zapisane na telefonie pozostają ważne. Twój wniosek został zapisany lokalnie – po odzyskaniu sieci wznowisz go jednym dotknięciem od tego samego kroku.',
         draftSavedLocally: true,
       },
       recommendedPillar: 's1-offline',
@@ -260,7 +260,7 @@ export function routeAssistantIntent(
       gate: {
         title: 'Wysłanie potwierdzenia źródła ogrzewania w imieniu Haliny Kowalczyk',
         legalBasis:
-          'Art. 64 par. 2 Kodeksu postępowania administracyjnego — uniwersalne pełnomocnictwo rodzinne',
+          'Art. 32 i 33 Kodeksu postępowania administracyjnego – ogólne pełnomocnictwo rodzinne',
         consequence:
           'Wniosek o dodatek ciepłowniczy zostanie uzupełniony w terminie, a pełnomocnik i senior zobaczą wpis w historii.',
         rows: [
@@ -275,7 +275,7 @@ export function routeAssistantIntent(
     };
   }
 
-  // Scenariusz 4: Jedno okienko — kardiolog, podatki gminne, ubezpieczenia.
+  // Scenariusz 4: Jedno okienko – kardiolog, podatki gminne, ubezpieczenia.
   if (/(kardiolog|lekarz|wizyt|zdrow|podatek|gmin|platnos|zus|emeryt)/.test(norm)) {
     return {
       intentId: 'one_window_services',

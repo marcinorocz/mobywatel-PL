@@ -27,7 +27,7 @@ function assertTrue(bool $condition, string $message): void
     }
 }
 
-// 1. Przypadki pozytywne — wszystkie wrażliwe dane muszą zostać zamaskowane.
+// 1. Przypadki pozytywne – wszystkie wrażliwe dane muszą zostać zamaskowane.
 $positiveSample = 'PESEL 74031501234, e-mail anna@example.pl, dowód ABC123456, VIN WBA3A5C51DF357901, tel +48 601 234 567 i 601-234-567, kod 31-150, auto KR 8N412 oraz WX 12345.';
 [$maskedOut, $maskedCount] = scrubServerPII($positiveSample);
 
@@ -42,7 +42,7 @@ assertTrue(!str_contains($maskedOut, '31-150'), 'Kod pocztowy wyciekł.');
 assertTrue(!str_contains($maskedOut, 'KR 8N412'), 'Tablica KR wyciekła.');
 assertTrue(!str_contains($maskedOut, 'WX 12345'), 'Tablica WX wyciekła.');
 
-// 2. Przypadki negatywne — waluty, normy, lata, skróty prawne oraz tokeny zastępcze nie mogą być naruszone.
+// 2. Przypadki negatywne – waluty, normy, lata, skróty prawne oraz tokeny zastępcze nie mogą być naruszone.
 $negativeSamples = [
     'Kwota PLN 62000 i podatek 2% wynosi 1240 zł',
     'Norma ISO 18013 i VAT 2026 oraz PCC 2026',

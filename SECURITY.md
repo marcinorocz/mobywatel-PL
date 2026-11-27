@@ -7,7 +7,7 @@ Projekt **mobywatel-PL** jest publicznie dostępnym prototypem koncepcyjnym. W a
 ## Dwuwarstwowa ochrona danych osobowych (sejf danych osobowych)
 
 1. **Warstwa przeglądarki (`src/lib/pii-vault.ts`):** przed wysłaniem zapytania do punktu końcowego `/api/assistant.php` aplikacja zamienia wykryte dane wrażliwe (PESEL, serie i numery dowodów, numery VIN, tablice rejestracyjne, adresy e-mail, numery telefonów, adresy ulic, kwoty oraz imiona i nazwiska) na neutralne znaczniki zastępcze.
-2. **Warstwa serwera (`public/api/assistant.php`):** serwer PHP wykonuje ponowny przegląd treści pod kątem wzorców PII, wymusza nagłówek `Origin` tego samego źródła, nakłada ogranicznik częstotliwości zapytań (25 żądań na 10 minut na jeden adres IP) oraz akceptuje wyłącznie zadeklarowaną listę polskich modeli językowych (`speakleash/Bielik-11B-v3.0-Instruct` oraz `CYFRAGOVPL/PLLuM-12B-instruct`).
+2. **Warstwa serwera (`public/api/assistant.php`):** serwer PHP wykonuje ponowny przegląd treści pod kątem wzorców PII, wymusza nagłówek `Origin` tego samego źródła, nakłada ogranicznik częstotliwości zapytań (60 żądań na 10 minut na jeden adres IP) oraz akceptuje wyłącznie zadeklarowaną listę polskich modeli językowych (`speakleash/Bielik-11B-v3.0-Instruct` oraz `CYFRAGOVPL/PLLuM-12B-instruct`).
 
 ## Ochrona sekretów i nagłówki HTTP
 

@@ -106,7 +106,7 @@ export function WorkspaceHeader({
             title="Repozytorium kodu źródłowego (publiczne od 1 grudnia 2026 r., 00:05)"
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
           >
-            <span>GitHub</span>
+            <span>GitHub (od 1.12)</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 

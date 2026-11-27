@@ -19,7 +19,7 @@ const VALID_TABS: WorkspaceTabId[] = [
 ];
 
 const TAB_TITLES: Record<WorkspaceTabId, string> = {
-  prototyp: 'mObywatel-PL: odporny, suwerenny, dla wszystkich — panel projektu',
+  prototyp: 'mObywatel-PL: odporny, suwerenny, dla wszystkich – panel projektu',
   przeglad: 'Przegląd i przewagi · mObywatel-PL',
   sciezki: 'Ścieżki testowe S1–S5 · mObywatel-PL',
   'plan-prac': 'Plan prac i projekty ustaw · mObywatel-PL',
@@ -132,7 +132,7 @@ export function App() {
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <strong>mObywatel-PL</strong> — prototyp koncepcyjny bez logowania, przygotowany na
+            <strong>mObywatel-PL</strong> – prototyp koncepcyjny bez logowania, przygotowany na
             mObywatel Challenge 2026. Dane osób są fikcyjne.
           </p>
           <p className="font-mono text-[11px] text-slate-500">

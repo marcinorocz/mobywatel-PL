@@ -137,8 +137,8 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
     birthDate: '18.04.1974',
     city: 'Kraków',
     address: 'ul. Słoneczna 14 m. 8, 30-112 Kraków',
-    email: 'anna.nowak@przyklad.pl',
-    phone: '+48 604 312 890',
+    email: 'anna.nowak@example.com',
+    phone: '+48 000 100 001',
     pesel: '74041812326',
     eudiPid: 'PL-49102-AN',
     citizenship: 'Polska',
@@ -205,7 +205,7 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
         year: 2020,
         vin: 'VNKKL3D320A314582',
         ocUntil: '14.03.2027',
-        insurer: 'PZU',
+        insurer: 'Ubezpieczyciel demonstracyjny',
         inspectionUntil: '11.03.2027',
         mileage: '64 320 km',
       },
@@ -262,7 +262,7 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
       {
         id: 'log-a-3',
         date: '12.11.2026, 11:05',
-        entity: 'Bank Śląski S.A.',
+        entity: 'Bank demonstracyjny A',
         category: 'bank',
         scope: 'Sprawdzenie statusu zastrzeżenia numeru PESEL przed aneksem do karty',
         legalBasis: 'Art. 105b Prawa bankowego',
@@ -282,7 +282,7 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
 
   halina: {
     id: 'halina',
-    shortLabel: 'Halina (84 l. · Senior)',
+    shortLabel: 'Halina (84 l. · senior)',
     fullName: 'Halina Kowalczyk',
     firstName: 'Halina',
     lastName: 'Kowalczyk',
@@ -290,8 +290,8 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
     birthDate: '05.09.1942',
     city: 'Tarnów',
     address: 'ul. Wałowa 22 m. 4, 33-100 Tarnów',
-    email: 'halina.kowalczyk@przyklad.pl',
-    phone: '+48 502 881 420',
+    email: 'halina.kowalczyk@example.com',
+    phone: '+48 000 100 002',
     pesel: '42090531448',
     eudiPid: 'PL-11209-HK',
     citizenship: 'Polska',
@@ -347,7 +347,7 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
     inboxLetters: [
       {
         id: 'pismo-halina-1',
-        sender: 'Urząd Miasta Tarnowa — Wydział Świadczeń',
+        sender: 'Urząd Miasta Tarnowa – Wydział Świadczeń',
         subject: 'Wezwanie do uzupełnienia oświadczenia w sprawie dodatku ciepłowniczego',
         receivedDate: '21.11.2026',
         deadlineDate: '05.12.2026',
@@ -373,7 +373,7 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
         entity: 'Urząd Miasta Tarnowa',
         category: 'urzad',
         scope: 'Weryfikacja adresu przy rozpatrywaniu dodatku ciepłowniczego',
-        legalBasis: 'Art. 64 par. 2 Kodeksu postępowania administracyjnego',
+        legalBasis: 'Art. 32 i 33 Kodeksu postępowania administracyjnego',
         status: 'uzasadnione',
       },
     ],
@@ -389,12 +389,12 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
     birthDate: '12.06.1995',
     city: 'Warszawa (pobyt czasowy)',
     address: 'ul. Mokotowska 49 m. 12, 00-542 Warszawa',
-    email: 'lukas.weber@przyklad.eu',
-    phone: '+48 609 740 118',
+    email: 'lukas.weber@example.org',
+    phone: '+48 000 100 003',
     pesel: null,
     eudiPid: 'DE-77401-LW',
     citizenship: 'Niemcy (rezydent UE bez numeru PESEL)',
-    roleSummary: 'Ekspat z Unii Europejskiej — weryfikacja transgraniczna eIDAS 2.0 bez wymogu PESEL',
+    roleSummary: 'Ekspat z Unii Europejskiej – weryfikacja transgraniczna eIDAS 2.0 bez wymogu PESEL',
     isSeniorDefault: false,
     documents: [
       {
@@ -450,14 +450,14 @@ export const PERSONAS: Record<PersonaId, PersonaProfile> = {
         bureaucraticText:
           'Zaświadczenie o zarejestrowaniu pobytu obywatela Unii Europejskiej powiązano z europejskim identyfikatorem tożsamości DE-77401-LW.',
         plainLanguageSummary:
-          'Twój pobyt w Polsce jest zarejestrowany na podstawie europejskiego portfela tożsamości — możesz potwierdzać tożsamość i wynająć auto bez polskiego numeru PESEL.',
+          'Twój pobyt w Polsce jest zarejestrowany na podstawie europejskiego portfela tożsamości – możesz potwierdzać tożsamość i wynająć auto bez polskiego numeru PESEL.',
       },
     ],
     accessLogs: [
       {
         id: 'log-l-1',
         date: '23.11.2026, 13:20',
-        entity: 'Wypożyczalnia samochodów — Lotnisko Chopina',
+        entity: 'Wypożyczalnia samochodów – Lotnisko Chopina',
         category: 'bank',
         scope: 'Selektywne sprawdzenie atrybutów: imię oraz kategoria prawa jazdy B',
         legalBasis: 'Zgoda na przekazanie wybranych danych (ukryto adres i identyfikator)',

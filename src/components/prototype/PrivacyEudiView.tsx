@@ -34,7 +34,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
     kasa18: {
       title: 'Kasa samoobsługowa (tylko pełnoletność)',
       requester: 'Sieć sklepów spożywczych · weryfikacja wieku',
-      disclosed: [{ label: 'Potwierdzenie wieku', value: 'Ukończono 18 lat (TAK)' }],
+      disclosed: [{ label: 'Potwierdzenie wieku', value: 'Ukończono 18 lat (tak)' }],
       hidden: [
         'Imię i nazwisko',
         'Numer PESEL i numer identyfikacyjny',
@@ -47,7 +47,7 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
       requester: 'Wypożyczalnia samochodów na lotnisku',
       disclosed: [
         { label: 'Imię i nazwisko', value: persona.fullName },
-        { label: 'Uprawnienia kierowcy', value: 'Kategoria B — aktywne' },
+        { label: 'Uprawnienia kierowcy', value: 'Kategoria B – aktywne' },
       ],
       hidden: ['Numer PESEL', 'Adres zameldowania', 'Historia punktów karnych'],
     },
@@ -238,23 +238,32 @@ export function PrivacyEudiView({ persona }: PrivacyEudiViewProps) {
                   </p>
 
                   {!actionDone ? (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => handleRodoAction(entry.id, 'rodo17')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 hover:border-[#1E3A8A]"
-                      >
-                        <Trash2 className="h-3 w-3" aria-hidden="true" />
-                        <span>Żądanie usunięcia danych</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleRodoAction(entry.id, 'uodo')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#991B1B] hover:bg-red-50"
-                      >
-                        <Flag className="h-3 w-3" aria-hidden="true" />
-                        <span>Zgłoś do Urzędu Ochrony Danych</span>
-                      </button>
+                    <div className="space-y-1.5 pt-1">
+                      <div className="flex flex-wrap gap-1.5">
+                        {(suspicious || entry.category === 'bank') && (
+                          <button
+                            type="button"
+                            onClick={() => handleRodoAction(entry.id, 'rodo17')}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 hover:border-[#1E3A8A]"
+                          >
+                            <Trash2 className="h-3 w-3" aria-hidden="true" />
+                            <span>Żądanie usunięcia danych</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleRodoAction(entry.id, 'uodo')}
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#991B1B] hover:bg-red-50"
+                        >
+                          <Flag className="h-3 w-3" aria-hidden="true" />
+                          <span>Zgłoś wątpliwość do urzędu ochrony danych</span>
+                        </button>
+                      </div>
+                      {!suspicious && entry.category !== 'bank' && (
+                        <p className="text-[10px] text-slate-500">
+                          Zapis w rejestrze publicznym wynika z obowiązku ustawowego i nie podlega usunięciu na żądanie.
+                        </p>
+                      )}
                     </div>
                   ) : (
                     <div className="flex items-start gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 p-2 text-[11px] font-medium text-emerald-950">

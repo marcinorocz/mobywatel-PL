@@ -54,7 +54,7 @@ export function PaymentGatewaySheet({
 
   const activeMethodLabel =
     method === 'kod'
-      ? `Kod 6-cyfrowy z aplikacji banku (${sixDigitCode})`
+      ? 'Kod 6-cyfrowy z aplikacji banku (symulacja)'
       : `Szybki przelew z banku (${selectedBankName})`;
 
   function handleContinueToAuth() {
@@ -123,8 +123,13 @@ export function PaymentGatewaySheet({
         </div>
         <div className="flex justify-between gap-2 border-t border-slate-200 pt-1">
           <span className="text-slate-600">Kwota do zapłaty (prowizja 0 zł)</span>
-          <strong className="text-sm text-[#1E3A8A]">{amountPln} zł</strong>
+          <strong className="text-sm text-[#1E3A8A]">
+            {amountPln.toLocaleString('pl-PL')} zł
+          </strong>
         </div>
+        <p className="text-[10px] text-slate-500">
+          Symulacja demonstracyjna – nie wykonano prawdziwego przelewu bankowego.
+        </p>
       </div>
 
       {step === 'metoda' && (
@@ -288,8 +293,11 @@ export function PaymentGatewaySheet({
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-emerald-800">Zapłacono</span>
-                <strong>{receipt.amountPln} zł (bez prowizji)</strong>
+                <strong>{receipt.amountPln.toLocaleString('pl-PL')} zł (bez prowizji)</strong>
               </div>
+              <p className="pt-1 text-[10px] text-emerald-800">
+                Symulacja demonstracyjna – nie wykonano prawdziwego przelewu bankowego.
+              </p>
             </div>
           </div>
 

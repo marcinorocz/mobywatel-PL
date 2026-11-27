@@ -42,7 +42,7 @@ export function ArchitectureTab() {
             {
               step: 'Krok 2',
               name: 'Pośrednik PHP i druga warstwa ochrony',
-              desc: 'Ponowne czyszczenie wzorców PII, blokada obcych źródeł i limit 25 zapytań na 10 min.',
+              desc: 'Ponowne czyszczenie wzorców PII, blokada obcych źródeł i limit 60 zapytań na 10 min.',
             },
             {
               step: 'Krok 3',
@@ -83,11 +83,11 @@ export function ArchitectureTab() {
           <div className="rounded-xl border border-emerald-200 bg-white p-4">
             <p className="font-mono text-xs text-slate-600">Sejf danych osobowych</p>
             <p className="mt-1 font-display text-2xl font-bold text-emerald-900">
-              0 wycieków w testach PII
+              Brak wycieków w testach PII
             </p>
             <p className="mt-1 text-xs text-slate-700">
-              Dwuwarstwowe maskowanie (przeglądarka + PHP) zweryfikowane testami Vitest i PHP dla
-              PESEL, dowodów, VIN, tablic, adresów, telefonów, kodów pocztowych, e-maili oraz kwot.
+              Dwuwarstwowe maskowanie (przeglądarka + PHP) zweryfikowane w testach Vitest i PHP dla
+              wzorców PESEL, dowodów, VIN, tablic, adresów, telefonów, kodów pocztowych, e-maili oraz kwot.
             </p>
           </div>
           <div className="rounded-xl border border-emerald-200 bg-white p-4">
@@ -214,7 +214,7 @@ export function ArchitectureTab() {
         </div>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-700">
           W samej makiecie aplikacji mobilnej obywatel nie widzi skrótów technicznych ani
-          urzędowych — pełną specyfikację techniczną, nazwy rejestrów, standardów kryptograficznych
+          urzędowych – pełną specyfikację techniczną, nazwy rejestrów, standardów kryptograficznych
           oraz przykład struktury poświadczenia <code className="font-mono text-xs">dc+sd-jwt</code>{' '}
           przenieśliśmy do poniższej dokumentacji projektowej.
         </p>
