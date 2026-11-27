@@ -198,24 +198,24 @@ export function PitchTab() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Otwórz nagranie demonstracyjne mObywatel-PL w serwisie YouTube"
-          className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+          className="group relative block aspect-video min-h-[220px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
         >
           <img
             src="/ai/mobywatel/og-image.png"
             alt="Podgląd nagrania demonstracyjnego prototypu mObywatel-PL (YouTube)"
             loading="lazy"
-            className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.01]"
+            className="h-full w-full object-cover opacity-95 transition-transform duration-300 group-hover:scale-[1.01]"
           />
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/55 p-6 text-center transition-colors group-hover:bg-slate-950/45">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-[#991B1B] text-white shadow-lg transition-transform group-hover:scale-105">
-              <PlaySquare className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <div className="max-w-md space-y-1">
-              <span className="block font-display text-base font-bold text-white sm:text-lg">
-                Obejrzyj nagranie demonstracyjne (90 s) w serwisie YouTube
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/30 p-3 sm:p-6 transition-colors group-hover:bg-slate-950/20">
+            <div className="flex max-w-md flex-col items-center gap-2 rounded-2xl border border-white/20 bg-slate-950/88 px-4 py-3 text-center shadow-xl backdrop-blur-xs sm:gap-2.5 sm:px-6 sm:py-4">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-[#991B1B] text-white shadow-md transition-transform group-hover:scale-105 sm:h-12 sm:w-12">
+                <PlaySquare className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
               </span>
-              <span className="block font-mono text-xs text-slate-200">
-                youtu.be/ApmNqPM9v74 – otwiera się w nowej karcie bez blokady osadzania
+              <span className="font-display text-sm font-bold leading-snug text-white sm:text-base">
+                Obejrzyj nagranie demonstracyjne (90 s)
+              </span>
+              <span className="font-mono text-[11px] text-slate-200 sm:text-xs">
+                youtu.be/ApmNqPM9v74 · otwórz na YouTube
               </span>
             </div>
           </div>
