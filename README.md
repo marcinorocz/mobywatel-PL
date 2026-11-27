@@ -2,7 +2,8 @@
 
 > Ewolucja architektury dla 13,5 miliona użytkowników — bez rewolucji, bez zbędnych aplikacji resortowych i bez utraty kontroli nad prywatnością obywatela.  
 > Zgłoszenie konkursowe do **mObywatel Challenge 2026** (prezentacja TOP 10 w Sejmie RP).  
-> Panel projektu i klikalny prototyp na żywo (bez logowania): [orocz.com/ai/mobywatel](https://orocz.com/ai/mobywatel/)
+> Panel projektu i klikalny prototyp na żywo (bez logowania): [orocz.com/ai/mobywatel](https://orocz.com/ai/mobywatel/)  
+> Nagranie demonstracyjne wideo: [youtu.be/ApmNqPM9v74](https://youtu.be/ApmNqPM9v74)
 
 ---
 

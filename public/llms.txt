@@ -2,6 +2,7 @@
 
 > Interaktywny panel projektu i klikalny prototyp koncepcyjno-inżynierski zgłoszony na konkurs mObywatel Challenge 2026 (prezentacja finałowej dziesiątki w Sejmie RP).
 > Demonstrator działa bezpośrednio w przeglądarce bez logowania: https://orocz.com/ai/mobywatel/
+> Nagranie demonstracyjne wideo (YouTube): https://youtu.be/ApmNqPM9v74
 
 ## Teza ponadpartyjna
 Obywatele wysoko oceniają samego mObywatela (około 13,5 mln użytkowników), natomiast odrzucają pomysły budowania nowej aplikacji od zera. mObywatel-PL przedstawia wykonalną ewolucję systemu, która usuwa pięć udokumentowanych wąskich gardeł potwierdzonych w raportach OECD, Eurostatu, GUS, ONZ oraz podczas awarii produkcyjnych w 2026 roku.
