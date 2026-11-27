@@ -20,8 +20,8 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
           Obywatele wysoko cenią obecnego mObywatela i odrzucają wizję zastępowania go nową
           aplikacją. Projekt mObywatel-PL usuwa pięć udokumentowanych wąskich gardeł: awarie
           certyfikatów offline, brak bezpiecznego połączenia polskich modeli AI z rejestrami,
-          rozdrobnienie na cztery osobne aplikacje, 72-procentowe wykluczenie seniorów oraz brak
-          przejrzystego wglądu w to, kto pyta o dane obywatela.
+          rozdrobnienie na cztery osobne aplikacje, barierę e-administracji dla 72% osób w wieku
+          65–74 lat oraz brak przejrzystego wglądu w to, kto pyta o dane obywatela.
         </p>
 
         <div className="flex flex-wrap gap-2 pt-1">
@@ -32,7 +32,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             Bielik 11B v3.0 + PLLuM 12B (CloudFerro UE)
           </span>
           <span className="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-xs text-slate-700">
-            Standard WCAG 2.2 AA/AAA
+            WCAG 2.2 AA (widok seniora: AAA)
           </span>
           <span className="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-xs text-slate-700">
             Poświadczenia EUDI (eIDAS 2.0)
@@ -59,8 +59,8 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             </li>
             <li>
               <strong className="text-slate-900">Halina Kowalczyk (84 l., Tarnów):</strong> tryb
-              seniora WCAG 2.2 AAA, głosowe komendy oraz odczyt pism przez córkę bez papierowego
-              OPO-1.
+              seniora (podwyższony kontrast AAA), czytanie na głos oraz odczyt pism przez córkę bez
+              papierowego OPO-1.
             </li>
             <li>
               <strong className="text-slate-900">Lukas Weber (31 l., rezydent UE):</strong> pełna
@@ -107,8 +107,9 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
               usług przy wyniku ogólnym 0,56 wobec średniej OECD 0,70.
             </li>
             <li>
-              <strong className="text-slate-900">139 gmin</strong> w ePłatnościach na koniec 2025 r.
-              oraz 16,4% samorządów używających AI wobec 50,9% w rządzie (GUS).
+              <strong className="text-slate-900">139 JST</strong> w ePłatnościach na koniec 2025 r.
+              (ok. 305 JST jesienią 2026 r.) oraz 16,4% samorządów używających AI wobec 50,9% w
+              rządzie (GUS).
             </li>
           </ul>
         </article>

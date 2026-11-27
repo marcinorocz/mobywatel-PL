@@ -1,5 +1,5 @@
-import { CheckCircle2, FileText, ShieldOff, Sparkles, Users } from 'lucide-react';
-import { useState } from 'react';
+import { CheckCircle2, FileText, ShieldOff, Sparkles, Square, Users, Volume2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { PERSONAS, type PersonaProfile } from '../../lib/personas';
 import { tokenizePII } from '../../lib/pii-vault';
 
@@ -24,10 +24,41 @@ export function SeniorProxyView({
 }: SeniorProxyViewProps) {
   const [simplifiedReply, setSimplifiedReply] = useState<string | null>(null);
   const [simplifying, setSimplifying] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+  const [speechNote, setSpeechNote] = useState<string | null>(null);
   const [letterConfirmation, setLetterConfirmation] = useState<{
     referenceNumber: string;
     timestamp: string;
   } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  const handleReadAloud = (textToRead: string) => {
+    setSpeechNote(null);
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setSpeechNote('Ta przeglądarka nie obsługuje czytania tekstu na głos.');
+      return;
+    }
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    utterance.lang = 'pl-PL';
+    utterance.rate = 0.95;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  };
 
   const halina = PERSONAS.halina;
   const targetLetter =
@@ -176,14 +207,14 @@ export function SeniorProxyView({
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   {targetLetter.subject}
                 </h3>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-600">
                   {targetLetter.sender} · termin: {targetLetter.deadlineDate}
                 </p>
               </div>
             </div>
 
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
-              <span className="mb-1 block font-mono text-[10px] text-slate-500">
+              <span className="mb-1 block font-mono text-[10px] text-slate-600">
                 Oryginał z e-Doręczeń (język urzędniczy)
               </span>
               {targetLetter.bureaucraticText}
@@ -204,9 +235,30 @@ export function SeniorProxyView({
             </button>
 
             {simplifiedReply && (
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-950">
-                <strong className="block">Proste wyjaśnienie dla seniora:</strong>
-                <p className="mt-1">{simplifiedReply}</p>
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-950 space-y-2">
+                <div>
+                  <strong className="block">Proste wyjaśnienie dla seniora:</strong>
+                  <p className="mt-1">{simplifiedReply}</p>
+                </div>
+                <button
+                  type="button"
+                  data-testid="read-aloud-button"
+                  onClick={() => handleReadAloud(simplifiedReply)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100"
+                >
+                  {speaking ? (
+                    <>
+                      <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                      <span>Zatrzymaj czytanie</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Przeczytaj to wyjaśnienie na głos</span>
+                    </>
+                  )}
+                </button>
+                {speechNote && <p className="text-[11px] font-medium text-emerald-900">{speechNote}</p>}
               </div>
             )}
 
@@ -256,7 +308,7 @@ export function SeniorProxyView({
             >
               <div>
                 <strong className="block text-slate-900">{rx.medication}</strong>
-                <span className="text-[11px] text-slate-500">Ważna do {rx.validUntil}</span>
+                <span className="text-[11px] text-slate-600">Ważna do {rx.validUntil}</span>
               </div>
               <span className="rounded-md bg-white px-2 py-1 font-mono text-xs font-bold text-[#991B1B] border border-slate-200">
                 Kod: {rx.accessCode}

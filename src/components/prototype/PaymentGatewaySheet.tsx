@@ -22,11 +22,11 @@ interface PaymentGatewaySheetProps {
 type GatewayStep = 'metoda' | 'autoryzacja' | 'potwierdzenie';
 type MethodKind = 'kod' | 'przelew';
 
-const POLISH_BANKS = [
-  { id: 'pko', name: 'Bank Polski (iPKO)' },
-  { id: 'pekao', name: 'Bank Pekao' },
-  { id: 'ing', name: 'ING Bank Śląski' },
-  { id: 'mbank', name: 'mBank' },
+const DEMO_BANKS = [
+  { id: 'bank-a', name: 'Twój bank A (aplikacja mobilna)' },
+  { id: 'bank-b', name: 'Twój bank B (bankowość internetowa)' },
+  { id: 'bank-c', name: 'Twój bank C (bank spółdzielczy)' },
+  { id: 'bank-d', name: 'Twój bank D (konto osobiste)' },
 ] as const;
 
 function buildReferenceNumber(): string {
@@ -45,12 +45,12 @@ export function PaymentGatewaySheet({
   const [step, setStep] = useState<GatewayStep>('metoda');
   const [method, setMethod] = useState<MethodKind>('kod');
   const [sixDigitCode, setSixDigitCode] = useState('482916');
-  const [selectedBankId, setSelectedBankId] = useState<string>('pko');
+  const [selectedBankId, setSelectedBankId] = useState<string>('bank-a');
   const [codeError, setCodeError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
 
   const selectedBankName =
-    POLISH_BANKS.find((b) => b.id === selectedBankId)?.name ?? POLISH_BANKS[0].name;
+    DEMO_BANKS.find((b) => b.id === selectedBankId)?.name ?? DEMO_BANKS[0].name;
 
   const activeMethodLabel =
     method === 'kod'
@@ -194,7 +194,7 @@ export function PaymentGatewaySheet({
             <div className="space-y-1.5">
               <p className="text-[11px] font-medium text-slate-700">Wybierz swój bank</p>
               <div className="grid grid-cols-2 gap-1.5">
-                {POLISH_BANKS.map((bank) => (
+                {DEMO_BANKS.map((bank) => (
                   <button
                     key={bank.id}
                     type="button"

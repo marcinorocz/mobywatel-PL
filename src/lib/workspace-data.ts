@@ -55,12 +55,12 @@ export const JOURNEYS: JourneyDefinition[] = [
   {
     code: 'S4',
     pillar: 's4-senior-pelnomocnik',
-    title: 'Tryb seniora (WCAG 2.2 AA/AAA) oraz pełnomocnictwo rodzinne',
+    title: 'Tryb seniora (kontrast AAA) oraz pełnomocnictwo rodzinne',
     chain:
       'Uruchomienie trybu seniora jednym kliknięciem -> obsługa głosowa i wysoki kontrast -> przełączenie w kontekst 84-letniej mamy -> uproszczenie pisma z e-Doręczeń -> natychmiastowe odwołanie pełnomocnictwa',
     stepsCount: 4,
     advantageVsReference:
-      'Likwiduje 72-procentowe wykluczenie seniorów w wieku 65–74 lat w Polsce oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i papierowy formularz OPO-1.',
+      'Wspiera 72% osób w wieku 65–74 lat w Polsce niekorzystających dotąd z e-administracji oraz zastępuje wąskie podatkowe pełnomocnictwo CRPO i papierowy formularz OPO-1.',
     benchmarkSource: 'Dania (Digital Post — 97% adopcji wśród seniorów dzięki delegacji)',
   },
   {
@@ -154,7 +154,7 @@ export const BACKLOG_DONE: BacklogItem[] = [
   },
   {
     id: 'MVP-06',
-    title: 'Tryb seniora WCAG 2.2 AA/AAA oraz uniwersalne pełnomocnictwo rodzinne',
+    title: 'Tryb seniora (WCAG 2.2 AA, kontrast AAA) oraz uniwersalne pełnomocnictwo rodzinne',
     detail:
       'Wysoki kontrast, powiększona czcionka, obsługa głosowa, przełączanie kontekstu na 84-letnią mamę, uproszczenie pisma przez AI oraz odwołanie jednym kliknięciem.',
     tag: 'Filar 4',
@@ -201,7 +201,7 @@ export const BACKLOG_NEXT: BacklogItem[] = [
     id: 'COI-05',
     title: 'Integracja ePłatności ze wszystkimi 2 477 gminami w Polsce',
     detail:
-      'Przełamanie obecnej granicy 139 JST poprzez centralny moduł rozliczeniowy i wsparcie wdrożeniowe dla mniejszych urzędów gmin, w których tylko 15,2% wykorzystuje AI.',
+      'Rozszerzenie zasięgu ze 139 JST (koniec 2025 r., ok. 305 JST jesienią 2026 r.) poprzez centralny moduł rozliczeniowy i wsparcie wdrożeniowe dla mniejszych urzędów gmin.',
     tag: 'Samorządy',
   },
 ];
@@ -248,19 +248,19 @@ export const AUDIT_COMPARISON_ROWS = [
     dimension: 'Sztuczna inteligencja i ochrona danych osobowych',
     currentApp: 'PLLuM pełni wyłącznie funkcję informacyjną, bez dostępu do rejestrów i z limitem 10 pytań.',
     referenceProto: 'W przeglądarce tylko skrypt bez AI; lokalnie surowe dane są wysyłane do chmury.',
-    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B w polskiej chmurze CloudFerro, zabezpieczone sejfem danych osobowych (zero wycieków PII).',
+    ourProposal: 'Bielik 11B v3.0 oraz PLLuM 12B w polskiej chmurze CloudFerro za dwiema warstwami maskowania PII (0 wycieków w testach).',
   },
   {
     dimension: 'Seniorzy (65–74 lata) i wsparcie bliskich',
-    currentApp: 'Tylko 28% seniorów korzysta z e-administracji (72% pozostaje poza systemem); wąski rejestr podatkowy CRPO.',
+    currentApp: 'Tylko 28% osób w wieku 65–74 lat korzysta z e-administracji (72% nie korzysta); wąski rejestr podatkowy CRPO.',
     referenceProto: 'Brak trybu seniora oraz brak systemowego pełnomocnictwa rodzinnego.',
-    ourProposal: 'Uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA/AAA) z obsługą głosową oraz uniwersalne pełnomocnictwo rodzinne.',
+    ourProposal: 'Uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA; podwyższony kontrast AAA) z głosem oraz uniwersalne pełnomocnictwo rodzinne.',
   },
   {
     dimension: 'Rozdrobnienie usług i rejestracja pojazdu',
-    currentApp: 'Cztery osobne aplikacje (mObywatel, mojeIKP, mZUS, e-US); tylko 139 gmin obsługuje ePłatności.',
+    currentApp: 'Cztery osobne aplikacje (mObywatel, mojeIKP, mZUS, e-US); ePłatności w 139 JST na koniec 2025 r. (ok. 305 jesienią 2026 r.).',
     referenceProto: 'Odsyłanie poza aplikację za pomocą narzędzia gdzie_zalatwic; brak rejestracji pojazdu.',
-    ourProposal: 'Jedno okienko oraz pełny proces zakupu i rejestracji pojazdu w 2027 roku (kod QR, PCC-3 poza AI, cyfrowe użyczenie auta).',
+    ourProposal: 'Jedno okienko oraz pełny proces zakupu i rejestracji pojazdu w 2027 roku (kod QR, PCC-3 poza AI, bramka bez prowizji, UPO, cyfrowe użyczenie auta).',
   },
   {
     dimension: 'Kontrola prywatności i rezydenci bez PESEL',
@@ -270,14 +270,46 @@ export const AUDIT_COMPARISON_ROWS = [
   },
 ];
 
-export const SOURCES_LIST = [
-  'OECD Digital Government Index 2025 oraz Digital Government Outlook 2026 (Polska: wynik ogólny 0,56 wobec średniej 0,70; proaktywność 0,46).',
-  'Eurostat / Polski Instytut Ekonomiczny (dane za 2025 r.: 61% korzystających z e-administracji w Polsce, zaledwie 28% wśród osób w wieku 65–74 lat).',
-  'GUS — informacja sygnalna o cyfryzacji administracji (18 maja 2026 r.: AI w 50,9% urzędów rządowych wobec 16,4% w samorządach).',
-  'COI / Ministerstwo Cyfryzacji (2026 r.: 13,5 mln użytkowników mObywatela, 139 JST w ePłatnościach na koniec 2025 r., zapowiedź rejestracji aut od 01.2027).',
-  'Dokumentacja incydentów rotacji certyfikatów z 5 sierpnia oraz 16–17 listopada 2026 r. i niezależne testy asystenta PLLuM.',
-  'Porównanie z liderami zagranicznymi: Ukraina (Diia i Diia.AI — SEMIC 2025), Singapur (LifeSG i Singpass), Estonia (X-Road i Data Tracker), Dania (Digital Post), Wielka Brytania (GOV.UK Chat i WCAG 2.2 AA).',
-  'Przegląd 417 publicznych repozytoriów GitHub (w tym około 30 zgłoszeń w konkursie mObywatel Challenge z października i listopada 2026 r.) oraz analiza opinii na platformie X.',
+export interface SourceEntry {
+  label: string;
+  url?: string;
+  urlLabel?: string;
+}
+
+export const SOURCES_LIST: SourceEntry[] = [
+  {
+    label: 'OECD Digital Government Index oraz Digital Government Outlook (Polska: wynik ogólny 0,56 wobec średniej OECD 0,70; proaktywność 0,46).',
+    url: 'https://www.oecd.org/en/topics/digital-government.html',
+    urlLabel: 'oecd.org',
+  },
+  {
+    label: 'Eurostat / Polski Instytut Ekonomiczny (dane 2025: 61% korzystających z e-administracji w Polsce, 28% wśród osób w wieku 65–74 lat wobec 95–98% w krajach skandynawskich i Holandii).',
+    url: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_ciegi_ac/default/table',
+    urlLabel: 'ec.europa.eu/eurostat',
+  },
+  {
+    label: 'GUS — informacja o cyfryzacji administracji publicznej (AI w 50,9% urzędów rządowych wobec 16,4% w samorządach).',
+    url: 'https://stat.gov.pl/',
+    urlLabel: 'stat.gov.pl',
+  },
+  {
+    label: 'Ministerstwo Cyfryzacji / COI (2026: 13,5 mln użytkowników mObywatela; ePłatności w 139 JST na koniec 2025 r. i ok. 305 JST jesienią 2026 r.; pełna e-rejestracja pojazdów z tablicami kurierem od 18 stycznia 2027 r.).',
+    url: 'https://www.gov.pl/web/cyfryzacja',
+    urlLabel: 'gov.pl/web/cyfryzacja',
+  },
+  {
+    label: 'Komunikaty o aktualizacji i odnowieniu certyfikatów mObywatela (5 sierpnia oraz 16 listopada 2026 r., wersja 4.93.1) oraz opis Wirtualnego asystenta PLLuM (limit 10 pytań na rozmowę).',
+    url: 'https://info.mobywatel.gov.pl/',
+    urlLabel: 'info.mobywatel.gov.pl',
+  },
+  {
+    label: 'Wzorce zagraniczne i europejskie: Ukraina (Diia), Singapur (LifeSG i Singpass), Estonia (X-Road i Data Tracker), Dania (Digital Post), Wielka Brytania (GOV.UK i WCAG 2.2).',
+    url: 'https://interoperable-europe.ec.europa.eu/',
+    urlLabel: 'interoperable-europe.ec.europa.eu',
+  },
+  {
+    label: 'Własny przegląd publicznych repozytoriów GitHub poświęconych mObywatelowi oraz zgłoszeń z października–listopada 2026 r.',
+  },
 ];
 
 export const PITCH_AGENDA = [
@@ -320,9 +352,9 @@ Aplikacja mObywatel ma dziś około 13,5 miliona użytkowników i bardzo dobrą 
 
 2. Co rozwiązujemy i w czym przewyższamy prototyp referencyjny
 [1] Ciągła odnowa certyfikatów w trybie offline: po masowych problemach z rotacją certyfikatów z 5 sierpnia i 16–17 listopada 2026 r. oraz głównej skardze na brak działania bez internetu, prototyp udostępnia lokalny tryb awaryjny dla mDowodu, mPrawa jazdy, e-recept i potwierdzenia wieku 18+ (SD-JWT) wraz z trzyczęściowym ekranem naprawy błędów oraz trwałym zapisem szkicu.
-[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za sejfem danych osobowych: obecny asystent państwowy pełni wyłącznie funkcję informacyjną bez dostępu do rejestrów i z limitem 10 pytań, a prototyp mobywatel.ai w przeglądarce działa na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka oraz pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem anonimizacji (zero wycieków PESEL, adresów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
-[3] Koniec czterech osobnych aplikacji oraz proces zakupu pojazdu 2027: łączymy w jednym oknie rejestrację do lekarza (zamiast mojeIKP), bezprowizyjne ePłatności gminne (wyjście poza obecne 139 gmin) oraz podgląd ZUS (bez dwuminutowego kodu z mZUS), dodając pełny proces zakupu i rejestracji auta z wykryciem cofniętego licznika w CEPiK, umową w telefonie ze spójną ceną i wymaganą zgodą, obliczeniem PCC-3, 3-krokową bramką płatniczą bez prowizji z UPO, dostawą tablic kurierem oraz cyfrowym użyczeniem pojazdu.
-[4] Włączenie 72 procent wykluczonych seniorów (65–74 lata): w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (w Danii 97% dzięki delegacji odczytu korespondencji). W prototypie działa uruchamiany jednym kliknięciem tryb seniora zgodny z WCAG 2.2 AA/AAA (wysoki kontrast, powiększony tekst, obsługa głosowa) oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski podatkowy rejestr CRPO i formularz OPO-1.
+[2] Polskie modele Bielik 11B v3.0 oraz PLLuM 12B za sejfem danych osobowych: obecny asystent państwowy pełni wyłącznie funkcję informacyjną bez dostępu do rejestrów i z limitem 10 pytań, a prototyp mobywatel.ai w przeglądarce działa na skryptach bez AI. Wdrożyliśmy dwuwarstwowe maskowanie danych (przeglądarka oraz pośrednik PHP) przed wywołaniem polskich modeli na suwerennej chmurze CloudFerro Sherlock w UE, z jawnym podglądem anonimizacji (0 wycieków w testach dla PESEL, adresów, telefonów i VIN), kartami deklaratywnymi, bramką zatwierdzenia skutku prawnego oraz deterministycznymi obliczeniami podatkowymi poza modelem AI.
+[3] Koniec czterech osobnych aplikacji oraz proces zakupu pojazdu 2027: łączymy w jednym oknie rejestrację do lekarza (zamiast mojeIKP), bezprowizyjne ePłatności gminne (wyjście poza 139 JST z końca 2025 r.) oraz podgląd ZUS (bez dwuminutowego kodu z mZUS), dodając pełny proces zakupu i rejestracji auta z wykryciem cofniętego licznika w CEPiK, umową w telefonie ze spójną ceną i wymaganą zgodą, obliczeniem PCC-3, 3-krokową bramką płatniczą bez prowizji z UPO, dostawą tablic kurierem oraz cyfrowym użyczeniem pojazdu.
+[4] Wsparcie 72 procent seniorów (65–74 lata) poza e-administracją: w Polsce z e-administracji korzysta tylko 28% osób w tym wieku (wobec ok. 97% w Danii dzięki delegacji korespondencji). W prototypie działa uruchamiany jednym kliknięciem tryb seniora (WCAG 2.2 AA, podwyższony kontrast AAA i czytanie na głos) oraz uniwersalne pełnomocnictwo rodzinne zastępujące wąski podatkowy rejestr CRPO i formularz OPO-1.
 [5] Selektywne ujawnianie danych EUDI (SD-JWT), rezydent UE bez PESEL oraz polski dziennik dostępu do danych: obywatel przekazuje wyłącznie minimalne atrybuty (na przykład sam wiek >= 18 lat bez PESEL i adresu), może korzystać z portfela jako rezydent UE bez polskiego numeru PESEL oraz przegląda w jednym miejscu zapytania urzędów i firm do swoich rejestrów wraz z przyciskami żądania usunięcia danych (art. 17 RODO) oraz zgłoszenia do UODO.
 
 3. Polskie technologie i szybka ścieżka weryfikacji dla jury
@@ -357,10 +389,10 @@ export const TECHNICAL_GLOSSARY: GlossaryEntry[] = [
       'Europejski portfel tożsamości cyfrowej (Person Identification Data) umożliwiający transgraniczne korzystanie z usług przez mieszkańców UE bez polskiego numeru PESEL.',
   },
   {
-    term: 'WCAG 2.2 AA / AAA',
+    term: 'WCAG 2.2 AA / AAA (tryb seniora)',
     category: 'Dostępność cyfrowa',
     description:
-      'Wytyczne dostępności treści internetowych określające wymagany kontrast, rozmiar tekstu oraz obsługę głosową w trybie seniora.',
+      'Wytyczne dostępności treści internetowych: panel i standardowy portfel spełniają WCAG 2.2 AA (>= 4,5:1), a tryb seniora podnosi kontrast wszystkich tekstów powyżej progu AAA (>= 7:1) i dodaje czytanie na głos.',
   },
   {
     term: 'PII (sejf danych osobowych)',

@@ -83,8 +83,9 @@ export function PitchTab() {
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <h3 className="font-display text-base font-bold text-slate-900">Dowody liczbowe</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            72% wykluczonych seniorów w Polsce wobec 97% adopcji w Danii; tylko 139 gmin korzysta z
-            ePłatności oraz wynik proaktywności 0,46 w indeksie OECD.
+            72% osób w wieku 65–74 lat w Polsce nie korzysta z e-administracji (wobec ok. 97% adopcji
+            w Danii); ePłatności działały w 139 JST na koniec 2025 r. (ok. 305 JST jesienią 2026 r.),
+            a wynik proaktywności Polski w indeksie OECD to 0,46.
           </p>
         </article>
         <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

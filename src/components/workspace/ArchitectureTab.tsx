@@ -81,11 +81,13 @@ export function ArchitectureTab() {
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-emerald-200 bg-white p-4">
-            <p className="font-mono text-xs text-slate-500">Sejf danych osobowych</p>
-            <p className="mt-1 font-display text-2xl font-bold text-emerald-900">0 wycieków PII</p>
+            <p className="font-mono text-xs text-slate-600">Sejf danych osobowych</p>
+            <p className="mt-1 font-display text-2xl font-bold text-emerald-900">
+              0 wycieków w testach PII
+            </p>
             <p className="mt-1 text-xs text-slate-700">
-              Zweryfikowane testami jednostkowymi Vitest dla PESEL, dowodów, VIN, tablic, adresów,
-              telefonów, e-maili oraz kwot.
+              Dwuwarstwowe maskowanie (przeglądarka + PHP) zweryfikowane testami Vitest i PHP dla
+              PESEL, dowodów, VIN, tablic, adresów, telefonów, kodów pocztowych, e-maili oraz kwot.
             </p>
           </div>
           <div className="rounded-xl border border-emerald-200 bg-white p-4">
@@ -153,7 +155,19 @@ export function ArchitectureTab() {
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
             {SOURCES_LIST.map((src) => (
-              <li key={src}>{src}</li>
+              <li key={src.label}>
+                {src.label}{' '}
+                {src.url && (
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs font-medium text-[#1E3A8A] underline"
+                  >
+                    ({src.urlLabel ?? src.url})
+                  </a>
+                )}
+              </li>
             ))}
           </ol>
         </article>

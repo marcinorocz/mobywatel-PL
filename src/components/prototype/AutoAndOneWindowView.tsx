@@ -518,7 +518,7 @@ export function AutoAndOneWindowView({
                   <PaymentGatewaySheet
                     title="Podatek od zakupu samochodu"
                     recipientName="Urząd Skarbowy w Krakowie (rachunek podatkowy)"
-                    recipientAccount="18 1010 1270 0000 0022 2100 0001"
+                    recipientAccount="00 0000 0000 0000 0000 0000 0001 (rachunek demonstracyjny)"
                     amountPln={pccResult.taxPln}
                     onCancel={() => setShowPccGateway(false)}
                     onSuccess={(receipt) => {
@@ -669,7 +669,7 @@ export function AutoAndOneWindowView({
                     <PaymentGatewaySheet
                       title="Podatek od nieruchomości · opłata gminna"
                       recipientName="Gmina Miejska Kraków (rachunek budżetowy)"
-                      recipientAccount="44 1020 2892 0000 5102 0188 4210"
+                      recipientAccount="00 0000 0000 0000 0000 0000 0002 (rachunek demonstracyjny)"
                       amountPln={persona.localTaxBill.amountPln}
                       onCancel={() => setShowTaxGateway(false)}
                       onSuccess={(receipt) => {

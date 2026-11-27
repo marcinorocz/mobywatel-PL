@@ -161,13 +161,13 @@ function scrubServerPII(string $text): array
 {
     $scrubbedCount = 0;
     $patterns = [
-        '/\b\d{11}\b/' => '[PESEL_CHRONIONY]',
+        '/(?<!\d)\d{11}(?!\d)/' => '[PESEL_CHRONIONY]',
         '/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/' => '[EMAIL_CHRONIONY]',
         '/\b[A-Z]{3}\s?\d{6}\b/' => '[DOWOD_CHRONIONY]',
         '/\b[A-HJ-NPR-Z0-9]{17}\b/' => '[VIN_CHRONIONY]',
-        '/(?<!\d)(?:\+?48[\s-]?)?\d{3}[\s-]?\d{3}[\s-]?\d{3}(?!\d)/' => '[TELEFON_CHRONIONY]',
+        '/(?<!\d)(?:\+?48[\s-]?)?\d{3}[\s-]?\d{3}[\s-]?\d{3}(?!\d|\s*(?:zł|PLN|EUR|USD|tys\.?|mln)\b)/u' => '[TELEFON_CHRONIONY]',
         '/(?<!\d)\d{2}-\d{3}(?!\d)/' => '[KOD_POCZTOWY_CHRONIONY]',
-        '/(?<!\[)\b[A-Z]{2,3}\s?[0-9][0-9A-Z]{3,4}\b(?!\])/' => '[REJESTRACJA_CHRONIONA]',
+        '/(?<!\[)\b(?!(?:PLN|EUR|USD|ISO|VAT|PCC|PIT|CIT|NIP|KRS|API|RODO|UODO|WCAG|EUDI|COI|GUS|JST|ZUS|NFZ|CEPiK|CEEB|CRPO|OPO|ART|NR|ROK|UST)\b)[A-Z]{2,3}\s?(?!20\d{2}\b)[0-9][0-9A-Z]{3,4}\b(?!\])/' => '[REJESTRACJA_CHRONIONA]',
     ];
     foreach ($patterns as $regex => $replacement) {
         $count = 0;

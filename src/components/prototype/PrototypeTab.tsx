@@ -102,7 +102,7 @@ export function PrototypeTab(props: PrototypeTabProps) {
                 : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
             }`}
           >
-            Tryb seniora (WCAG AAA): {props.seniorMode ? 'Włączony' : 'Wyłączony'}
+            Tryb seniora (kontrast AAA): {props.seniorMode ? 'Włączony' : 'Wyłączony'}
           </button>
 
           <button
