@@ -165,7 +165,7 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
             {
               tab: 'sejm' as const,
               title: 'Prezentacja w Sejmie RP',
-              desc: 'Pięciominutowy scenariusz wystąpienia oraz gotowy opis zgłoszenia na platformę mobywatel.ai.',
+              desc: 'Pięciominutowy scenariusz prezentacji, synteza projektu (MIT) oraz nagranie demonstracyjne.',
             },
           ].map((item) => (
             <button

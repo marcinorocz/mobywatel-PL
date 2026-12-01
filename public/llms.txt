@@ -1,6 +1,6 @@
 # mObywatel-PL: odporny, suwerenny, dla wszystkich
 
-> Interaktywny panel projektu i klikalny prototyp inżyniersko-obywatelski zgłoszony na konkurs mObywatel Challenge 2026 (prezentacja finałowej dziesiątki w Sejmie RP).
+> Interaktywny panel projektu i klikalny prototyp inżyniersko-obywatelski na licencji MIT, opracowany w odpowiedzi na mObywatel Challenge 2026 i udostępniony publicznie poza trybem konkursowym dla Sejmu RP, Ministerstwa Cyfryzacji i COI.
 > Demonstrator działa bezpośrednio w przeglądarce bez logowania: https://orocz.com/ai/mobywatel/
 > Nagranie demonstracyjne wideo (YouTube): https://youtu.be/ApmNqPM9v74
 
@@ -28,6 +28,6 @@ Obywatele wysoko oceniają samego mObywatela (około 13,5 mln użytkowników), n
 
 ## Informacje formalne i kod źródłowy
 - **Autor i architektura:** Marcin Orocz ([orocz.com/ai](https://orocz.com/ai/))
-- **Repozytorium GitHub:** https://github.com/marcinorocz/mobywatel-PL (otwarcie kodu zaplanowane na 1 grudnia 2026 r., godz. 00:05, na licencji MIT)
+- **Repozytorium GitHub:** https://github.com/marcinorocz/mobywatel-PL (kod publiczny na licencji MIT od 1 grudnia 2026 r.)
 - **Dane testowe:** wszystkie osoby, numery PESEL, pojazdy i dokumenty w demonstratorze są całkowicie fikcyjne.
 - **Pełna specyfikacja techniczna:** https://orocz.com/ai/mobywatel/llms-full.txt

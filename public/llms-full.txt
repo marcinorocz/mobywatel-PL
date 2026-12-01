@@ -3,7 +3,7 @@
 > Adres publiczny prototypu: https://orocz.com/ai/mobywatel/
 > Nagranie demonstracyjne wideo (YouTube): https://youtu.be/ApmNqPM9v74
 > Krótki indeks projektu: https://orocz.com/ai/mobywatel/llms.txt
-> Repozytorium kodu (licencja MIT, otwarcie publiczne 1 grudnia 2026 r. o 00:05): https://github.com/marcinorocz/mobywatel-PL
+> Repozytorium kodu (licencja MIT, kod publiczny od 1 grudnia 2026 r.): https://github.com/marcinorocz/mobywatel-PL
 > Architektura i realizacja: Marcin Orocz (https://orocz.com/ai/)
 
 ---

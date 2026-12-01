@@ -34,15 +34,15 @@ export function PitchTab() {
     <div className="space-y-10">
       <section className="space-y-3">
         <p className="font-mono text-xs text-[#991B1B]">
-          mObywatel-PL · prezentacja w Sejmie RP
+          mObywatel-PL · prezentacja i otwarty wkład obywatelski (MIT)
         </p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
-          Pięciominutowe wystąpienie dla komisji oraz gotowy opis zgłoszenia
+          Pięciominutowe wystąpienie oraz otwarta synteza projektu
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-slate-700">
-          Plan wystąpienia na wypadek zakwalifikowania do finałowej dziesiątki w Sejmie RP oraz
-          przygotowana treść formularza na mobywatel.ai, mieszcząca się w regulaminowym limicie
-          4 000 znaków.
+          Plan wystąpienia dla parlamentarzystów i zespołów wdrożeniowych oraz synteza projektu
+          udostępniona publicznie na licencji MIT poza trybem konkursowym – do wykorzystania w
+          dalszych pracach nad ewolucją mObywatela.
         </p>
       </section>
 
@@ -103,7 +103,7 @@ export function PitchTab() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900">
-              Gotowy opis do formularza na mobywatel.ai
+              Pełna synteza projektu (otwarty wkład MIT)
             </h2>
             <p className="mt-1 font-mono text-xs text-slate-600">
               Długość: {CONTEST_SUBMISSION_DRAFT.length.toLocaleString('pl-PL')} / 4 000 znaków
@@ -117,12 +117,12 @@ export function PitchTab() {
             {copied ? (
               <>
                 <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                <span>Skopiowano opis</span>
+                <span>Skopiowano syntezę</span>
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Kopiuj opis zgłoszenia</span>
+                <span>Kopiuj syntezę projektu</span>
               </>
             )}
           </button>
@@ -137,10 +137,10 @@ export function PitchTab() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-bold text-slate-900">
-              Pole „Polskie modele i technologie” na mobywatel.ai
+              Zestawienie polskich modeli i technologii
             </h2>
             <p className="mt-1 font-mono text-xs text-slate-600">
-              Długość: {CONTEST_POLISH_TECH_DRAFT.length} / 300 znaków (pole opcjonalne)
+              Długość: {CONTEST_POLISH_TECH_DRAFT.length} / 300 znaków (streszczenie techniczne)
             </p>
           </div>
           <button

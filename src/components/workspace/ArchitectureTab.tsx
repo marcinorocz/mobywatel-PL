@@ -198,8 +198,7 @@ export function ArchitectureTab() {
               >
                 github.com/marcinorocz/mobywatel-PL
               </a>{' '}
-              zostanie udostępniony publicznie na licencji MIT po zakończeniu naboru konkursowego
-              (1 grudnia 2026 r.).
+              jest dostępny publicznie na licencji MIT do otwartego wykorzystania i dalszych prac.
             </p>
           </div>
         </article>

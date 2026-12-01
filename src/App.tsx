@@ -132,8 +132,8 @@ export function App() {
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            <strong>mObywatel-PL</strong> – prototyp koncepcyjny bez logowania, przygotowany na
-            mObywatel Challenge 2026. Dane osób są fikcyjne.
+            <strong>mObywatel-PL</strong> – otwarty demonstrator obywatelski bez logowania (licencja
+            MIT), opracowany w odpowiedzi na mObywatel Challenge 2026. Dane osób są fikcyjne.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
             Architektura i realizacja: Marcin Orocz ·{' '}
@@ -154,7 +154,7 @@ export function App() {
             >
               github.com/marcinorocz/mobywatel-PL
             </a>{' '}
-            (publiczne od 1.12.2026)
+            (kod otwarty MIT)
           </p>
         </div>
       </footer>
