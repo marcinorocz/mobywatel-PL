@@ -1,12 +1,35 @@
-import { BookOpen, CheckCircle2, Code2, Lock, Scale } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Code2,
+  Cpu,
+  Lock,
+  Scale,
+  ShieldAlert,
+} from 'lucide-react';
+import { useState } from 'react';
+import { calculatePCC3 } from '../../lib/tax-engine';
 import {
   AUDIT_COMPARISON_ROWS,
+  DEMO_LIMITATIONS,
+  HALLUCINATION_AUDIT_CASES,
   SAMPLE_SD_JWT_PAYLOAD,
   SOURCES_LIST,
   TECHNICAL_GLOSSARY,
 } from '../../lib/workspace-data';
 
+function formatPln(amount: number): string {
+  const formatted = String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${formatted} zł`;
+}
+
 export function ArchitectureTab() {
+  const [selectedAuditId, setSelectedAuditId] = useState(HALLUCINATION_AUDIT_CASES[0].id);
+  const activeAuditCase =
+    HALLUCINATION_AUDIT_CASES.find((item) => item.id === selectedAuditId) ??
+    HALLUCINATION_AUDIT_CASES[0];
+  const deterministicResult = calculatePCC3(activeAuditCase.input);
   return (
     <div className="space-y-10">
       <section className="space-y-3">
@@ -109,6 +132,132 @@ export function ArchitectureTab() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="hallucination-audit-heading"
+        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Cpu className="h-5 w-5 text-[#991B1B]" aria-hidden="true" />
+              <h2
+                id="hallucination-audit-heading"
+                className="font-display text-xl font-bold text-slate-900"
+              >
+                Audyt halucynacji: dlaczego podatek liczy kod, a nie model językowy
+              </h2>
+            </div>
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-700">
+              Wybierz jeden z trzech przypadków granicznych PCC-3, aby porównać typową pomyłkę
+              czystego modelu językowego z wynikiem wyliczanym na żywo przez moduł{' '}
+              <code className="font-mono text-xs">tax-engine.ts</code>.
+            </p>
+          </div>
+          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-[#1E3A8A]">
+            Run A vs Run B · ADR-02
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Przypadki audytu halucynacji">
+          {HALLUCINATION_AUDIT_CASES.map((item) => {
+            const isSelected = item.id === activeAuditCase.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={isSelected}
+                data-testid={`hallucination-case-${item.id}`}
+                onClick={() => setSelectedAuditId(item.id)}
+                className={`rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] ${
+                  isSelected
+                    ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                    : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-[#1E3A8A] hover:bg-white'
+                }`}
+              >
+                {item.title}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-800">
+          <span className="font-mono text-[11px] font-semibold text-[#1E3A8A]">
+            Dane wejściowe scenariusza:
+          </span>{' '}
+          <span>{activeAuditCase.scenario}</span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <article className="rounded-xl border border-amber-300 bg-amber-50/50 p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
+                <h3 className="font-display text-sm font-bold text-amber-950">
+                  Run A – typowy błąd czatu LLM bez kalkulatora
+                </h3>
+              </div>
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-amber-300 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-900">
+                Ryzyko błędu
+              </span>
+            </div>
+            <dl className="space-y-1.5 rounded-lg border border-amber-200 bg-white p-3 text-xs">
+              <div className="flex flex-wrap justify-between gap-2">
+                <dt className="text-slate-600">Błędny podatek:</dt>
+                <dd className="font-mono font-semibold text-amber-950">
+                  {activeAuditCase.runAWrongTaxLabel}
+                </dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-2">
+                <dt className="text-slate-600">Błędny termin:</dt>
+                <dd className="font-mono font-semibold text-amber-950">
+                  {activeAuditCase.runAWrongDeadline}
+                </dd>
+              </div>
+            </dl>
+            <p className="text-xs leading-relaxed text-amber-950">{activeAuditCase.trapSummary}</p>
+          </article>
+
+          <article className="rounded-xl border border-emerald-300 bg-emerald-50/50 p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-800" aria-hidden="true" />
+                <h3 className="font-display text-sm font-bold text-emerald-950">
+                  Run B – deterministyczny moduł tax-engine.ts na żywo
+                </h3>
+              </div>
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-300 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900">
+                100% powtarzalny
+              </span>
+            </div>
+            <dl className="space-y-1.5 rounded-lg border border-emerald-200 bg-white p-3 text-xs">
+              <div className="flex flex-wrap justify-between gap-2">
+                <dt className="text-slate-600">Wyliczony podatek:</dt>
+                <dd
+                  data-testid="hallucination-runb-tax"
+                  className="font-mono font-semibold text-emerald-900"
+                >
+                  {formatPln(deterministicResult.taxPln)} (stawka {deterministicResult.ratePercent}%,{' '}
+                  {deterministicResult.exempt ? 'zwolnienie ustawowe' : 'należny'})
+                </dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-2">
+                <dt className="text-slate-600">Termin ustawowy:</dt>
+                <dd
+                  data-testid="hallucination-runb-deadline"
+                  className="font-mono font-semibold text-emerald-900"
+                >
+                  {deterministicResult.deadlineIso}
+                  {deterministicResult.shiftedFromWeekend
+                    ? ' (przesunięto z weekendu na poniedziałek)'
+                    : ' (14 dni od umowy)'}
+                </dd>
+              </div>
+            </dl>
+            <p className="text-xs leading-relaxed text-emerald-950">{deterministicResult.reason}</p>
+          </article>
+        </div>
+      </section>
+
       <section className="space-y-4">
         <div className="flex items-center gap-2.5">
           <Scale className="h-5 w-5 text-[#1E3A8A]" aria-hidden="true" />
@@ -142,6 +291,29 @@ export function ArchitectureTab() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="demo-limitations-heading" className="space-y-4">
+        <div className="flex items-center gap-2.5">
+          <ShieldAlert className="h-5 w-5 text-[#991B1B]" aria-hidden="true" />
+          <h2
+            id="demo-limitations-heading"
+            className="font-display text-xl font-bold text-slate-900"
+          >
+            Granice demonstracji – czego ten prototyp świadomie nie robi
+          </h2>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {DEMO_LIMITATIONS.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-1.5"
+            >
+              <h3 className="font-display text-sm font-bold text-slate-900">{item.title}</h3>
+              <p className="text-xs leading-relaxed text-slate-700">{item.detail}</p>
+            </article>
+          ))}
         </div>
       </section>
 

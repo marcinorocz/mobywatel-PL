@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculatePCC3 } from '../src/lib/tax-engine';
+import { HALLUCINATION_AUDIT_CASES } from '../src/lib/workspace-data';
 
 describe('Deterministyczny silnik podatkowy PCC-3 (tax-engine)', () => {
   it('wylicza dokładnie 2% od zakupu pojazdu od osoby prywatnej', () => {
@@ -73,5 +74,16 @@ describe('Deterministyczny silnik podatkowy PCC-3 (tax-engine)', () => {
     });
     expect(sunResult.deadlineIso).toBe('2026-11-30');
     expect(sunResult.shiftedFromWeekend).toBe(true);
+  });
+
+  it('zwraca deterministyczny wynik zgodny z przypadkami audytu halucynacji (Run B)', () => {
+    expect(HALLUCINATION_AUDIT_CASES).toHaveLength(3);
+
+    for (const item of HALLUCINATION_AUDIT_CASES) {
+      const result = calculatePCC3(item.input);
+      expect(result.taxPln).toBe(item.expectedTaxPln);
+      expect(result.deadlineIso).toBe(item.expectedDeadlineIso);
+      expect(item.runAWrongTaxLabel.startsWith(`${result.taxPln} zł`)).toBe(false);
+    }
   });
 });

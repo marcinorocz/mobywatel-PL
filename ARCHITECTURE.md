@@ -39,3 +39,14 @@ Dokument rejestruje kluczowe wybory techniczne podjęte w trakcie budowy prototy
 
 - **Kontekst:** Skróty urzędowe i nazwy standardów (np. `SD-JWT`, `eIDAS 2.0`, `CEPiK`, `PCC-3`, `CRPO`, `OPO-1`, `PII`) utrudniają odbiór interfejsu użytkownikom końcowym, szczególnie seniorom i osobom korzystającym okazjonalnie z usług publicznych.
 - **Decyzja:** Z ekranów makiety aplikacji mobilnej usunięto wszystkie skróty techniczne, nazwy modeli językowych, kody wdrożeniowe oraz odwołania do benchmarków zagranicznych, zastępując je naturalną polszczyzną opisową. Pełny wykaz skrótów, rejestrów, przykładowa struktura `dc+sd-jwt` oraz wybór silnika AI dla komisji zostały przeniesione do panelu na stronie oraz zakładki `Architektura i prawo`.
+
+---
+
+## ADR-06: Pilotaż w trybie cienia (Shadow Mode), otwarty protokół AG-UI i suwerenny stos dokumentowy w Fazie 2 COI
+
+- **Kontekst:** Wdrożenie sejfu PII, kart deklaratywnych i kroczącej rotacji certyfikatów w aplikacji obsługującej 13,5 mln obywateli wymaga bezpiecznego etapu przejściowego bez ryzyka regresji w rejestrach państwowych oraz bez przywiązania do zamkniętych formatów komunikacji agentowej czy chmurowych usług OCR spoza UE.
+- **Decyzja:** Rozdzielamy lekki demonstrator przeglądarkowy na licencji MIT (uruchamiany statycznie z pośrednikiem PHP 8.3 na `home.pl`) od docelowej serwerowej Fazy 2 po stronie COI:
+  1. **Pilotaż w trybie cienia (Shadow Mode):** nowe moduły startują na kohorcie `1%` użytkowników równolegle z mObywatelem 2.x wyłącznie w trybie odczytu i porównywania wyników, bez uprawnień zapisu w rejestrach (czysty wzorzec architektoniczny, bez kopiowania kodu z projektów objętych licencją AGPL).
+  2. **Otwarty protokół AG-UI:** w warstwie docelowej karty deklaratywne i bramki HITL wykorzystują otwarty standard strumieniowania zdarzeń `AG-UI`.
+  3. **Suwerenny stos dokumentowy on-premise:** przetwarzanie skanów dokumentów i pism e-Doręczeń na serwerach COI opiera się na lokalnych komponentach bez wysyłania danych poza infrastrukturę krajową (`granite-docling-v2-2b` na licencji Apache-2.0 – zweryfikowany w benchmarku na poziomie 95,6% dokładności liczb i 100% na uchwałach BIP – oraz warstwa semantycznej anonimizacji nad regułami przeglądarkowymi).
+- **Konsekwencja:** Demonstrator zachowuje zerowy koszt utrzymania i natychmiastową dostępność w przeglądarce bez backendu GPU, a jednocześnie dokumentuje jawną, audytowalną ścieżkę wdrożenia produkcyjnego dla COI oraz granice obecnego prototypu.

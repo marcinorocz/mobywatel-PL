@@ -6,6 +6,7 @@
  */
 
 import type { PillarRoute } from './scenarios-a2ui';
+import type { Pcc3Input } from './tax-engine';
 
 export interface JourneyDefinition {
   code: 'S1' | 'S2' | 'S3' | 'S4' | 'S5';
@@ -201,8 +202,22 @@ export const BACKLOG_NEXT: BacklogItem[] = [
     id: 'COI-05',
     title: 'Integracja ePłatności ze wszystkimi 2 477 gminami w Polsce',
     detail:
-      'Rozszerzenie zasięgu ze 139 JST (koniec 2025 r., ok. 305 JST jesienią 2026 r.) poprzez centralny moduł rozliczeniowy i wsparcie wdrożeniowe dla mniejszych urzędów gmin.',
+      'Rozszerzenie zasięgu ze 139 JST (koniec 2025 r., ok. 305 JST jesienią 2026 r.) poprzez centralny moduł rozliczeniowy, wsparcie wdrożeniowe oraz krótkie warsztaty sprawczości dla urzędników gminnych (odpowiedź na lukę 16,4% wobec 50,9% adopcji AI z raportu GUS).',
     tag: 'Samorządy',
+  },
+  {
+    id: 'COI-06',
+    title: 'Pilotaż w trybie cienia (Shadow Mode) na 1% kohorty użytkowników',
+    detail:
+      'Równoległe uruchomienie Sejfu PII, kart deklaratywnych i kroczącej rotacji certyfikatów wyłącznie w trybie odczytu obok mObywatela 2.x, z raportowaniem rozbieżności bez prawa zapisu w rejestrach (wzorzec architektoniczny bez przenoszenia obcego kodu).',
+    tag: 'Faza 2 · bezpieczny start',
+  },
+  {
+    id: 'COI-07',
+    title: 'Suwerenny stos OCR i semantyczna anonimizacja PII on-premise',
+    detail:
+      'Lokalne parsowanie skanów dowodów i pism e-Doręczeń na serwerach COI (wzorzec granite-docling-v2-2b na licencji Apache-2.0 zweryfikowany w labie: 95,6% dokładności liczb i 100% na uchwałach BIP) oraz warstwa semantycznej anonimizacji (medalion-tech/anonimizer-v1.0) nad deterministycznymi regułami przeglądarki.',
+    tag: 'Faza 2 · suwerenność AI',
   },
 ];
 
@@ -465,6 +480,114 @@ export const TECHNICAL_GLOSSARY: GlossaryEntry[] = [
     category: 'Wzorzec międzynarodowy',
     description:
       'Ukraińska funkcja cyfrowego użyczenia pojazdu innej osobie oraz zawierania umów kupna-sprzedaży przez kod QR, opisana jako inspiracja dla procesu zakupu pojazdu.',
+  },
+  {
+    term: 'Tryb cienia (Shadow Mode)',
+    category: 'Strategia wdrożenia COI',
+    description:
+      'Równoległe uruchomienie nowych modułów obok działającego systemu produkcyjnego wyłącznie w trybie odczytu i porównywania wyników, bez uprawnień zapisu w rejestrach państwowych przed walidacją na kohorcie pilotażowej.',
+  },
+  {
+    term: 'AG-UI (Agent-User Interaction Protocol)',
+    category: 'Otwarty protokół agentowy',
+    description:
+      'Otwarty standard komunikacji pomiędzy backendem agenta a interfejsem użytkownika do strumieniowania stanu wykonania, wywołań narzędzi oraz bramek zatwierdzania przez człowieka (HITL).',
+  },
+  {
+    term: 'granite-docling-v2-2b i anonimizer-v1.0',
+    category: 'Suwerenny stos dokumentowy (Faza 2)',
+    description:
+      'Komponenty serwerowe przewidziane do lokalnego OCR skanów dokumentów (Apache-2.0, format DocLang) oraz semantycznej anonimizacji danych osobowych w infrastrukturze COI bez opuszczania kraju.',
+  },
+];
+
+export interface HallucinationAuditCase {
+  id: 'vat-weekend' | 'prog-1000' | 'niepelnosprawnosc';
+  title: string;
+  scenario: string;
+  input: Pcc3Input;
+  runAWrongTaxLabel: string;
+  runAWrongDeadline: string;
+  trapSummary: string;
+  expectedTaxPln: number;
+  expectedDeadlineIso: string;
+}
+
+export const HALLUCINATION_AUDIT_CASES: HallucinationAuditCase[] = [
+  {
+    id: 'vat-weekend',
+    title: 'Faktura VAT od firmy i sobotnia data umowy',
+    scenario: 'Zakup pojazdu od przedsiębiorcy na fakturę VAT za 62 000 zł w sobotę 2026-11-14.',
+    input: {
+      marketValuePln: 62000,
+      boughtFromCompanyVat: true,
+      disabilityExempt: false,
+      contractDateIso: '2026-11-14',
+    },
+    runAWrongTaxLabel: '1 240 zł (błędnie naliczone 2% mimo faktury VAT)',
+    runAWrongDeadline: '2026-11-28 (sobota bez przesunięcia na dzień roboczy)',
+    trapSummary:
+      'Czysty model językowy mechanicznie mnoży cenę pojazdu przez 2% i dodaje 14 dni kalendarzowych, ignorując zwolnienie z tytułu faktury VAT oraz ustawowe przesunięcie terminu z weekendu.',
+    expectedTaxPln: 0,
+    expectedDeadlineIso: '2026-11-30',
+  },
+  {
+    id: 'prog-1000',
+    title: 'Pojazd o wartości równej 1 000 zł (próg ustawowy)',
+    scenario: 'Zakup starszego pojazdu od osoby prywatnej za dokładnie 1 000 zł dnia 2026-11-24.',
+    input: {
+      marketValuePln: 1000,
+      boughtFromCompanyVat: false,
+      disabilityExempt: false,
+      contractDateIso: '2026-11-24',
+    },
+    runAWrongTaxLabel: '20 zł (błędna interpretacja progu <= 1 000 zł jako < 1 000 zł)',
+    runAWrongDeadline: '2026-12-08',
+    trapSummary:
+      'Na granicy progu ustawowego 1 000 zł model statystyczny myli warunek „nie przekracza 1 000 zł” z „poniżej 1 000 zł”, wyliczając podatek od wartości dokładnie równej progowi.',
+    expectedTaxPln: 0,
+    expectedDeadlineIso: '2026-12-08',
+  },
+  {
+    id: 'niepelnosprawnosc',
+    title: 'Ulga dla osoby z niepełnosprawnością i niedzielny termin',
+    scenario:
+      'Zakup auta na potrzeby własne przez osobę z orzeczoną niepełnosprawnością za 45 000 zł w niedzielę 2026-11-15.',
+    input: {
+      marketValuePln: 45000,
+      boughtFromCompanyVat: false,
+      disabilityExempt: true,
+      contractDateIso: '2026-11-15',
+    },
+    runAWrongTaxLabel: '900 zł (pominięcie zwolnienia ustawowego)',
+    runAWrongDeadline: '2026-11-29 (niedziela bez przesunięcia na poniedziałek)',
+    trapSummary:
+      'Przy złożonym kontekście osobistym model językowy często wraca do domyślnej stawki 2% i wskazuje niedzielny termin złożenia deklaracji.',
+    expectedTaxPln: 0,
+    expectedDeadlineIso: '2026-11-30',
+  },
+];
+
+export const DEMO_LIMITATIONS: Array<{ title: string; detail: string }> = [
+  {
+    title: 'Fikcyjne profile bez połączenia z rejestrami',
+    detail:
+      'Demonstrator nie łączy się z produkcyjnymi rejestrami państwowymi (PESEL, CEPiK, UFG, e-US, P1/IKP, ZUS) – wszystkie profile obywateli, numery dokumentów i pisma są całkowicie fikcyjne.',
+  },
+  {
+    title: 'OCR i anonimizacja semantyczna w Fazie 2 COI',
+    detail:
+      'Lokalny OCR skanów dokumentów (granite-docling-v2-2b) oraz semantyczna anonimizacja (anonimizer-v1.0) należą do serwerowej Fazy 2 COI – w przeglądarce działa podgląd lokalny oraz deterministyczny sejf PII oparty na regułach i słowniku kontekstowym.',
+  },
+  {
+    title: 'Symulacja bramki płatniczej i biometrii',
+    detail:
+      'Bramka płatnicza i potwierdzenie biometryczne wiernie odtwarzają kroki procesu (PSD2 SCA oraz wygenerowanie UPO), ale nie inicjują rzeczywistych przelewów bankowych ani podpisu kwalifikowanego.',
+  },
+  {
+    title: 'Otwarty wkład koncepcyjny (licencja MIT)',
+    detail:
+      'Projekt jest otwartą koncepcją inżynierską na licencji MIT i nie zastępuje formalnego audytu bezpieczeństwa KRI/CSIRT, certyfikacji portfela eIDAS 2.0 ani decyzji ustawodawczych Sejmu RP.',
   },
 ];
 

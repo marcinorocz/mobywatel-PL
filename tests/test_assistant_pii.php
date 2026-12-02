@@ -14,7 +14,13 @@ if (!preg_match('/function scrubServerPII\(string \$text\): array\s*\{.*?\n\}/s'
     exit(1);
 }
 
+if (!preg_match('/function sanitizeModelReply\(string \$rawReply\): string\s*\{.*?\n\}/s', $src, $sanitizeMatch)) {
+    fwrite(STDERR, "Nie znaleziono definicji sanitizeModelReply w assistant.php\n");
+    exit(1);
+}
+
 eval($match[0]);
+eval($sanitizeMatch[0]);
 
 /**
  * Pomocnicza asercja testowa PHP CLI.
@@ -56,4 +62,20 @@ foreach ($negativeSamples as $sample) {
     assertTrue($count === 0 && $out === $sample, "Fałszywe trafienie PII w: '{$sample}' -> '{$out}' (count={$count})");
 }
 
-echo "Testy ochrony PII w assistant.php zaliczone (przypadki pozytywne: {$maskedCount}, negatywne: " . count($negativeSamples) . "/0 trafień).\n";
+// 3. Oczyszczanie bloków rozumowania (<think>...</think>) w odpowiedzi modelu.
+$plainReply = 'Sprawę należy zgłosić w terminie 14 dni od zawarcia umowy.';
+assertTrue(sanitizeModelReply($plainReply) === $plainReply, 'Poprawna odpowiedź polska została zmieniona.');
+
+$closedThinkReply = "<think>Analiza wewnętrzna kroku 1.\nKrok 2.</think>\nZakup na fakturę VAT jest zwolniony z PCC-3.";
+assertTrue(
+    sanitizeModelReply($closedThinkReply) === 'Zakup na fakturę VAT jest zwolniony z PCC-3.',
+    'Nie wycięto zamkniętego bloku <think>.'
+);
+
+$unclosedThinkReply = "<think>Model zaczął rozumowanie i przekroczył limit tokenów...";
+assertTrue(
+    sanitizeModelReply($unclosedThinkReply) === '',
+    'Niedomknięty blok <think> powinien zostać wycięty do pustego ciągu.'
+);
+
+echo "Testy ochrony PII i sanityzacji odpowiedzi w assistant.php zaliczone (przypadki pozytywne: {$maskedCount}, negatywne: " . count($negativeSamples) . "/0 trafień, sanityzacja think: 3/3).\n";

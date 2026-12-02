@@ -77,7 +77,7 @@ export function BacklogTab() {
           <p className="font-mono text-xs text-[#991B1B]">
             mObywatel-PL · plan prac
           </p>
-          <span className="font-mono text-xs text-slate-500">Stan na dzień: 24.11.2026</span>
+          <span className="font-mono text-xs text-slate-500">Stan na dzień: 02.12.2026</span>
         </div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900">
           Co działa w prototypie, co czeka na COI i o czym zdecydować w Sejmie RP

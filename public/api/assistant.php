@@ -180,6 +180,19 @@ function scrubServerPII(string $text): array
     return [$text, $scrubbedCount];
 }
 
+/**
+ * Usuwa jawne oraz niedomknięte bloki rozumowania (<think>...</think>) przed zwrotem tekstu do klienta.
+ */
+function sanitizeModelReply(string $rawReply): string
+{
+    $cleaned = preg_replace('/<think\b[^>]*>.*?<\/think>/is', '', $rawReply);
+    if (!is_string($cleaned)) {
+        $cleaned = $rawReply;
+    }
+    $cleaned = preg_replace('/<think\b[^>]*>.*\z/is', '', $cleaned);
+    return trim(is_string($cleaned) ? $cleaned : $rawReply);
+}
+
 [$safePrompt, $serverScrubCount] = scrubServerPII($prompt);
 
 // Odczyt konfiguracji z chronionego pliku storage/config.php lub ze zmiennych środowiskowych.
@@ -277,7 +290,9 @@ if (!is_string($responseRaw) || $httpCode < 200 || $httpCode >= 300) {
 }
 
 $decoded = json_decode($responseRaw, true);
-$replyText = trim((string) ($decoded['choices'][0]['message']['content'] ?? ''));
+$rawReplyText = (string) ($decoded['choices'][0]['message']['content'] ?? '');
+$replyText = sanitizeModelReply($rawReplyText);
+$reasoningContent = trim((string) ($decoded['choices'][0]['message']['reasoning_content'] ?? ''));
 
 if ($replyText === '') {
     respondJson(200, [
@@ -290,7 +305,9 @@ if ($replyText === '') {
         'server_scrubbed_count' => $serverScrubCount,
         'sanitized_prompt' => $safePrompt,
         'reply' => null,
-        'reason' => 'Pusta odpowiedź modelu językowego (przełączono na tryb deterministyczny).',
+        'reason' => $reasoningContent !== ''
+            ? 'Model zużył limit tokenów na warstwę rozumowania bez tekstu odpowiedzi (przełączono na tryb deterministyczny).'
+            : 'Pusta odpowiedź modelu językowego (przełączono na tryb deterministyczny).',
     ]);
 }
 
