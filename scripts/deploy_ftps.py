@@ -16,6 +16,7 @@ import io
 import json
 import os
 import secrets
+import ssl
 import sys
 import urllib.request
 import zipfile
@@ -118,6 +119,83 @@ def safe_ftps_delete(ftps: ftplib.FTP_TLS | None, remote_name: str) -> None:
         pass
 
 
+def _match_hostname_pattern(pattern: str, host: str) -> bool:
+    pat = pattern.lower().strip()
+    target = host.lower().strip()
+    if not pat or not target:
+        return False
+    if "*" not in pat:
+        return pat == target
+    if not pat.startswith("*.") or pat.count("*") != 1:
+        return False
+    suffix = pat[1:]
+    if "." not in suffix[1:] or not target.endswith(suffix):
+        return False
+    prefix = target[: -len(suffix)]
+    return bool(prefix) and "." not in prefix
+
+
+def _verify_cert_hostname(cert: dict[str, object] | None, host: str) -> None:
+    if not cert:
+        raise ssl.SSLCertVerificationError(f"Brak certyfikatu serwera dla hosta {host}.")
+
+    sans = [
+        value
+        for kind, value in cert.get("subjectAltName", ())  # type: ignore[union-attr]
+        if kind == "DNS" and isinstance(value, str)
+    ]
+    candidates = list(sans)
+    if not candidates:
+        for rdn in cert.get("subject", ()):  # type: ignore[union-attr]
+            for key, value in rdn:
+                if key == "commonName" and isinstance(value, str):
+                    candidates.append(value)
+
+    if not any(_match_hostname_pattern(pat, host) for pat in candidates):
+        raise ssl.SSLCertVerificationError(
+            f"Nazwa hosta {host} nie pasuje do certyfikatu serwera ({candidates})."
+        )
+
+
+class CompatHomePlFTPTLS(ftplib.FTP_TLS):
+    """Wariant FTPS dla serwerów Pure-FTPd (home.pl), które zrywają handshake przy SNI / TLS 1.3."""
+
+    def auth(self) -> str:
+        if isinstance(self.sock, ssl.SSLSocket):
+            raise ValueError("Połączenie już korzysta z warstwy TLS.")
+        resp = self.voidcmd("AUTH TLS")
+        self.sock = self.context.wrap_socket(self.sock, server_hostname=None)
+        _verify_cert_hostname(self.sock.getpeercert(), self.host)
+        self.file = self.sock.makefile(mode="r", encoding=self.encoding)
+        return resp
+
+    def ntransfercmd(self, cmd: str, rest: int | None = None) -> tuple[object, int | None]:
+        conn, size = ftplib.FTP.ntransfercmd(self, cmd, rest)
+        if self._prot_p:
+            session = self.sock.session if isinstance(self.sock, ssl.SSLSocket) else None
+            conn = self.context.wrap_socket(conn, server_hostname=None, session=session)
+        return conn, size
+
+
+def open_ftps_connection(host: str, port: int, user: str, password: str) -> ftplib.FTP_TLS:
+    try:
+        ftps = ftplib.FTP_TLS(timeout=60)
+        ftps.connect(host, port)
+        ftps.login(user, password)
+        ftps.prot_p()
+        return ftps
+    except ssl.SSLEOFError:
+        compat_ctx = ssl.create_default_context()
+        compat_ctx.check_hostname = False
+        compat_ctx.verify_mode = ssl.CERT_REQUIRED
+        compat_ctx.maximum_version = ssl.TLSVersion.TLSv1_2
+        ftps = CompatHomePlFTPTLS(context=compat_ctx, timeout=60)
+        ftps.connect(host, port)
+        ftps.login(user, password)
+        ftps.prot_p()
+        return ftps
+
+
 def main() -> None:
     env = load_env(BASE_DIR / ".env")
     host = env.get("HOMEPL_FTP_SERVER", "")
@@ -190,10 +268,7 @@ echo json_encode([
     ftps: ftplib.FTP_TLS | None = None
     print(f"==> Łączenie z FTPS {host}:{port} jako {user}...")
     try:
-        ftps = ftplib.FTP_TLS(timeout=60)
-        ftps.connect(host, port)
-        ftps.login(user, password)
-        ftps.prot_p()
+        ftps = open_ftps_connection(host, port, user, password)
 
         ensure_dir(ftps, "mobywatel")
         ftps.cwd("mobywatel")
